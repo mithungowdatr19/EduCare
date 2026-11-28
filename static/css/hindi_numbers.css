@@ -1,0 +1,834 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+    background: #f3f6ff;
+    color: #293654;
+}
+
+.hi-number-header {
+    min-height: 68px;
+    padding: 12px 4%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    box-shadow: 0 2px 12px #24304a12;
+}
+
+.hi-brand {
+    font-size: 20px;
+    font-weight: 800;
+    text-decoration: none;
+    color: #26345c;
+}
+
+.hi-brand span {
+    color: #657be0;
+}
+
+.hi-number-header h2 {
+    margin: 0;
+    font-size: 20px;
+    text-align: center;
+}
+
+.hi-back-link {
+    text-decoration: none;
+    color: #5368bd;
+    font-weight: 700;
+}
+
+.hi-number-container {
+    width: min(1450px, 96%);
+    margin: 22px auto 40px;
+}
+
+.hi-number-intro {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.hi-number-intro span {
+    color: #657be0;
+    font-weight: 700;
+}
+
+.hi-number-intro h1 {
+    font-size: clamp(25px, 3vw, 36px);
+    margin: 8px 0;
+}
+
+.hi-number-intro p {
+    color: #65708a;
+    margin: 0;
+}
+
+.hi-number-layout {
+    display: grid;
+    grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+    gap: 18px;
+    align-items: stretch;
+}
+
+.hi-number-card,
+.hi-number-selection {
+    min-width: 0;
+    padding: 22px;
+    background: white;
+    border: 2px solid #dce5ff;
+    border-radius: 22px;
+    box-shadow: 0 15px 35px rgba(45, 59, 105, .07);
+}
+
+.hi-number-card {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hi-number-count {
+    color: #657be0;
+    font-weight: 800;
+}
+
+.hi-number-display {
+    width: clamp(125px, 17vh, 170px);
+    height: clamp(125px, 17vh, 170px);
+    margin: 18px auto 10px;
+    display: grid;
+    place-items: center;
+    border-radius: 28px;
+    background: linear-gradient(135deg, #e9edff, #eee3ff);
+    border: 3px solid #b9a5ef;
+    color: #5368bd;
+    font-size: clamp(75px, 11vh, 105px);
+    font-weight: 800;
+}
+
+.hi-number-card h2 {
+    margin: 8px 0 15px;
+    font-size: clamp(22px, 3vw, 30px);
+    color: #293654;
+}
+
+.hi-number-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.hi-number-controls button {
+    border: 0;
+    border-radius: 12px;
+    padding: 12px 18px;
+    min-height: 46px;
+    background: linear-gradient(135deg, #657be0, #5368bd);
+    color: white;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.hi-number-controls button:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.hi-number-controls button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.hi-progress-track {
+    width: 100%;
+    height: 10px;
+    margin-top: 24px;
+    background: #e9eaf2;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.hi-progress-fill {
+    width: 1%;
+    height: 100%;
+    background: linear-gradient(90deg, #657be0, #a36cde);
+    border-radius: inherit;
+    transition: width .3s ease;
+}
+
+.hi-progress-label {
+    color: #65708a;
+    font-size: 14px;
+}
+
+.hi-number-selection {
+    display: flex;
+    flex-direction: column;
+}
+
+.hi-number-selection h2 {
+    margin: 0 0 8px;
+    font-size: 21px;
+}
+
+.hi-number-selection p {
+    margin: 0;
+    color: #65708a;
+    font-size: 14px;
+}
+
+.hi-number-grid {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 12px;
+    width: 100%;
+    min-width: 0;
+}
+
+.hi-number-selection {
+    min-width: 0;
+    overflow: visible;
+}
+
+.hi-number-choice {
+    min-width: 0;
+    min-height: 32px;
+    width: 100%;
+    padding: 2px 1px;
+    border: 1px solid #d8dff5;
+    border-radius: 6px;
+    background: linear-gradient(145deg, #fff, #edf1ff);
+    color: #52618d;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .18s ease;
+}
+
+.hi-number-choice:hover {
+    background: #e9edff;
+    border-color: #9baae3;
+    transform: translateY(-2px);
+}
+
+.hi-number-choice[aria-pressed="true"] {
+    background: linear-gradient(135deg, #657be0, #4b60b6);
+    border-color: #5368bd;
+    color: white;
+    box-shadow: 0 4px 10px rgba(78, 99, 188, .2);
+}
+
+.hi-number-choice:disabled {
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #f3a832;
+    outline-offset: 3px;
+}
+
+@media (max-width: 850px) {
+    .hi-number-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hi-number-header {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .hi-number-grid {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+        gap: 3px;
+    }
+
+    .hi-number-choice {
+        min-height: 28px;
+        font-size: 11px;
+        border-radius: 5px;
+    }
+
+    .hi-number-card,
+    .hi-number-selection {
+        padding: 15px;
+    }
+
+    .hi-number-header h2 {
+        font-size: 17px;
+    }
+}
+
+/* ===== HINDI NUMBERS: FIXED VIEWPORT LAYOUT ===== */
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden !important;
+}
+
+body {
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+.hi-number-header {
+    flex: 0 0 54px;
+    min-height: 54px;
+    height: 54px;
+    padding: 5px 2%;
+    gap: 8px;
+}
+
+.hi-brand {
+    font-size: 16px;
+}
+
+.hi-number-header h2 {
+    font-size: 17px;
+}
+
+.hi-back-link {
+    font-size: 12px;
+}
+
+.hi-number-container {
+    width: 98%;
+    max-width: 1450px;
+    height: calc(100dvh - 54px);
+    min-height: 0;
+    margin: 0 auto;
+    padding: 5px 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.hi-number-intro {
+    flex: 0 0 auto;
+    margin: 0 0 6px;
+}
+
+.hi-number-intro span {
+    font-size: 12px;
+}
+
+.hi-number-intro h1 {
+    font-size: 20px;
+    margin: 2px 0;
+}
+
+.hi-number-intro p {
+    font-size: 11px;
+}
+
+.hi-number-layout {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: 8px;
+    overflow: hidden;
+}
+
+.hi-number-card,
+.hi-number-selection {
+    min-height: 0;
+    min-width: 0;
+    padding: 10px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.hi-number-card {
+    justify-content: center;
+}
+
+.hi-number-count {
+    font-size: 13px;
+}
+
+.hi-number-display {
+    width: clamp(65px, 13vh, 115px);
+    height: clamp(65px, 13vh, 115px);
+    margin: 7px auto;
+    border-radius: 16px;
+    font-size: clamp(40px, 8vh, 75px);
+}
+
+.hi-number-card h2 {
+    font-size: clamp(17px, 3vh, 24px);
+    margin: 3px 0 7px;
+}
+
+.hi-number-controls {
+    gap: 5px;
+    margin-top: 5px;
+    flex-wrap: nowrap;
+}
+
+.hi-number-controls button {
+    min-height: 32px;
+    padding: 5px 8px;
+    font-size: 11px;
+    border-radius: 7px;
+}
+
+.hi-progress-track {
+    height: 7px;
+    margin-top: 10px;
+}
+
+.hi-progress-label {
+    font-size: 11px;
+    margin: 5px 0 0;
+}
+
+.hi-number-selection {
+    display: flex;
+    flex-direction: column;
+}
+
+.hi-number-selection h2 {
+    font-size: 16px;
+    margin: 0 0 3px;
+}
+
+.hi-number-selection p {
+    font-size: 10px;
+}
+
+.hi-number-grid {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    grid-template-rows: repeat(10, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 3px;
+    margin-top: 7px;
+    overflow: hidden;
+}
+
+.hi-number-choice {
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    font-size: clamp(9px, 1.2vw, 13px);
+    border-radius: 5px;
+}
+
+.hi-number-choice:hover {
+    transform: none;
+}
+
+/* Smaller screens: keep the grid beside the number display */
+
+@media (max-width: 850px) {
+    .hi-number-header {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+    }
+
+    .hi-number-layout {
+        grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+    }
+
+    .hi-number-card,
+    .hi-number-selection {
+        padding: 6px;
+    }
+
+    .hi-number-grid {
+        gap: 2px;
+    }
+
+    .hi-number-controls button {
+        padding: 4px;
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hi-number-header {
+        flex-basis: 44px;
+        height: 44px;
+        min-height: 44px;
+        padding: 3px 5px;
+        gap: 3px;
+    }
+
+    .hi-brand {
+        font-size: 12px;
+    }
+
+    .hi-number-header h2 {
+        font-size: 13px;
+    }
+
+    .hi-back-link {
+        font-size: 9px;
+    }
+
+    .hi-number-container {
+        height: calc(100dvh - 44px);
+    }
+
+    .hi-number-intro h1 {
+        font-size: 16px;
+    }
+
+    .hi-number-intro p {
+        font-size: 9px;
+    }
+
+    .hi-number-layout {
+        grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr);
+        gap: 4px;
+    }
+
+    .hi-number-display {
+        width: 55px;
+        height: 55px;
+        font-size: 38px;
+    }
+
+    .hi-number-card h2 {
+        font-size: 15px;
+    }
+
+    .hi-number-controls {
+        flex-wrap: wrap;
+    }
+
+    .hi-number-controls button {
+        font-size: 8px;
+        min-height: 27px;
+    }
+
+    .hi-number-grid {
+        gap: 2px;
+    }
+
+    .hi-number-choice {
+        font-size: 9px;
+        border-radius: 3px;
+    }
+}
+
+
+/* ==========================================
+   FINAL LAYOUT: MATCH KANNADA NUMBERS PAGE
+   ========================================== */
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden !important;
+}
+
+body {
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+.hi-number-header {
+    flex: 0 0 64px;
+    min-height: 64px;
+    height: 64px;
+}
+
+.hi-number-container {
+    width: 96%;
+    height: calc(100dvh - 64px);
+    margin: 0 auto;
+    padding: 10px 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.hi-number-intro {
+    flex-shrink: 0;
+    margin: 0 0 12px;
+    padding: 0;
+    line-height: 1.5;
+}
+
+.hi-number-intro h1 {
+    margin: 3px 0 5px;
+    line-height: 1.4;
+    font-size: 23px;
+}
+
+.hi-number-intro p {
+    margin: 0;
+    line-height: 1.6;
+    font-size: 13px;
+}
+
+.hi-number-layout {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+    gap: 14px;
+}
+
+.hi-number-card,
+.hi-number-selection {
+    min-height: 0;
+    overflow: hidden;
+    padding: 12px;
+}
+
+.hi-number-card {
+    justify-content: flex-start;
+    padding: 30px 18px 20px;
+    gap: 0;
+}
+
+.hi-number-count {
+    display: block;
+    line-height: 1.7;
+    margin-bottom: 12px;
+    font-size: 17px;
+}
+
+.hi-number-display {
+    width: 125px;
+    height: 125px;
+    flex-shrink: 0;
+    margin: 4px auto 12px;
+    font-size: 78px;
+    line-height: 1;
+}
+
+.hi-number-card h2 {
+    display: block;
+    line-height: 1.6;
+    margin: 0 0 20px;
+    min-height: 38px;
+}
+
+.hi-number-controls {
+    margin-top: 12px;
+    flex-shrink: 0;
+}
+
+.hi-progress-track {
+    flex-shrink: 0;
+    margin-top: 20px;
+}
+
+.hi-progress-label {
+    line-height: 1.7;
+    margin: 8px 0 0;
+}
+
+.hi-number-selection {
+    display: flex;
+    flex-direction: column;
+}
+
+.hi-number-selection h2 {
+    line-height: 1.6;
+    margin-bottom: 5px;
+}
+
+.hi-number-selection p {
+    line-height: 1.6;
+    margin-bottom: 3px;
+}
+
+.hi-number-grid {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    grid-template-rows: repeat(10, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.hi-number-choice {
+    min-height: 0;
+    height: 100%;
+    font-size: 14px;
+    padding: 1px;
+}
+
+@media (max-height: 700px) and (min-width: 900px) {
+    .hi-number-intro {
+        margin-bottom: 5px;
+    }
+
+    .hi-number-intro h1 {
+        font-size: 20px;
+    }
+
+    .hi-number-display {
+        width: 95px;
+        height: 95px;
+        font-size: 65px;
+    }
+
+    .hi-number-choice {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 899px) {
+    .hi-number-container {
+        width: 96%;
+    }
+
+    .hi-number-intro {
+        margin-bottom: 7px;
+    }
+
+    .hi-number-intro h1 {
+        font-size: 18px;
+    }
+
+    .hi-number-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .hi-number-card {
+        justify-content: flex-start;
+        padding: 6px 10px;
+    }
+
+    .hi-number-count {
+        font-size: 12px;
+        margin-bottom: 2px;
+    }
+
+    .hi-number-display {
+        width: 65px;
+        height: 65px;
+        margin: 2px auto;
+        font-size: 43px;
+        border-radius: 14px;
+    }
+
+    .hi-number-card h2 {
+        margin: 0 0 3px;
+        min-height: 0;
+        font-size: 15px;
+    }
+
+    .hi-number-controls {
+        margin-top: 4px;
+    }
+
+    .hi-number-controls button {
+        min-height: 32px;
+        padding: 5px 12px;
+        font-size: 12px;
+    }
+
+    .hi-progress-track {
+        margin-top: 5px;
+        height: 5px;
+    }
+
+    .hi-progress-label {
+        margin: 2px 0 0;
+        font-size: 10px;
+    }
+
+    .hi-number-selection {
+        padding: 8px;
+    }
+
+    .hi-number-grid {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+        grid-template-rows: repeat(10, minmax(0, 1fr));
+        gap: 3px;
+        margin-top: 5px;
+    }
+
+    .hi-number-choice {
+        min-height: 0;
+        font-size: 12px;
+    }
+}
+
+
+/* Hindi Numbers: left-aligned introduction */
+.hi-number-intro {
+    text-align: left !important;
+}
+
+
+/* ===== HINDI NUMBER DISPLAY: LARGE SQUARE, NO OVERFLOW ===== */
+.hi-number-display {
+    width: 150px !important;
+    height: 150px !important;
+    min-width: 150px;
+    min-height: 150px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 8px;
+    font-size: 76px !important;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.hi-number-display.is-three-digit {
+    font-size: 48px !important;
+}
+
+@media (max-width: 899px) {
+    .hi-number-display {
+        width: 112px !important;
+        height: 112px !important;
+        min-width: 112px;
+        min-height: 112px;
+        font-size: 62px !important;
+    }
+
+    .hi-number-display.is-three-digit {
+        font-size: 38px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .hi-number-display {
+        width: 100px !important;
+        height: 100px !important;
+        min-width: 100px;
+        min-height: 100px;
+        font-size: 56px !important;
+    }
+
+    .hi-number-display.is-three-digit {
+        font-size: 34px !important;
+    }
+}

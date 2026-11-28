@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shape Learning | Smart Learn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/learning-pro.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/english-learning-header.css') }}">
+</head>
+<body>
+<header class="english-topbar">
+    <a class="english-topbar-brand"
+       href="{{ url_for('student_dashboard') }}">
+        Smart Learn<span>.</span>
+    </a>
+    <h2 class="english-topbar-title">🔺 Shape Learning</h2>
+    <a class="english-topbar-link"
+       href="{{ url_for('english_hub') }}">
+        Go to English Learning
+    </a>
+</header>
+
+<main class="alphabet-container">
+    <div class="learning-heading">
+        <span class="tag">DISCOVER DIFFERENT SHAPES</span>
+        <h1>Shape Learning 🔺</h1>
+        <p>Hello {{ student_name }}! Let's explore shapes together.</p>
+    </div>
+
+    <section class="alphabet-card">
+        <div class="letter-count" id="shapeCount">No shape selected</div>
+
+        <div class="shape-stage">
+            <div id="shapeDisplay" role="img" aria-label="No shape selected"></div>
+        </div>
+
+        <h2 id="shapeName">Choose a Shape</h2>
+        <p id="shapeDescription">Select any shape below to start learning.</p>
+
+        <div class="alphabet-controls">
+            <button class="control-btn" id="previousShape" type="button">← Previous</button>
+            <button class="control-btn next-btn" id="nextShape" type="button">Next →</button>
+        </div>
+
+        <div class="progress-track" id="shapeProgress" role="progressbar"
+             aria-label="Shape learning progress" aria-valuemin="0"
+             aria-valuemax="20" aria-valuenow="0">
+            <div class="progress-fill" id="shapeProgressFill"></div>
+        </div>
+    </section>
+
+    <section class="alphabet-list-section">
+        <h2>Choose a shape</h2>
+        <div class="shape-grid" id="shapeGrid"></div>
+    </section>
+</main>
+
+<script src="{{ url_for('static', filename='js/shapes.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,511 @@
+/* Kannada Colors Learning Page */
+
+.kannada-colors-container {
+    font-family: "Noto Sans Kannada", "Nirmala UI", sans-serif;
+    padding-bottom: 40px;
+}
+
+.kannada-colors-container .learning-heading {
+    text-align: center;
+    padding: 30px 15px 20px;
+}
+
+.kannada-colors-container .learning-heading h1,
+.kannada-colors-container .learning-heading p,
+.kannada-colors-container .alphabet-list-section h2,
+.kannada-colors-container .alphabet-list-section p {
+    font-family: "Noto Sans Kannada", "Nirmala UI", sans-serif;
+}
+
+.kannada-colors-container .alphabet-card {
+    max-width: 760px;
+    margin: 0 auto 30px;
+    text-align: center;
+}
+
+.kannada-colors-container .color-display {
+    width: 190px;
+    height: 190px;
+    margin: 25px auto;
+    border-radius: 24px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    transition: background-color 0.25s ease;
+}
+
+.kannada-colors-container #colorName {
+    font-size: 30px;
+    margin: 15px 0 8px;
+}
+
+.kannada-colors-container #colorDescription {
+    font-size: 18px;
+    line-height: 1.8;
+    padding: 0 12px;
+}
+
+.kannada-colors-container .alphabet-controls {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 24px 0;
+}
+
+.kannada-colors-container .control-btn {
+    font-family: "Noto Sans Kannada", "Nirmala UI", sans-serif;
+}
+
+.kannada-colors-container .progress-track {
+    overflow: hidden;
+    margin: 20px auto;
+}
+
+.kannada-colors-container .progress-fill {
+    transition: width 0.3s ease;
+}
+
+.kannada-colors-container .alphabet-list-section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.kannada-colors-container .alphabet-list-section h2 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.kannada-colors-container .alphabet-list-section p {
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.kannada-colors-container .color-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.kannada-colors-container .kn-color-choice {
+    min-height: 76px;
+    padding: 12px 8px;
+    border: none;
+    border-radius: 14px;
+    font-family: "Noto Sans Kannada", "Nirmala UI", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, outline 0.2s ease;
+    overflow-wrap: anywhere;
+}
+
+.kannada-colors-container .kn-color-choice:hover {
+    transform: translateY(-3px);
+}
+
+.kannada-colors-container .kn-color-choice.selected {
+    outline: 4px solid #176b4d;
+    outline-offset: 3px;
+}
+
+.kannada-colors-container .kn-color-choice:disabled {
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+@media (max-width: 700px) {
+    .kannada-colors-container .color-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .kannada-colors-container .color-display {
+        width: 155px;
+        height: 155px;
+    }
+
+    .kannada-colors-container #colorName {
+        font-size: 25px;
+    }
+
+    .kannada-colors-container #colorDescription {
+        font-size: 16px;
+    }
+}
+
+/* =========================================
+   KANNADA COLORS - RESPONSIVE DESKTOP LAYOUT
+   ========================================= */
+
+.kannada-colors-container,
+.kannada-colors-container * {
+    box-sizing: border-box;
+}
+
+.kannada-colors-container {
+    width: min(96%, 1500px) !important;
+    max-width: 1500px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 40fr) minmax(0, 60fr) !important;
+    align-items: stretch;
+    gap: 22px;
+    padding: 28px 0 45px !important;
+    margin: 0 auto !important;
+}
+
+.kannada-colors-container > .learning-heading {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 5px;
+    text-align: center;
+}
+
+.kannada-colors-container > .alphabet-card {
+    grid-column: 1;
+    width: 100%;
+    max-width: none !important;
+    min-width: 0;
+    margin: 0;
+    padding: 28px 20px;
+    align-self: stretch;
+}
+
+.kannada-colors-container .color-display {
+    width: 145px;
+    height: 145px;
+    max-width: 100%;
+    margin: 20px auto;
+}
+
+.kannada-colors-container > .alphabet-list-section {
+    grid-column: 2;
+    width: 100%;
+    max-width: none !important;
+    min-width: 0;
+    margin: 0;
+    padding: 26px !important;
+    text-align: center;
+}
+
+.kannada-colors-container .color-grid {
+    display: grid !important;
+    width: 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px;
+}
+
+.kannada-colors-container .kn-color-choice {
+    width: 100%;
+    min-width: 0;
+    min-height: 72px;
+    padding: 12px 7px;
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+/* Prevent header title and links from overlapping */
+body:has(.kannada-colors-container) .kannada-page-header {
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    min-height: 68px;
+    padding: 12px clamp(14px, 4vw, 60px);
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+body:has(.kannada-colors-container) .kannada-page-header .kannada-page-title {
+    position: static;
+    transform: none;
+    margin: 0 auto;
+    text-align: center;
+    white-space: normal;
+}
+
+body:has(.kannada-colors-container) .kannada-page-header > a:not(.logo) {
+    margin-left: 0;
+    max-width: 100%;
+    text-align: center;
+    white-space: normal;
+}
+
+/* Tablet and mobile */
+@media (max-width: 900px) {
+    .kannada-colors-container {
+        width: min(94%, 680px) !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 18px;
+    }
+
+    .kannada-colors-container > .learning-heading,
+    .kannada-colors-container > .alphabet-card,
+    .kannada-colors-container > .alphabet-list-section {
+        grid-column: 1;
+    }
+
+    .kannada-colors-container > .alphabet-card {
+        padding: 22px 16px;
+    }
+
+    .kannada-colors-container .color-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+
+    .kannada-colors-container .kn-color-choice {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 520px) {
+    .kannada-colors-container .color-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 11px;
+    }
+
+    body:has(.kannada-colors-container) .kannada-page-header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    body:has(.kannada-colors-container) .kannada-page-header .kannada-page-title {
+        order: 3;
+        width: 100%;
+    }
+}
+
+/* FINAL NAVBAR FIX - MATCH KANNADA NUMBERS */
+
+body:has(.kannada-colors-container) .kannada-page-header {
+    height: 68px !important;
+    min-height: 68px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 12px 4% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 15px !important;
+    background: #fff !important;
+}
+
+body:has(.kannada-colors-container) .kannada-page-header .kannada-page-title {
+    position: static !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 20px !important;
+    text-align: center;
+    white-space: nowrap !important;
+}
+
+body:has(.kannada-colors-container) .kannada-page-header > a:not(.logo) {
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    body:has(.kannada-colors-container) .kannada-page-header {
+        height: auto !important;
+        min-height: 64px !important;
+        padding: 12px 4% !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+    }
+
+    body:has(.kannada-colors-container) .kannada-page-header .kannada-page-title {
+        order: 3;
+        width: 100%;
+        font-size: 16px !important;
+    }
+}
+
+/* FINAL COLORS PAGE NAVBAR AND BODY CORRECTION */
+
+html,
+body {
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body:has(.kannada-colors-container) .kannada-page-header {
+    width: 100%;
+    height: 68px !important;
+    min-height: 68px !important;
+    margin: 0 !important;
+    padding: 12px 4% !important;
+    background: #176b4d !important;
+    border-bottom: 1px solid #12583f !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 15px !important;
+}
+
+body:has(.kannada-colors-container) .kannada-page-header .logo,
+body:has(.kannada-colors-container) .kannada-page-header .kannada-page-title {
+    color: #ffffff !important;
+    position: static !important;
+    transform: none !important;
+    margin: 0 !important;
+}
+
+body:has(.kannada-colors-container) .kannada-page-header .logo span {
+    color: #b8f3d8 !important;
+}
+
+body:has(.kannada-colors-container) .kannada-page-header > a:not(.logo) {
+    margin: 0 !important;
+    background: #edf0fc !important;
+    color: #40549f !important;
+    border: none !important;
+}
+
+@media (max-width: 600px) {
+    body:has(.kannada-colors-container) .kannada-page-header {
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        height: auto !important;
+        min-height: 64px !important;
+    }
+
+    body:has(.kannada-colors-container) .kannada-page-header .kannada-page-title {
+        order: 3;
+        width: 100%;
+        text-align: center;
+        font-size: 16px !important;
+    }
+}
+
+/* LEFT ALIGN KANNADA COLORS INTRODUCTION */
+
+.kannada-colors-container > .learning-heading {
+    text-align: left !important;
+    padding: 10px 8px 15px !important;
+    margin: 0 !important;
+}
+
+.kannada-colors-container .learning-heading .tag,
+.kannada-colors-container .learning-heading h1,
+.kannada-colors-container .learning-heading p {
+    text-align: left !important;
+}
+
+.kannada-colors-container .learning-heading h1 {
+    margin-left: 0;
+}
+
+.kannada-colors-container .learning-heading p {
+    margin-left: 0;
+}
+
+/* Scrollable Kannada color selection */
+.kannada-colors-container > .alphabet-list-section {
+    max-height: 520px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #176b4d #e8f1ec;
+}
+
+.kannada-colors-container .color-grid {
+    padding: 8px 10px 12px 4px;
+}
+
+.kannada-colors-container > .alphabet-list-section::-webkit-scrollbar {
+    width: 9px;
+}
+
+.kannada-colors-container > .alphabet-list-section::-webkit-scrollbar-track {
+    background: #e8f1ec;
+    border-radius: 10px;
+}
+
+.kannada-colors-container > .alphabet-list-section::-webkit-scrollbar-thumb {
+    background: #176b4d;
+    border-radius: 10px;
+}
+
+/* Match Kannada Numbers navbar exactly */
+body:has(.kannada-colors-container) .kannada-page-header {
+    position: relative !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 68px !important;
+    min-height: 68px !important;
+    margin: 0 !important;
+    padding: 0 clamp(18px, 6vw, 85px) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 0 !important;
+    background: #176b4d !important;
+    border-bottom: 1px solid #12583f !important;
+}
+
+body:has(.kannada-colors-container) .kannada-page-header .logo {
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #ffffff !important;
+}
+
+body:has(.kannada-colors-container) .kannada-page-header .logo span {
+    color: #b8f3d8 !important;
+}
+
+body:has(.kannada-colors-container) .kannada-page-header .kannada-page-title {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #ffffff !important;
+    font-size: 20px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+}
+
+body:has(.kannada-colors-container) .kannada-page-header > a:not(.logo) {
+    margin-left: auto !important;
+    padding: 14px 20px !important;
+    background: #edf0fc !important;
+    color: #40549f !important;
+    border: none !important;
+    border-radius: 12px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+}
+
+@media (max-width: 600px) {
+    body:has(.kannada-colors-container) .kannada-page-header {
+        height: auto !important;
+        min-height: 68px !important;
+        padding: 12px 14px !important;
+        flex-wrap: wrap !important;
+        justify-content: space-between !important;
+    }
+
+    body:has(.kannada-colors-container) .kannada-page-header .kannada-page-title {
+        position: static !important;
+        transform: none !important;
+        width: 100% !important;
+        order: 3;
+        font-size: 16px !important;
+    }
+
+    body:has(.kannada-colors-container) .kannada-page-header > a:not(.logo) {
+        padding: 9px 12px !important;
+        font-size: 12px !important;
+    }
+}

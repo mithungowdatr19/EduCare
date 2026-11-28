@@ -1,0 +1,410 @@
+{
+  "animals": [
+    {
+      "name": "Lion",
+      "emoji": "🦁",
+      "description": "The lion is called the king of the jungle. It has a big mane and a loud roar."
+    },
+    {
+      "name": "Elephant",
+      "emoji": "🐘",
+      "description": "The elephant is a very large animal. It has a long trunk and big ears."
+    },
+    {
+      "name": "Tiger",
+      "emoji": "🐅",
+      "description": "The tiger is a wild animal with orange fur and black stripes."
+    },
+    {
+      "name": "Giraffe",
+      "emoji": "🦒",
+      "description": "The giraffe has a very long neck and eats leaves from tall trees."
+    },
+    {
+      "name": "Monkey",
+      "emoji": "🐒",
+      "description": "The monkey climbs trees and loves eating fruits like bananas."
+    },
+    {
+      "name": "Dog",
+      "emoji": "🐕",
+      "description": "The dog is a friendly animal. It can guard our homes and is a loyal pet."
+    },
+    {
+      "name": "Cat",
+      "emoji": "🐈",
+      "description": "The cat is a small pet animal. It likes to play and drink milk."
+    },
+    {
+      "name": "Cow",
+      "emoji": "🐄",
+      "description": "The cow is a farm animal. It gives us milk."
+    },
+    {
+      "name": "Horse",
+      "emoji": "🐎",
+      "description": "The horse is a strong animal that can run very fast."
+    },
+    {
+      "name": "Rabbit",
+      "emoji": "🐇",
+      "description": "The rabbit has long ears and loves eating carrots."
+    },
+    {
+      "name": "Bear",
+      "emoji": "🐻",
+      "description": "The bear is a large wild animal with thick fur."
+    },
+    {
+      "name": "Deer",
+      "emoji": "🦌",
+      "description": "The deer is a gentle animal. Some deer have beautiful antlers."
+    },
+    {
+      "name": "Fox",
+      "emoji": "🦊",
+      "description": "The fox has a bushy tail and is known for being clever."
+    },
+    {
+      "name": "Sheep",
+      "emoji": "🐑",
+      "description": "The sheep has soft wool that can be used to make clothes."
+    },
+    {
+      "name": "Goat",
+      "emoji": "🐐",
+      "description": "The goat is a farm animal that likes eating leaves and grass."
+    },
+    {
+      "name": "Pig",
+      "emoji": "🐖",
+      "description": "The pig is a farm animal with a round body and a curly tail."
+    },
+    {
+      "name": "Zebra",
+      "emoji": "🦓",
+      "description": "The zebra looks like a horse and has black and white stripes."
+    },
+    {
+      "name": "Kangaroo",
+      "emoji": "🦘",
+      "description": "The kangaroo can jump far and carries its baby in a pouch."
+    },
+    {
+      "name": "Panda",
+      "emoji": "🐼",
+      "description": "The panda is a black and white bear that loves eating bamboo."
+    },
+    {
+      "name": "Camel",
+      "emoji": "🐪",
+      "description": "The camel lives in deserts and can travel for a long time without water."
+    }
+  ],
+  "birds": [
+    {
+      "name": "Parrot",
+      "emoji": "🦜",
+      "description": "The parrot is a colourful bird. Some parrots can imitate human sounds."
+    },
+    {
+      "name": "Peacock",
+      "emoji": "🦚",
+      "description": "The peacock is famous for its beautiful and colourful tail feathers."
+    },
+    {
+      "name": "Eagle",
+      "emoji": "🦅",
+      "description": "The eagle is a powerful bird with sharp eyes and strong wings."
+    },
+    {
+      "name": "Owl",
+      "emoji": "🦉",
+      "description": "The owl has large eyes and is often active at night."
+    },
+    {
+      "name": "Duck",
+      "emoji": "🦆",
+      "description": "The duck is a water bird. It has webbed feet and a flat beak."
+    },
+    {
+      "name": "Chicken",
+      "emoji": "🐔",
+      "description": "The chicken is a farm bird. It lays eggs."
+    },
+    {
+      "name": "Rooster",
+      "emoji": "🐓",
+      "description": "The rooster is a male chicken. It makes a loud crowing sound."
+    },
+    {
+      "name": "Swan",
+      "emoji": "🦢",
+      "description": "The swan is a graceful water bird with a long neck."
+    },
+    {
+      "name": "Penguin",
+      "emoji": "🐧",
+      "description": "The penguin is a bird that cannot fly but is an excellent swimmer."
+    },
+    {
+      "name": "Flamingo",
+      "emoji": "🦩",
+      "description": "The flamingo is a tall pink bird with long legs."
+    },
+    {
+      "name": "Pigeon",
+      "emoji": "🕊️",
+      "description": "The pigeon is a common bird that can find its way home."
+    },
+    {
+      "name": "Sparrow",
+      "emoji": "🐦",
+      "description": "The sparrow is a small bird that often lives near people."
+    },
+    {
+      "name": "Crow",
+      "emoji": "🐦‍⬛",
+      "description": "The crow is a clever black bird that makes a cawing sound."
+    },
+    {
+      "name": "Kingfisher",
+      "emoji": "🐦",
+      "description": "The kingfisher is a colourful bird that catches fish."
+    },
+    {
+      "name": "Woodpecker",
+      "emoji": "🪶",
+      "description": "The woodpecker taps tree trunks with its strong beak."
+    },
+    {
+      "name": "Turkey",
+      "emoji": "🦃",
+      "description": "The turkey is a large bird with a fan-shaped tail."
+    },
+    {
+      "name": "Hummingbird",
+      "emoji": "🐦",
+      "description": "The hummingbird is a tiny bird that can hover near flowers."
+    },
+    {
+      "name": "Ostrich",
+      "emoji": "🪶",
+      "description": "The ostrich is a very large bird that cannot fly but can run fast."
+    },
+    {
+      "name": "Crane",
+      "emoji": "🪶",
+      "description": "The crane is a tall bird with long legs and a long neck."
+    },
+    {
+      "name": "Toucan",
+      "emoji": "🐦",
+      "description": "The toucan is a tropical bird known for its large colourful beak."
+    }
+  ],
+  "fruits": [
+    {
+      "name": "Apple",
+      "emoji": "🍎",
+      "description": "An apple is a crunchy fruit. It can be red, green or yellow."
+    },
+    {
+      "name": "Banana",
+      "emoji": "🍌",
+      "description": "A banana is a soft and sweet yellow fruit."
+    },
+    {
+      "name": "Mango",
+      "emoji": "🥭",
+      "description": "Mango is a sweet tropical fruit. It is called the king of fruits."
+    },
+    {
+      "name": "Orange",
+      "emoji": "🍊",
+      "description": "An orange is a juicy citrus fruit rich in vitamin C."
+    },
+    {
+      "name": "Grapes",
+      "emoji": "🍇",
+      "description": "Grapes are small, juicy fruits that grow in bunches."
+    },
+    {
+      "name": "Watermelon",
+      "emoji": "🍉",
+      "description": "Watermelon is a large fruit with red juicy flesh."
+    },
+    {
+      "name": "Pineapple",
+      "emoji": "🍍",
+      "description": "Pineapple is a tropical fruit with a rough outer skin."
+    },
+    {
+      "name": "Strawberry",
+      "emoji": "🍓",
+      "description": "Strawberry is a small red fruit with tiny seeds."
+    },
+    {
+      "name": "Papaya",
+      "emoji": "🧡",
+      "description": "Papaya is a soft tropical fruit with black seeds inside."
+    },
+    {
+      "name": "Guava",
+      "emoji": "🍐",
+      "description": "Guava is a fragrant fruit that can have white or pink flesh."
+    },
+    {
+      "name": "Pomegranate",
+      "emoji": "🍎",
+      "description": "Pomegranate contains many juicy red seeds."
+    },
+    {
+      "name": "Pear",
+      "emoji": "🍐",
+      "description": "A pear is a sweet fruit with a soft juicy inside."
+    },
+    {
+      "name": "Peach",
+      "emoji": "🍑",
+      "description": "A peach is a soft fruit with fuzzy skin and a large seed."
+    },
+    {
+      "name": "Cherry",
+      "emoji": "🍒",
+      "description": "Cherries are small round fruits with a sweet or sour taste."
+    },
+    {
+      "name": "Kiwi",
+      "emoji": "🥝",
+      "description": "Kiwi is a small fruit with brown skin and green flesh."
+    },
+    {
+      "name": "Lemon",
+      "emoji": "🍋",
+      "description": "Lemon is a sour yellow citrus fruit."
+    },
+    {
+      "name": "Coconut",
+      "emoji": "🥥",
+      "description": "Coconut has a hard shell and refreshing water inside."
+    },
+    {
+      "name": "Dragon Fruit",
+      "emoji": "🐉",
+      "description": "Dragon fruit has bright pink skin and soft flesh with tiny seeds."
+    },
+    {
+      "name": "Jackfruit",
+      "emoji": "🍈",
+      "description": "Jackfruit is a very large fruit with sweet yellow pieces inside."
+    },
+    {
+      "name": "Muskmelon",
+      "emoji": "🍈",
+      "description": "Muskmelon is a sweet fruit with a juicy orange or green inside."
+    }
+  ],
+  "vegetables": [
+    {
+      "name": "Carrot",
+      "emoji": "🥕",
+      "description": "Carrot is a crunchy orange vegetable that grows underground."
+    },
+    {
+      "name": "Potato",
+      "emoji": "🥔",
+      "description": "Potato is a starchy vegetable that grows underground."
+    },
+    {
+      "name": "Tomato",
+      "emoji": "🍅",
+      "description": "Tomato is a juicy red food used in many dishes."
+    },
+    {
+      "name": "Onion",
+      "emoji": "🧅",
+      "description": "Onion is a vegetable with layers that add flavour to food."
+    },
+    {
+      "name": "Cabbage",
+      "emoji": "🥬",
+      "description": "Cabbage is a leafy vegetable with tightly packed leaves."
+    },
+    {
+      "name": "Cauliflower",
+      "emoji": "🥦",
+      "description": "Cauliflower has a white head made of many small florets."
+    },
+    {
+      "name": "Brinjal",
+      "emoji": "🍆",
+      "description": "Brinjal is a vegetable that is often purple in colour."
+    },
+    {
+      "name": "Spinach",
+      "emoji": "🥬",
+      "description": "Spinach is a green leafy vegetable rich in nutrients."
+    },
+    {
+      "name": "Cucumber",
+      "emoji": "🥒",
+      "description": "Cucumber is a refreshing green vegetable with lots of water."
+    },
+    {
+      "name": "Broccoli",
+      "emoji": "🥦",
+      "description": "Broccoli is a green vegetable with a tree-like shape."
+    },
+    {
+      "name": "Capsicum",
+      "emoji": "🫑",
+      "description": "Capsicum is a crunchy vegetable that comes in different colours."
+    },
+    {
+      "name": "Pumpkin",
+      "emoji": "🎃",
+      "description": "Pumpkin is a large vegetable with orange flesh."
+    },
+    {
+      "name": "Radish",
+      "emoji": "🥕",
+      "description": "Radish is a crunchy root vegetable that can be white or red."
+    },
+    {
+      "name": "Beetroot",
+      "emoji": "🫜",
+      "description": "Beetroot is a deep red root vegetable."
+    },
+    {
+      "name": "Beans",
+      "emoji": "🫘",
+      "description": "Beans are green pods that contain small seeds."
+    },
+    {
+      "name": "Peas",
+      "emoji": "🫛",
+      "description": "Peas are small green seeds that grow inside pods."
+    },
+    {
+      "name": "Corn",
+      "emoji": "🌽",
+      "description": "Corn is a yellow vegetable that grows on a cob."
+    },
+    {
+      "name": "Garlic",
+      "emoji": "🧄",
+      "description": "Garlic is made of small cloves and adds flavour to food."
+    },
+    {
+      "name": "Ginger",
+      "emoji": "🫚",
+      "description": "Ginger is a root used to add flavour to food."
+    },
+    {
+      "name": "Sweet Potato",
+      "emoji": "🍠",
+      "description": "Sweet potato is a sweet root vegetable that grows underground."
+    }
+  ]
+}

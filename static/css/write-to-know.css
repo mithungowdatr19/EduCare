@@ -1,0 +1,198 @@
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;height:100dvh;margin:0;overflow:hidden}
+body{font-family:Arial,sans-serif;background:#f1f3f5;display:flex;flex-direction:column}
+.top-bar{height:58px;min-height:58px;width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#263b63;color:white;box-shadow:0 2px 10px #0002;z-index:2}
+.top-title{font-size:19px;font-weight:700}
+.top-brand{font-size:15px;font-weight:700;letter-spacing:1px;color:#dce7ff}
+.writing-only{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;gap:10px;padding:12px}
+#writingCanvas{display:block;flex:1;min-height:0;width:100%;background:white;border:1px solid #d5d9df;border-radius:10px;box-shadow:0 2px 12px #0000000c;touch-action:none;cursor:crosshair}
+.canvas-tools{flex-shrink:0;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;padding:2px 0 4px}
+.canvas-tools button{min-width:100px;padding:12px 18px;border:1px solid #d0d5dc;border-radius:9px;background:white;color:#252a34;font-size:14px;font-weight:600;cursor:pointer}
+.canvas-tools button:hover{background:#e9edf2}
+.canvas-tools button.active{background:#263b63;color:white;border-color:#263b63}
+@media(max-width:480px){.top-bar{height:50px;min-height:50px;padding:0 14px}.top-title{font-size:16px}.top-brand{font-size:13px}.writing-only{padding:8px;gap:8px}.canvas-tools{gap:6px}.canvas-tools button{min-width:0;flex:1;padding:12px 5px;font-size:12px}}
+
+.top-left{display:flex;align-items:center;gap:22px}
+.back-dashboard{display:inline-flex;align-items:center;text-decoration:none;color:white;background:#ffffff20;border:1px solid #ffffff55;border-radius:7px;padding:9px 13px;font-size:13px;font-weight:600;white-space:nowrap}
+.back-dashboard:hover{background:#ffffff35}
+@media(max-width:600px){.top-left{gap:9px}.back-dashboard{font-size:11px;padding:8px}.top-title{font-size:14px}}
+
+#writingCanvas{
+ background:radial-gradient(ellipse at 50% 0%,#292929 0%,#111 48%,#050505 100%);
+ border:1px solid #555;
+ box-shadow:inset 0 2px 18px #ffffff12,inset 0 -8px 25px #000,0 5px 22px #0003;
+}
+
+#writingCanvas{
+    background:#080808 !important;
+    border:1px solid #222 !important;
+    box-shadow:0 2px 8px #000 !important;
+}
+
+.alphabet-bar{
+    flex-shrink:0;
+    display:grid;
+    grid-template-columns:repeat(13,minmax(0,1fr));
+    gap:7px;
+    padding:10px 14px;
+    background:#f4f5f7;
+    border-bottom:1px solid #ddd;
+}
+.alphabet-btn{
+    min-width:0;
+    min-height:58px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    border:1px solid #d9dce2;
+    border-radius:9px;
+    background:#fff;
+    color:#30343b;
+    cursor:pointer;
+    transition:background .15s,border-color .15s;
+}
+.alphabet-btn span{font-size:15px;font-weight:800;letter-spacing:1px}
+.alphabet-btn small{font-size:15px;line-height:1}
+.alphabet-btn:hover{background:#e8f2eb;border-color:#9bbba5}
+.alphabet-btn.active{background:#247a55;color:white;border-color:#247a55}
+@media(max-width:700px){
+    .alphabet-bar{gap:4px;padding:7px}
+    .alphabet-btn{min-height:43px;border-radius:6px}
+    .alphabet-btn span{font-size:11px}
+    .alphabet-btn small{font-size:11px}
+}
+
+
+/* Floating Dynamic Island writing toolbar */
+.writing-board {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+}
+
+#writingCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.canvas-tools {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px;
+    border: 1px solid #555;
+    border-radius: 999px;
+    background: rgba(38, 38, 38, 0.94);
+    box-shadow: 0 8px 28px #0009;
+    backdrop-filter: blur(14px);
+}
+
+.canvas-tools button {
+    min-width: 88px;
+    padding: 11px 15px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.canvas-tools button:hover,
+.canvas-tools button.active {
+    background: #465b83;
+    color: white;
+}
+
+@media (max-width: 520px) {
+    .canvas-tools {
+        bottom: 12px;
+        gap: 2px;
+        padding: 6px;
+        width: calc(100% - 20px);
+    }
+    .canvas-tools button {
+        min-width: 0;
+        flex: 1;
+        padding: 11px 5px;
+        font-size: 12px;
+    }
+}
+
+
+/* Writing board: increased outer spacing */
+.writing-only {
+    padding: 24px !important;
+}
+@media (max-width: 600px) {
+    .writing-only {
+        padding: 14px !important;
+    }
+}
+
+/* WRITE TO KNOW — THREE-PART CENTERED HEADER */
+.top-bar {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    justify-content: initial;
+    gap: 12px;
+}
+
+.top-brand {
+    justify-self: start;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.top-brand span {
+    color: #F4B24F;
+}
+
+.top-title {
+    justify-self: center;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.back-dashboard {
+    justify-self: end;
+}
+
+@media (max-width: 600px) {
+    .top-bar {
+        grid-template-columns: auto 1fr auto;
+        gap: 6px;
+        padding: 0 9px;
+    }
+
+    .top-brand {
+        font-size: 14px;
+    }
+
+    .top-title {
+        font-size: 13px;
+    }
+
+    .back-dashboard {
+        font-size: 10px;
+        padding: 7px 8px;
+    }
+}

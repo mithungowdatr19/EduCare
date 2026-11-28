@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ಕನ್ನಡ ರಸಪ್ರಶ್ನೆ | EduCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kannada-quiz.css') }}">
+</head>
+<body class="kannada-quiz-page">
+
+<header class="kq-header">
+    <a class="kq-brand" href="{{ url_for('student_dashboard') }}">Smart Learn<span>.</span></a>
+    <h1>🧩 ಕನ್ನಡ ರಸಪ್ರಶ್ನೆ</h1>
+    <a class="kq-back-link" href="{{ url_for('kannada_hub') }}">Go to Kannada Learning</a>
+</header>
+
+<main class="kq-container">
+    <section class="kq-card">
+        <section id="categorySelection">
+            <div class="kq-welcome">🌟</div>
+            <h2>ಆಟವಾಡುತ್ತಾ ಕಲಿಯೋಣ!</h2>
+            <p class="kq-subtitle">ನಿಮಗೆ ಇಷ್ಟವಾದ ವಿಷಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ.</p>
+
+            <div class="kq-category-grid">
+                <button class="kq-category" data-category="alphabets">
+                    <span class="kq-category-icon">ಅ ಆ ಇ</span>
+                    <span>ಅಕ್ಷರಗಳು</span>
+                </button>
+                <button class="kq-category" data-category="numbers">
+                    <span class="kq-category-icon">🔢</span>
+                    <span>ಸಂಖ್ಯೆಗಳು</span>
+                </button>
+                <button class="kq-category" data-category="colors">
+                    <span class="kq-category-icon">🎨</span>
+                    <span>ಬಣ್ಣಗಳು</span>
+                </button>
+                <button class="kq-category" data-category="shapes">
+                    <span class="kq-category-icon">🔺</span>
+                    <span>ಆಕಾರಗಳು</span>
+                </button>
+                <button class="kq-category" data-category="mathematics">
+                    <span class="kq-category-icon">🧮</span>
+                    <span>ಸರಳ ಗಣಿತ</span>
+                </button>
+            </div>
+        </section>
+
+        <section id="questionArea" hidden>
+            <div class="kq-topline">
+                <span id="categoryName"></span>
+                <span id="questionCount">ಪ್ರಶ್ನೆ 1 / 10</span>
+            </div>
+
+            <div class="kq-progress">
+                <div id="quizProgressFill"></div>
+            </div>
+
+            <div class="kq-question-visual" id="questionVisual" aria-hidden="true">🌟</div>
+            <h2 id="quizQuestion" class="kq-question"></h2>
+            <p id="quizPrompt" class="kq-prompt">ಸರಿಯಾದ ಉತ್ತರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.</p>
+
+            <div id="quizAnswers" class="kq-answer-grid"></div>
+            <div id="quizFeedback" class="kq-feedback" aria-live="polite"></div>
+
+            <button id="speakQuestion" class="kq-speak" type="button">🔊 ಪ್ರಶ್ನೆಯನ್ನು ಕೇಳಿ</button>
+            <button id="nextQuizQuestion" class="kq-next" type="button" hidden>ಮುಂದಿನ ಪ್ರಶ್ನೆ →</button>
+            <button id="finishQuiz" class="kq-next" type="button" hidden>ಫಲಿತಾಂಶ ನೋಡಿ</button>
+        </section>
+
+        <section id="quizCompletion" hidden>
+            <div class="kq-trophy">🏆</div>
+            <h2>ಅದ್ಭುತ ಪ್ರಯತ್ನ!</h2>
+            <p id="finalScore" class="kq-final-score"></p>
+            <p id="saveStatus" aria-live="polite">ನಿಮ್ಮ ಫಲಿತಾಂಶ ಉಳಿಸಲಾಗುತ್ತಿದೆ...</p>
+            <button id="practiceAgain" class="kq-next" type="button">ಮತ್ತೆ ಅಭ್ಯಾಸ ಮಾಡಿ</button>
+            <button id="backToCategories" class="kq-secondary" type="button">ಬೇರೆ ವಿಷಯ ಆಯ್ಕೆಮಾಡಿ</button>
+        </section>
+    </section>
+</main>
+
+<script src="{{ url_for('static', filename='js/kannada-quiz.js') }}"></script>
+</body>
+</html>

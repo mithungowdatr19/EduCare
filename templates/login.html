@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Login | Smart Learn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <a class="auth-home-button" href="{{ url_for('home') }}">&#8592; Back to Home</a>
+
+    <main class="auth-container">
+        <form class="auth-card auth-card-wide" id="login-form">
+            <div class="auth-panels">
+
+                <!-- LEFT: Existing student login -->
+                <section class="auth-panel login-panel">
+                    <h1>Welcome back!</h1>
+                    <p>Log in to continue learning.</p>
+
+                    <div id="auth-message" class="message" role="alert" style="display:none;"></div>
+
+                    <label for="email">Email address</label>
+                    <input id="email" name="email" type="email" required autocomplete="email">
+
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" required autocomplete="current-password">
+
+                    <button class="primary-btn auth-button" id="login-button" type="submit">
+                        Log In
+                    </button>
+
+                    <div class="auth-divider"><span>OR</span></div>
+
+                    <button class="google-auth-button" id="google-auth-button"
+                            data-mode="login" type="button">
+                        <span class="google-icon">G</span>
+                        Continue with Google
+                    </button>
+                </section>
+
+                <!-- RIGHT: Link email and password to existing Google account -->
+                <section class="auth-panel password-link-panel">
+                    <div class="auth-divider"><span>NEW OPTION</span></div>
+
+                    <section class="password-link-section" aria-labelledby="password-link-title">
+                        <h2 id="password-link-title">Set Up Email &amp; Password</h2>
+                        <p>Already using Google? Add a password to use both login methods with the same account.</p>
+
+                        <label for="link-password">New password</label>
+                        <input id="link-password" type="password"
+                               minlength="8" autocomplete="new-password"
+                               placeholder="At least 8 characters">
+
+                        <label for="confirm-link-password">Confirm new password</label>
+                        <input id="confirm-link-password" type="password"
+                               minlength="8" autocomplete="new-password"
+                               placeholder="Enter password again">
+
+                        <button class="google-auth-button" id="link-password-button" type="button">
+                            Enable Email &amp; Password Login
+                        </button>
+                    </section>
+                </section>
+
+            </div>
+
+            <p class="auth-link">
+                New to Smart Learn?
+                <a href="{{ url_for('auth.register') }}">Create account</a>
+            </p>
+        </form>
+    </main>
+
+    <script type="module" src="{{ url_for('static', filename='js/firebase-login.js') }}"></script>
+    <script type="module" src="{{ url_for('static', filename='js/firebase-google.js') }}"></script>
+    <script type="module" src="{{ url_for('static', filename='js/firebase-link-password.js') }}"></script>
+</body>
+</html>

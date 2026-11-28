@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ಕನ್ನಡ ಕಲಿಕೆ | Smart Learn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/language-hubs.css') }}">
+</head>
+<body>
+<div class="dashboard-layout">
+    <aside class="sidebar" id="sidebar">
+        <a href="{{ url_for('student_dashboard') }}" class="brand">
+            <span class="brand-icon">E</span>
+            <span>Smart Learn<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="sidebar-label">LANGUAGES</div>
+
+        <a class="nav-item dashboard-home-link"
+           href="{{ url_for('student_dashboard') }}"
+           title="Go to Dashboard"
+           aria-label="Go to Dashboard">
+            <span>⌂</span>
+            <span>Dashboard</span>
+        </a>
+
+        <nav class="sidebar-nav">
+            <a class="nav-item" href="{{ url_for('english_hub') }}">
+                <span>🔤</span> English
+            </a>
+
+            <a class="nav-item active" href="{{ url_for('kannada_hub') }}">
+                <span>ಅ</span> Kannada
+            </a>
+
+            <a class="nav-item" href="{{ url_for('hindi.hindi_hub') }}">
+                <span>अ</span>
+                <span class="hindi-label">Hindi</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="support-card">
+                <div class="support-icon">💜</div>
+                <h3>Keep learning!</h3>
+                <p>Every small step is a big achievement.</p>
+            </div>
+
+            <a class="logout-link" href="{{ url_for('auth.logout') }}">
+                <span>↪</span> Log out
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle" aria-label="ಮೆನು ತೆರೆಯಿರಿ">☰</button>
+
+            <div class="breadcrumb">
+                <a href="{{ url_for('student_dashboard') }}">ಮುಖ್ಯ ಪುಟ</a>
+                <span>/</span>
+                <strong>ಕನ್ನಡ ಕಲಿಕೆ</strong>
+            </div>
+
+            <div class="topbar-right">
+                <div class="status-pill"><span></span> ಕಲಿಕಾ ವಿಭಾಗ</div>
+                <div class="profile-avatar">{{ student_name[:1]|upper }}</div>
+            </div>
+        </header>
+
+        <div class="hub-content">
+            <section class="hub-hero kannada-hero">
+                <div>
+                    <span class="hub-eyebrow">ನಮ್ಮ ಕನ್ನಡ ತರಗತಿ</span>
+                    <h1>ಕನ್ನಡ ಕಲಿಯೋಣ! 👋</h1>
+                    <p>ಆಟವಾಡುತ್ತಾ, ಕೇಳುತ್ತಾ ಮತ್ತು ಅಭ್ಯಾಸ ಮಾಡುತ್ತಾ ಕನ್ನಡ ಕಲಿಯೋಣ.</p>
+                </div>
+                <div class="hub-hero-icon kannada-symbol">ಅ</div>
+            </section>
+
+            <section class="hub-section">
+                <div class="hub-heading">
+                    <div>
+                        <span class="hub-eyebrow">ನಿಮ್ಮ ಕಲಿಕಾ ಚಟುವಟಿಕೆಗಳು</span>
+                        <h2>ಕನ್ನಡ ಕಲಿಕಾ ವಿಭಾಗಗಳು</h2>
+                        <p>ನಿಮಗೆ ಇಷ್ಟವಾದ ವಿಭಾಗವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ ಕಲಿಯಲು ಪ್ರಾರಂಭಿಸಿ.</p>
+                    </div>
+                    <span class="hub-count">9 ಚಟುವಟಿಕೆಗಳು</span>
+                </div>
+
+                <div class="hub-grid kannada-grid">
+
+                    <a class="hub-card kannada-card"
+                       href="{{ url_for('kannada.kannada_learning') }}">
+                        <span class="hub-icon kannada-symbol">ಅ</span>
+                        <span class="hub-number">01</span>
+                        <h3>ಕನ್ನಡ ವರ್ಣಮಾಲೆ</h3>
+                        <p>ಸ್ವರಗಳು, ವ್ಯಂಜನಗಳು ಮತ್ತು ಅಕ್ಷರಗಳ ಉಚ್ಚಾರಣೆ ಕಲಿಯಿರಿ.</p>
+                        <span class="hub-go">ಕಲಿಯಿರಿ <span>→</span></span>
+                    </a>
+
+                    <a href="{{ url_for('kannada.kannada_numbers') }}" class="hub-card kannada-card">
+                        <span class="hub-icon">🔢</span>
+                        <span class="hub-number">02</span>
+                        <h3>ಕನ್ನಡ ಸಂಖ್ಯೆಗಳು</h3>
+                        <p>ಕನ್ನಡ ಅಂಕಿಗಳು ಮತ್ತು ಸಂಖ್ಯೆಗಳನ್ನು ಗುರುತಿಸಿ ಕಲಿಯಿರಿ.</p>
+                        <span class="hub-go">ಕಲಿಯಿರಿ →</span>
+                    </a>
+
+                    <a href="{{ url_for('kannada.kannada_colors') }}" class="hub-card kannada-card">
+                        <span class="hub-icon">🎨</span>
+                        <span class="hub-number">03</span>
+                        <h3>ಬಣ್ಣಗಳು</h3>
+                        <p>ವಿವಿಧ ಬಣ್ಣಗಳನ್ನು ನೋಡಿ ಮತ್ತು ಅವುಗಳ ಹೆಸರುಗಳನ್ನು ಕಲಿಯಿರಿ.</p>
+                        <span class="hub-go">ಕಲಿಯಲು ಪ್ರಾರಂಭಿಸಿ →</span>
+                    </a>
+
+                    <a href="{{ url_for('kannada.kannada_shapes') }}"
+                       class="hub-card kannada-card">
+                        <span class="hub-icon">🔺</span>
+                        <span class="hub-number">04</span>
+                        <h3>ಆಕಾರಗಳು</h3>
+                        <p>ವೃತ್ತ, ಚೌಕ, ತ್ರಿಕೋನ ಮತ್ತು ಇತರ ಆಕಾರಗಳನ್ನು ಗುರುತಿಸಿ.</p>
+                        <span class="hub-go">ಕಲಿಯಲು ಪ್ರಾರಂಭಿಸಿ →</span>
+                    </a>
+
+                    <a href="{{ url_for('kannada.kannada_mathematics') }}"
+                       class="hub-card kannada-card">
+                        <span class="hub-icon">➕</span>
+                        <span class="hub-number">05</span>
+                        <h3>ಗಣಿತ</h3>
+                        <p>ಸರಳ ಸಂಕಲನ, ವ್ಯವಕಲನ ಮತ್ತು ಮೂಲ ಗಣಿತ ಅಭ್ಯಾಸ ಮಾಡಿ.</p>
+                        <span class="hub-go">ಕಲಿಯಲು ಪ್ರಾರಂಭಿಸಿ →</span>
+                    </a>
+
+                    <a href="{{ url_for('kannada_writing.kannada_write_to_know') }}"
+                       class="hub-card kannada-card"
+                       aria-label="ಕನ್ನಡ ಬರವಣಿಗೆ ಅಭ್ಯಾಸ ಪ್ರಾರಂಭಿಸಿ">
+                        <span class="hub-icon">✍️</span>
+                        <span class="hub-number">06</span>
+                        <h3>ಕನ್ನಡ ಬರವಣಿಗೆ ಅಭ್ಯಾಸ</h3>
+                        <p>ಅಕ್ಷರಗಳು ಮತ್ತು ಸರಳ ಪದಗಳನ್ನು ಬರೆಯುವ ಅಭ್ಯಾಸ ಮಾಡಿ.</p>
+                        <span class="hub-go">Start Learning →</span>
+                    </a>
+
+                    <a class="hub-card kannada-card"
+                       href="{{ url_for('kannada_animals.kannada_animals_learning') }}">
+                        <span class="hub-icon">🐘</span>
+                        <span class="hub-number">07</span>
+                        <h3>ಪ್ರಾಣಿಗಳು ಮತ್ತು ಪಕ್ಷಿಗಳು</h3>
+                        <p>ಪ್ರಾಣಿಗಳು ಮತ್ತು ಪಕ್ಷಿಗಳ ಹೆಸರುಗಳನ್ನು ಚಿತ್ರಗಳ ಮೂಲಕ ಕಲಿಯಿರಿ.</p>
+                        <span class="hub-go">ಕಲಿಯಲು ಪ್ರಾರಂಭಿಸಿ →</span>
+                    </a>
+
+                    <a class="hub-card kannada-card"
+   href="{{ url_for('kannada_fruits.kannada_fruits_learning') }}">
+    <span class="hub-icon">🍎🥕</span>
+    <span class="hub-number">08</span>
+    <h3>ಹಣ್ಣುಗಳು ಮತ್ತು ತರಕಾರಿಗಳು</h3>
+    <p>ಹಣ್ಣುಗಳು ಮತ್ತು ತರಕಾರಿಗಳನ್ನು ಗುರುತಿಸಿ ಅವುಗಳ ಹೆಸರು ಕಲಿಯಿರಿ.</p>
+    <span class="hub-go">ಕಲಿಯಲು ಪ್ರಾರಂಭಿಸಿ →</span>
+</a>
+
+                    <a class="hub-card kannada-card"
+   href="{{ url_for('kannada_quiz.kannada_quiz_learning') }}">
+    <span class="hub-icon">🧩</span>
+    <span class="hub-number">09</span>
+    <h3>ಕನ್ನಡ ರಸಪ್ರಶ್ನೆ</h3>
+    <p>ನೀವು ಕಲಿತ ವಿಷಯಗಳನ್ನು ಸರಳ ಪ್ರಶ್ನೆಗಳ ಮೂಲಕ ಪರೀಕ್ಷಿಸಿ.</p>
+    <span class="hub-go">ಕಲಿಯಲು ಪ್ರಾರಂಭಿಸಿ →</span>
+</a>
+
+                </div>
+
+                <div class="future-note">
+                    <span>🌱</span>
+                    <div>
+                        <strong>ನಿಧಾನವಾಗಿ ಕಲಿಯೋಣ, ಸಂತೋಷದಿಂದ ಬೆಳೆಯೋಣ!</strong>
+                        <p>ಪ್ರತಿ ಚಟುವಟಿಕೆಯೂ ನಿಮ್ಮ ಕಲಿಕೆಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಹೊಸ ವಿಭಾಗಗಳು ಹಂತ ಹಂತವಾಗಿ ಲಭ್ಯವಾಗುತ್ತವೆ.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const sidebar = document.getElementById("sidebar");
+
+menuToggle.addEventListener("click", () => {
+    sidebar.classList.toggle("sidebar-open");
+});
+
+document.addEventListener("click", (event) => {
+    if (
+        window.innerWidth <= 850 &&
+        sidebar.classList.contains("sidebar-open") &&
+        !sidebar.contains(event.target) &&
+        !menuToggle.contains(event.target)
+    ) {
+        sidebar.classList.remove("sidebar-open");
+    }
+});
+</script>
+</body>
+</html>

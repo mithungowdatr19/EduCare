@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ಕನ್ನಡ ಬಣ್ಣಗಳ ಕಲಿಕೆ | Smart Learn</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/learning-pro.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kannada-header.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kannada_colors.css') }}">
+</head>
+<body>
+
+<header class="navbar kannada-page-header">
+    <a href="{{ url_for('student_dashboard') }}" class="logo">
+        Smart Learn<span>.</span>
+    </a>
+
+    <h2 class="kannada-page-title">🎨 ಬಣ್ಣಗಳ ಕಲಿಕೆ</h2>
+
+    <a href="{{ url_for('kannada_hub') }}">
+        Go to Kannada Learning
+    </a>
+</header>
+
+<main class="alphabet-container kannada-colors-container">
+
+    <div class="learning-heading">
+        <span class="tag">ಬಣ್ಣಗಳ ಸುಂದರ ಲೋಕಕ್ಕೆ ಸ್ವಾಗತ</span>
+        <h1>ಬಣ್ಣಗಳನ್ನು ಕಲಿಯೋಣ! 🎨</h1>
+        <p>ನಮಸ್ಕಾರ {{ student_name }}! ಸುಂದರವಾದ ಬಣ್ಣಗಳನ್ನು ನೋಡೋಣ ಮತ್ತು ಕಲಿಯೋಣ.</p>
+    </div>
+
+    <section class="alphabet-card">
+
+        <div class="letter-count" id="colorCount">
+            ಬಣ್ಣವನ್ನು ಆಯ್ಕೆಮಾಡಿ
+        </div>
+
+        <div class="color-display" id="colorDisplay"
+             aria-label="ಬಣ್ಣವನ್ನು ಆಯ್ಕೆಮಾಡಿ"></div>
+
+        <h2 id="colorName">ಬಣ್ಣವನ್ನು ಆಯ್ಕೆಮಾಡಿ</h2>
+
+        <p id="colorDescription">
+            ಕಲಿಯಲು ಕೆಳಗಿನ ಯಾವುದೇ ಬಣ್ಣವನ್ನು ಆಯ್ಕೆಮಾಡಿ.
+        </p>
+
+        <div class="alphabet-controls">
+            <button class="control-btn" id="previousColor" type="button" disabled>
+                ← ಹಿಂದಿನದು
+            </button>
+
+            <button class="control-btn next-btn" id="nextColor" type="button" disabled>
+                ಮುಂದಿನದು →
+            </button>
+        </div>
+
+        <div class="progress-track"
+             id="colorProgress"
+             role="progressbar"
+             aria-label="ಬಣ್ಣಗಳ ಕಲಿಕೆಯ ಪ್ರಗತಿ"
+             aria-valuemin="1"
+             aria-valuemax="20"
+             aria-valuenow="0">
+            <div class="progress-fill" id="colorProgressFill"></div>
+        </div>
+
+    </section>
+
+    <section class="alphabet-list-section">
+        <h2>ಒಂದು ಬಣ್ಣವನ್ನು ಆಯ್ಕೆಮಾಡಿ</h2>
+        <p>ಯಾವುದೇ ಬಣ್ಣದ ಮೇಲೆ ಒತ್ತಿ ಅದರ ಹೆಸರನ್ನು ಕಲಿಯಿರಿ.</p>
+        <div class="color-grid" id="kannadaColorGrid"></div>
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/kannada_colors.js') }}"></script>
+
+</body>
+</html>

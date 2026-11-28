@@ -1,0 +1,2 @@
+pocket-tts @ git+https://github.com/kyutai-labs/pocket-tts.git@91a9e96433bfe23375eea719b03f0081466f8e20
+pyyaml

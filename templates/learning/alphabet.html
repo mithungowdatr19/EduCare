@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alphabet Learning | Smart Learn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/learning-pro.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/english-learning-header.css') }}">
+</head>
+<body>
+    <header class="english-topbar">
+    <a class="english-topbar-brand"
+       href="{{ url_for('student_dashboard') }}">
+        Smart Learn<span>.</span>
+    </a>
+    <h2 class="english-topbar-title">🔤 Alphabet Learning</h2>
+    <a class="english-topbar-link"
+       href="{{ url_for('english_hub') }}">
+        Go to English Learning
+    </a>
+</header>
+
+    <main class="alphabet-container">
+        <div class="learning-heading">
+            <span class="tag">LET'S LEARN TOGETHER</span>
+            <h1>Alphabet Learning 🔤</h1>
+            <p>Hello {{ student_name }}! Explore letters from A to Z.</p>
+        </div>
+
+        <section class="alphabet-card" aria-label="Alphabet learning activity">
+            <div class="letter-count" id="letterCount">Select a letter to begin</div>
+
+            <div class="letter-display" id="letterDisplay" aria-live="polite">?</div>
+
+            <div class="example-emoji" id="exampleEmoji" aria-hidden="true">🔤</div>
+
+            <h2 id="exampleWord">Select a letter below to start learning.</h2>
+
+
+            <div class="alphabet-controls">
+                <button type="button" id="previousButton" class="control-btn" disabled>
+                    ← Previous
+                </button>
+                <button type="button" id="nextButton" class="control-btn next-btn" disabled>
+                    Next →
+                </button>
+            </div>
+
+            <div class="progress-track" role="progressbar"
+                 aria-label="Alphabet learning progress"
+                 aria-valuemin="0" aria-valuemax="26" aria-valuenow="0"
+                 id="progressTrack">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </section>
+
+        <section class="alphabet-list-section">
+            <h2>Choose a letter</h2>
+            <div class="alphabet-list" id="alphabetList" aria-label="Choose an alphabet letter"></div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/alphabet.js') }}"></script>
+</body>
+</html>

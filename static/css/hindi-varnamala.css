@@ -1,0 +1,109 @@
+/* Hindi Varnamala category navigation */
+
+.hindi-list-panel {
+    margin-top: 25px;
+}
+
+.hindi-category-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.hindi-tab {
+    border: 1px solid #dce2f0;
+    border-radius: 12px;
+    padding: 12px 24px;
+    background: #f3f5fb;
+    color: #34436b;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.hindi-tab:hover {
+    transform: translateY(-2px);
+    border-color: #526bd0;
+}
+
+.hindi-tab.active {
+    background: #526bd0;
+    border-color: #526bd0;
+    color: #ffffff;
+}
+
+.hindi-category-description {
+    text-align: center;
+    margin: 12px 0 20px;
+    color: #52628d;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.hindi-letter-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(65px, 1fr));
+    gap: 12px;
+}
+
+.hindi-letter-choice {
+    min-height: 75px;
+    font-family: inherit;
+}
+
+.hindi-letter-choice span {
+    font-size: 27px;
+}
+
+.hindi-letter-choice small {
+    font-size: 18px;
+}
+
+@media (max-width: 600px) {
+    .hindi-category-tabs {
+        gap: 7px;
+    }
+
+    .hindi-tab {
+        padding: 10px 14px;
+        font-size: 15px;
+    }
+}
+
+/* Scrollable Hindi letter selection */
+.hindi-letter-list {
+    max-height: 260px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 6px 8px 12px;
+    scrollbar-width: thin;
+    scrollbar-color: #9aa9dc #eef1fa;
+}
+
+/* Chrome, Edge and other WebKit browsers */
+.hindi-letter-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.hindi-letter-list::-webkit-scrollbar-track {
+    background: #eef1fa;
+    border-radius: 10px;
+}
+
+.hindi-letter-list::-webkit-scrollbar-thumb {
+    background: #9aa9dc;
+    border-radius: 10px;
+}
+
+.hindi-letter-list::-webkit-scrollbar-thumb:hover {
+    background: #657bd1;
+}
+
+@media (max-width: 768px) {
+    .hindi-letter-list {
+        max-height: 320px;
+    }
+}

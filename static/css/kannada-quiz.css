@@ -1,0 +1,489 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+}
+
+body.kannada-quiz-page {
+    margin: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #f2f8f3;
+    color: #20352a;
+    font-family: "Noto Sans Kannada", "Arial", sans-serif;
+}
+
+/* HEADER */
+.kq-header {
+    height: 76px;
+    min-height: 76px;
+    padding: 10px 4%;
+    background: #16834b;
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 3px 12px #00000018;
+    position: relative;
+    z-index: 2;
+}
+
+.kq-brand {
+    color: white;
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.kq-brand span {
+    color: #ffdf65;
+}
+
+.kq-header h1 {
+    margin: 0;
+    text-align: center;
+    font-size: clamp(18px, 2vw, 25px);
+}
+
+.kq-back-link {
+    justify-self: end;
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 9px 14px;
+    border: 1px solid #ffffff70;
+    border-radius: 10px;
+}
+
+/* MAIN SCREEN */
+.kq-container {
+    width: min(1150px, 96%);
+    height: calc(100% - 76px);
+    min-height: 0;
+    margin: 0 auto;
+    padding: 12px 0;
+    display: flex;
+}
+
+.kq-card {
+    width: 100%;
+    min-height: 0;
+    padding: 16px 26px;
+    background: white;
+    border-radius: 22px;
+    box-shadow: 0 8px 28px #183c2412;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* CATEGORY SELECTION */
+.kq-welcome {
+    font-size: 42px;
+    margin: 0 0 4px;
+}
+
+.kq-card h2 {
+    margin: 6px 0;
+    font-size: clamp(21px, 2.5vw, 28px);
+}
+
+.kq-subtitle {
+    color: #607268;
+    margin: 6px 0 16px;
+    font-size: 16px;
+}
+
+.kq-category-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.kq-category {
+    min-height: 120px;
+    border: 2px solid #dceee1;
+    border-radius: 16px;
+    background: #f7fcf8;
+    color: #245b3a;
+    font: inherit;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: .15s ease;
+}
+
+.kq-category:hover,
+.kq-category:focus-visible {
+    transform: translateY(-2px);
+    border-color: #16834b;
+    background: #eaf8ee;
+}
+
+.kq-category-icon {
+    font-size: 34px;
+}
+
+/* QUESTION AREA */
+#questionArea:not([hidden]) {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 7px;
+    min-height: 0;
+}
+
+.kq-topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: #287447;
+    font-weight: 800;
+    font-size: 17px;
+    margin-bottom: 2px;
+}
+
+.kq-progress {
+    height: 10px;
+    flex: 0 0 10px;
+    border-radius: 20px;
+    background: #e5eee7;
+    overflow: hidden;
+}
+
+#quizProgressFill {
+    height: 100%;
+    width: 0;
+    background: #21a45d;
+    border-radius: inherit;
+    transition: width .25s;
+}
+
+.kq-question-visual {
+    min-height: 65px;
+    display: grid;
+    place-items: center;
+    font-size: clamp(45px, 6vh, 65px);
+    margin: 2px 0;
+}
+
+.kq-question {
+    font-size: clamp(20px, 2.5vw, 28px);
+    line-height: 1.4;
+    margin: 2px auto;
+    max-width: 950px;
+}
+
+.kq-prompt {
+    color: #617267;
+    font-size: 16px;
+    margin: 2px 0 7px;
+}
+
+.kq-answer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: min(760px, 100%);
+    margin: 0 auto;
+}
+
+.kq-answer {
+    min-height: 58px;
+    padding: 9px 12px;
+    border: 2px solid #dceee1;
+    border-radius: 14px;
+    background: #f7fcf8;
+    color: #214d33;
+    font: inherit;
+    font-size: 21px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.kq-answer:hover:not(:disabled) {
+    background: #e8f7ed;
+    border-color: #16834b;
+}
+
+.kq-answer:disabled {
+    cursor: default;
+    opacity: .8;
+}
+
+.kq-answer.correct {
+    background: #d9f5e1;
+    border-color: #20964f;
+    color: #12602e;
+}
+
+.kq-answer.try-again {
+    background: #fff0e9;
+    border-color: #e5a18a;
+    color: #9b432b;
+}
+
+/* FEEDBACK */
+.kq-feedback {
+    min-height: 30px;
+    margin: 2px auto;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.kq-feedback.success {
+    color: #168344;
+}
+
+.kq-feedback.encouragement {
+    color: #a65d24;
+}
+
+/* ACTION BUTTONS */
+.kq-next,
+.kq-secondary,
+.kq-speak {
+    display: block;
+    width: min(380px, 100%);
+    min-height: 46px;
+    padding: 9px 16px;
+    margin: 3px auto;
+    border: 0;
+    border-radius: 13px;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.kq-next {
+    background: #16834b;
+    color: white;
+}
+
+.kq-next:hover {
+    background: #106b3c;
+}
+
+.kq-speak {
+    background: #eaf4ff;
+    color: #245b8c;
+}
+
+.kq-secondary {
+    background: #edf1ee;
+    color: #3d5145;
+}
+
+/* COMPLETION */
+.kq-trophy {
+    font-size: 65px;
+    margin: 8px 0;
+}
+
+.kq-final-score {
+    font-size: 21px;
+    font-weight: 800;
+    color: #16834b;
+    margin: 12px 0;
+}
+
+#saveStatus {
+    min-height: 25px;
+    font-size: 15px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* SHORT DESKTOP SCREENS */
+@media (max-height: 760px) and (min-width: 761px) {
+    .kq-header {
+        height: 64px;
+        min-height: 64px;
+    }
+
+    .kq-container {
+        height: calc(100% - 64px);
+        padding: 7px 0;
+    }
+
+    .kq-card {
+        padding: 10px 22px;
+    }
+
+    #questionArea:not([hidden]) {
+        gap: 4px;
+    }
+
+    .kq-question-visual {
+        min-height: 48px;
+        font-size: 45px;
+    }
+
+    .kq-answer {
+        min-height: 49px;
+    }
+
+    .kq-next,
+    .kq-secondary,
+    .kq-speak {
+        min-height: 40px;
+        padding: 6px 12px;
+        margin: 2px auto;
+    }
+
+    .kq-feedback {
+        min-height: 25px;
+        font-size: 15px;
+    }
+}
+
+/* TABLET AND MOBILE */
+@media (max-width: 760px) {
+    body.kannada-quiz-page {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+    }
+
+    .kq-header {
+        height: auto;
+        min-height: 65px;
+        grid-template-columns: 1fr auto;
+        padding: 10px 3%;
+    }
+
+    .kq-header h1 {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        text-align: center;
+    }
+
+    .kq-brand {
+        font-size: 18px;
+    }
+
+    .kq-back-link {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .kq-container {
+        width: 96%;
+        height: auto;
+        min-height: calc(100vh - 65px);
+        padding: 10px 0;
+    }
+
+    .kq-card {
+        min-height: 0;
+        padding: 16px 12px;
+    }
+
+    #questionArea:not([hidden]) {
+        gap: 9px;
+    }
+
+    .kq-category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kq-category:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .kq-answer {
+        min-height: 55px;
+    }
+}
+
+@media (max-width: 420px) {
+    .kq-answer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kq-topline {
+        font-size: 14px;
+    }
+
+    .kq-question-visual {
+        min-height: 55px;
+        font-size: 48px;
+    }
+
+    .kq-question {
+        font-size: 21px;
+    }
+}
+
+/* Match Kannada Colors page back button */
+.kq-back-link {
+    background: #eef0ff;
+    color: #4059a8;
+    border: none;
+    border-radius: 16px;
+    padding: 17px 28px;
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .2s ease;
+}
+
+.kq-back-link:hover {
+    background: #e1e6ff;
+    color: #304b9b;
+}
+
+
+/* Compact Kannada Learning back button */
+.kq-header .kq-back-link {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    max-width: 100%;
+    padding: 10px 18px;
+    background: #eef0ff;
+    color: #4059a8;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.kq-header .kq-back-link:hover {
+    background: #e1e6ff;
+    color: #304b9b;
+}
+
+@media (max-width: 760px) {
+    .kq-header .kq-back-link {
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+}
+

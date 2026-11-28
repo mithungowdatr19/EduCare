@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>हिंदी लिखना सीखें | Smart Learn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/hindi-write-to-know.css') }}">
+</head>
+<body>
+    <header class="hindi-topbar">
+        <a class="top-brand" href="{{ url_for('student_dashboard') }}">
+            Smart Learn<span>.</span>
+        </a>
+
+        <h2 class="top-title">✍️ हिंदी लिखना सीखें</h2>
+
+        <a class="top-link" href="{{ url_for('hindi.hindi_hub') }}">
+            Go to Hindi Learning
+        </a>
+    </header>
+
+    <main class="writing-only">
+        <div class="writing-board">
+            <canvas id="hindiWritingCanvas"
+                    aria-label="हिंदी लेखन बोर्ड"></canvas>
+
+            <div class="canvas-tools">
+                <button type="button" id="hiPenBtn" class="active">
+                    ✏️ पेन
+                </button>
+
+                <button type="button" id="hiUndoBtn">
+                    ↶ वापस
+                </button>
+
+                <button type="button" id="hiClearBtn">
+                    ⌫ साफ़ करें
+                </button>
+
+                <button type="button" id="hiEraseBtn">
+                    🧽 मिटाएँ
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/hindi-write-to-know.js') }}"></script>
+</body>
+</html>

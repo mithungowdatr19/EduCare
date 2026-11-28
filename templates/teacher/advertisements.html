@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Advertisement Manager | EduCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body { background: #f5f7fc; }
+        .admin { max-width: 1100px; margin: auto; padding: 35px 22px; }
+        .admin-header { display:flex; justify-content:space-between; align-items:center; gap:15px; flex-wrap:wrap; }
+        .admin-header h1 { color:#26365c; margin-bottom:8px; }
+        .admin-header a { color:#3159a5; font-weight:bold; }
+        .panel { background:white; padding:25px; border-radius:16px; margin-top:25px; border:1px solid #e9edf5; }
+        .panel h2 { margin-bottom:18px; }
+        .upload-form label { display:block; font-weight:bold; margin:15px 0 7px; }
+        .upload-form input { width:100%; padding:12px; border:1px solid #dce3f0; border-radius:8px; }
+        .upload-form button, .action-button { padding:11px 17px; border:0; border-radius:8px; cursor:pointer; font-weight:bold; }
+        .upload-form button { background:#3159a5; color:white; margin-top:18px; }
+        .ad-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+        .ad-card { border:1px solid #e5eaf2; border-radius:12px; overflow:hidden; padding:12px; }
+        .ad-card img, .ad-card video { width:100%; height:155px; object-fit:contain; background:#edf0f6; border-radius:8px; }
+        .ad-card h3 { margin:12px 0 7px; }
+        .ad-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+        .action-button { background:#eaf0ff; color:#3159a5; }
+        .delete-button { background:#fff0f0; color:#a32626; }
+        .empty { color:#65718a; padding:20px 0; }
+        .status { font-size:13px; font-weight:bold; }
+        .status.active { color:#16834b; }
+        .status.inactive { color:#a36a16; }
+        @media(max-width:600px) { .admin { padding:22px 14px; } .panel { padding:17px; } }
+    </style>
+</head>
+<body>
+<main class="admin">
+    <header class="admin-header">
+        <div>
+            <h1>Advertisement Manager 📢</h1>
+            <p>Welcome, {{ teacher_name }}. Manage the English classroom display.</p>
+        </div>
+        <a href="{{ url_for('teacher.logout') }}">Log out ↗</a>
+    </header>
+
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="message {{ category }}" role="alert">{{ message }}</div>
+    {% endfor %}
+
+    <section class="panel">
+        <h2>Upload Advertisement</h2>
+        <form class="upload-form"
+              method="POST"
+              action="{{ url_for('teacher.upload') }}"
+              enctype="multipart/form-data">
+            <label for="title">Advertisement title</label>
+            <input id="title" name="title" maxlength="120" required
+                   placeholder="Enter advertisement title">
+
+            <label for="media">Choose image or MP4 video</label>
+            <input id="media" name="media" type="file"
+                   accept=".jpg,.jpeg,.png,.webp,.mp4" required>
+
+            <p class="empty">Allowed: JPG, JPEG, PNG, WEBP and MP4. Maximum 25 MB per file.</p>
+            <button type="submit">Upload Advertisement</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Uploaded Advertisements ({{ advertisements|length }})</h2>
+
+        {% if advertisements %}
+            <div class="ad-grid">
+                {% for ad in advertisements %}
+                    <article class="ad-card">
+                        {% if ad.media_type == 'image' %}
+                            <img src="{{ url_for('static', filename='advertisements/' + ad.filename) }}"
+                                 alt="{{ ad.title }}">
+                        {% else %}
+                            <video controls preload="metadata">
+                                <source src="{{ url_for('static', filename='advertisements/' + ad.filename) }}"
+                                        type="video/mp4">
+                            </video>
+                        {% endif %}
+
+                        <h3>{{ ad.title }}</h3>
+                        <p class="status {{ 'active' if ad.is_active else 'inactive' }}">
+                            {{ 'Active' if ad.is_active else 'Inactive' }}
+                        </p>
+
+                        <div class="ad-actions">
+                            <form method="POST"
+                                  action="{{ url_for('teacher.toggle', ad_id=ad.id) }}">
+                                <button class="action-button" type="submit">
+                                    {{ 'Deactivate' if ad.is_active else 'Activate' }}
+                                </button>
+                            </form>
+
+                            <form method="POST"
+                                  action="{{ url_for('teacher.delete', ad_id=ad.id) }}"
+                                  onsubmit="return confirm('Delete this advertisement permanently?');">
+                                <button class="action-button delete-button" type="submit">
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty">No advertisements uploaded yet. Upload your first image or video above.</p>
+        {% endif %}
+    </section>
+</main>
+</body>
+</html>

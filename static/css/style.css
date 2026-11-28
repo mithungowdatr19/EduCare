@@ -1,0 +1,501 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fc;
+    color: #202b43;
+}
+
+.navbar {
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid #e9edf5;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #3159a5;
+}
+
+.logo span {
+    color: #f4a340;
+}
+
+.nav-label {
+    color: #68748a;
+    font-size: 14px;
+}
+
+.hero {
+    max-width: 1200px;
+    margin: auto;
+    padding: 90px 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.tag {
+    color: #3159a5;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.15;
+    margin: 22px 0;
+}
+
+.hero h1 span {
+    color: #3159a5;
+}
+
+.hero-content p {
+    font-size: 17px;
+    color: #65718a;
+    line-height: 1.8;
+    max-width: 490px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.actions a {
+    padding: 15px 23px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.primary-btn {
+    background: #3159a5;
+    color: white;
+}
+
+.secondary-btn {
+    background: white;
+    color: #3159a5;
+    border: 1px solid #dce3f0;
+}
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.learning-card {
+    background: white;
+    padding: 25px;
+    border-radius: 17px;
+    border: 1px solid #e9edf5;
+    transition: transform 0.2s;
+}
+
+.learning-card:hover {
+    transform: translateY(-5px);
+}
+
+.emoji {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.learning-card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.learning-card p {
+    color: #78849a;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #7b879b;
+    font-size: 13px;
+}
+
+@media (max-width: 800px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 55px 22px;
+        gap: 40px;
+    }
+
+    .navbar {
+        padding: 0 22px;
+    }
+
+    .learning-grid {
+        gap: 12px;
+    }
+
+    .learning-card {
+        padding: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* EduCare authentication and dashboard */
+.auth-container {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 25px;
+}
+
+.auth-card {
+    background: white;
+    width: 100%;
+    max-width: 460px;
+    padding: 38px;
+    border-radius: 18px;
+    border: 1px solid #e9edf5;
+}
+
+.auth-card h1 {
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.auth-card > p {
+    color: #65718a;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.auth-card label {
+    display: block;
+    font-weight: bold;
+    margin: 17px 0 8px;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce3f0;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.auth-card input:focus {
+    outline: 3px solid #dce7ff;
+    border-color: #3159a5;
+}
+
+.auth-button {
+    width: 100%;
+    border: none;
+    margin-top: 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 22px;
+}
+
+.auth-link a {
+    color: #3159a5;
+    font-weight: bold;
+}
+
+.message {
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 8px;
+}
+
+.message.error {
+    background: #fff0f0;
+    color: #a32626;
+}
+
+.message.success {
+    background: #edf9f0;
+    color: #216b37;
+}
+
+.dashboard {
+    max-width: 1100px;
+    margin: auto;
+    padding: 60px 25px;
+}
+
+.dashboard h1 {
+    margin-bottom: 12px;
+}
+
+.dashboard > p {
+    color: #65718a;
+    margin-bottom: 35px;
+}
+
+.dashboard h2 {
+    margin-bottom: 22px;
+}
+
+@media (max-width: 500px) {
+    .auth-card {
+        padding: 25px;
+    }
+}
+
+
+/* Back to Smart Learn entry page button on student authentication screens */
+.auth-home-button {
+    position: fixed;
+    top: 24px;
+    left: 24px;
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border: 1px solid #3159a5;
+    border-radius: 8px;
+    background: #3159a5;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 3px 10px rgba(49, 89, 165, 0.18);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.auth-home-button:hover {
+    background: #244782;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.auth-home-button:focus-visible {
+    outline: 3px solid #b9ceff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 500px) {
+    .auth-home-button {
+        top: 12px;
+        left: 12px;
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+}
+
+/* Google authentication button */
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 22px 0;
+    color: #8a94a6;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e2e7ef;
+}
+
+.google-auth-button {
+    width: 100%;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 18px;
+    background: #ffffff;
+    color: #303846;
+    border: 1px solid #dce3ec;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease,
+                box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.google-auth-button:hover {
+    background: #f8faff;
+    border-color: #aabbd6;
+    box-shadow: 0 3px 10px rgba(35, 55, 90, 0.08);
+    transform: translateY(-1px);
+}
+
+.google-auth-button:focus-visible {
+    outline: 3px solid #c7d8ff;
+    outline-offset: 3px;
+}
+
+.google-auth-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.google-icon {
+    font-size: 21px;
+    font-weight: 800;
+    font-family: Arial, sans-serif;
+    background: conic-gradient(
+        from -45deg,
+        #4285f4 0deg 90deg,
+        #34a853 90deg 180deg,
+        #fbbc05 180deg 250deg,
+        #ea4335 250deg 310deg,
+        #4285f4 310deg 360deg
+    );
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+
+/* Premium Smart Learn authentication buttons */
+.auth-card .auth-button {
+    width: 100%;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 25px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #3159a5, #4778d5);
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(49, 89, 165, 0.22);
+    transition: all 0.25s ease;
+}
+
+.auth-card .auth-button:hover {
+    background: linear-gradient(135deg, #244782, #3159a5);
+    box-shadow: 0 8px 20px rgba(49, 89, 165, 0.30);
+    transform: translateY(-2px);
+}
+
+.auth-card .auth-button:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 8px rgba(49, 89, 165, 0.20);
+}
+
+.auth-card .auth-button:focus-visible {
+    outline: 3px solid #b9ceff;
+    outline-offset: 4px;
+}
+
+.auth-card .auth-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+
+/* Two-column student login and password setup layout */
+.auth-card-wide {
+    max-width: 1050px;
+    width: 100%;
+}
+
+.auth-panels {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: stretch;
+}
+
+.auth-panel {
+    min-width: 0;
+    padding: 28px;
+    border: 1px solid #e5eaf3;
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+.auth-panel h1 {
+    margin-top: 0;
+}
+
+.password-link-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #f9fbff;
+}
+
+.password-link-section h2 {
+    font-size: 25px;
+    line-height: 1.3;
+    margin: 0 0 10px;
+}
+
+.password-link-section p {
+    color: #65718a;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.password-link-section input {
+    box-sizing: border-box;
+}
+
+.password-link-section .google-auth-button {
+    margin-top: 22px;
+}
+
+.auth-card-wide > .auth-link {
+    margin-top: 28px;
+}
+
+@media (max-width: 760px) {
+    .auth-card-wide {
+        max-width: 520px;
+    }
+
+    .auth-panels {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .auth-panel {
+        padding: 22px;
+    }
+}

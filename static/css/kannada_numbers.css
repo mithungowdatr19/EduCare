@@ -1,0 +1,746 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Noto Sans Kannada", "Nirmala UI", sans-serif;
+    background: #f3f6ff;
+    color: #293654;
+}
+
+.kn-number-header {
+    min-height: 68px;
+    padding: 12px 4%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    box-shadow: 0 2px 12px #24304a12;
+}
+
+.kn-brand {
+    font-size: 20px;
+    font-weight: 800;
+    text-decoration: none;
+    color: #26345c;
+}
+
+.kn-brand span {
+    color: #657be0;
+}
+
+.kn-number-header h2 {
+    margin: 0;
+    font-size: 20px;
+    text-align: center;
+}
+
+.kn-back-link {
+    text-decoration: none;
+    color: #5368bd;
+    font-weight: 700;
+}
+
+.kn-number-container {
+    width: min(1450px, 96%);
+    margin: 22px auto 40px;
+}
+
+.kn-number-intro {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.kn-number-intro span {
+    color: #657be0;
+    font-weight: 700;
+}
+
+.kn-number-intro h1 {
+    font-size: clamp(25px, 3vw, 34px);
+    margin: 8px 0;
+}
+
+.kn-number-intro p {
+    color: #65708a;
+    margin: 0;
+}
+
+.kn-number-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: 18px;
+    align-items: stretch;
+}
+
+.kn-number-card,
+.kn-number-selection {
+    min-width: 0;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e3e9f5;
+    border-radius: 22px;
+    box-shadow: 0 15px 35px rgba(45, 59, 105, .07);
+}
+
+.kn-number-card {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.kn-number-count {
+    color: #657be0;
+    font-weight: 700;
+}
+
+.kn-number-display {
+    width: clamp(120px, 17vh, 165px);
+    height: clamp(120px, 17vh, 165px);
+    margin: 18px auto 10px;
+    display: grid;
+    place-items: center;
+    border-radius: 27px;
+    background: linear-gradient(135deg, #e9edff, #eee9ff);
+    color: #5368bd;
+    font-size: clamp(75px, 11vh, 100px);
+    font-weight: 800;
+}
+
+.kn-number-card h2 {
+    margin: 8px 0 15px;
+    font-size: 23px;
+    color: #293654;
+}
+
+.kn-object-display {
+    min-height: 40px;
+    max-width: 420px;
+    margin: 0 auto 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    font-size: 25px;
+}
+
+.kn-listen-button,
+.kn-number-controls button {
+    border: 0;
+    border-radius: 11px;
+    padding: 11px 20px;
+    min-height: 44px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .18s ease;
+}
+
+.kn-listen-button {
+    background: linear-gradient(135deg, #657be0, #5368bd);
+    color: white;
+}
+
+.kn-listen-button:hover {
+    transform: translateY(-2px);
+}
+
+.kn-number-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.kn-number-controls button {
+    background: #e9edff;
+    color: #40549f;
+}
+
+.kn-number-controls button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.kn-progress-track {
+    width: 100%;
+    height: 9px;
+    margin-top: 22px;
+    background: #e9eaf2;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.kn-progress-fill {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #657be0, #8c68dc);
+    border-radius: inherit;
+    transition: width .3s ease;
+}
+
+.kn-progress-label {
+    color: #65708a;
+    font-size: 13px;
+}
+
+.kn-number-selection {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.kn-number-selection h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    color: #293654;
+}
+
+.kn-number-selection p {
+    margin: 0;
+    color: #65708a;
+    font-size: 14px;
+}
+
+.kn-number-grid {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    grid-template-rows: repeat(10, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 18px;
+    flex: 1;
+}
+
+.kn-number-choice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 42px;
+    width: 100%;
+    padding: 3px;
+    border: 1px solid #e4e9f5;
+    border-radius: 9px;
+    background: #f5f7fc;
+    color: #52618d;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .18s ease;
+}
+
+.kn-number-choice:hover {
+    background: #e9edff;
+    border-color: #9baae3;
+    color: #40549f;
+    transform: translateY(-2px);
+}
+
+.kn-number-choice[aria-pressed="true"] {
+    background: linear-gradient(135deg, #657be0, #4b60b6);
+    border-color: #5368bd;
+    color: white;
+    box-shadow: 0 4px 10px rgba(78, 99, 188, .2);
+}
+
+.kn-number-choice:disabled {
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #f3a832;
+    outline-offset: 3px;
+}
+
+@media (max-width: 899px) {
+    .kn-number-container {
+        width: 94%;
+    }
+
+    .kn-number-layout {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .kn-number-card {
+        width: 100%;
+    }
+
+    .kn-number-selection {
+        width: 100%;
+    }
+
+    .kn-number-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-rows: auto;
+        gap: 8px;
+    }
+
+    .kn-number-choice {
+        min-height: 46px;
+        font-size: 15px;
+        border-radius: 9px;
+    }
+}
+
+@media (max-width: 600px) {
+    .kn-number-header {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .kn-number-header h2 {
+        order: 3;
+        width: 100%;
+    }
+
+    .kn-number-card,
+    .kn-number-selection {
+        padding: 17px 13px;
+    }
+
+    .kn-number-display {
+        width: 135px;
+        height: 135px;
+        font-size: 80px;
+    }
+
+    .kn-number-controls button {
+        padding: 10px 13px;
+    }
+}
+
+@media (max-width: 390px) {
+    .kn-number-grid {
+        gap: 6px;
+    }
+
+    .kn-number-choice {
+        min-height: 42px;
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+/* Full-screen fixed learning dashboard */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.kn-number-header {
+    height: 64px;
+    min-height: 64px;
+}
+
+.kn-number-container {
+    width: 96%;
+    height: calc(100dvh - 64px);
+    margin: 0 auto;
+    padding: 10px 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.kn-number-intro {
+    flex-shrink: 0;
+    margin-bottom: 10px;
+}
+
+.kn-number-intro h1 {
+    margin: 3px 0;
+    font-size: 25px;
+}
+
+.kn-number-intro p {
+    font-size: 13px;
+}
+
+.kn-number-layout {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+}
+
+.kn-number-card,
+.kn-number-selection {
+    min-height: 0;
+    overflow: hidden;
+    padding: 12px;
+}
+
+.kn-number-card {
+    justify-content: center;
+}
+
+.kn-number-display {
+    width: 125px;
+    height: 125px;
+    margin: 8px auto;
+    font-size: 78px;
+}
+
+.kn-number-card h2 {
+    margin: 3px 0 8px;
+    font-size: 21px;
+}
+
+.kn-number-controls {
+    margin-top: 8px;
+}
+
+.kn-progress-track {
+    margin-top: 12px;
+}
+
+.kn-number-selection {
+    display: flex;
+    flex-direction: column;
+}
+
+.kn-number-grid {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: repeat(10, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.kn-number-choice {
+    min-height: 0;
+    height: 100%;
+    font-size: 14px;
+    padding: 1px;
+}
+
+@media (max-height: 700px) and (min-width: 900px) {
+    .kn-number-intro {
+        margin-bottom: 5px;
+    }
+
+    .kn-number-intro h1 {
+        font-size: 20px;
+    }
+
+    .kn-number-display {
+        width: 95px;
+        height: 95px;
+        font-size: 65px;
+    }
+
+    .kn-number-choice {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 899px) {
+    .kn-number-container {
+        width: 96%;
+    }
+
+    .kn-number-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .kn-number-card {
+        padding: 7px;
+    }
+
+    .kn-number-display {
+        width: 65px;
+        height: 65px;
+        margin: 2px auto;
+        font-size: 43px;
+        border-radius: 14px;
+    }
+
+    .kn-number-card h2 {
+        font-size: 16px;
+        margin: 2px 0;
+    }
+
+    .kn-number-controls {
+        margin-top: 4px;
+    }
+
+    .kn-number-controls button {
+        min-height: 32px;
+        padding: 5px 12px;
+        font-size: 12px;
+    }
+
+    .kn-progress-track {
+        margin-top: 5px;
+        height: 5px;
+    }
+
+    .kn-progress-label {
+        margin: 3px 0;
+        font-size: 10px;
+    }
+
+    .kn-number-selection {
+        padding: 8px;
+    }
+
+    .kn-number-grid {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+        grid-template-rows: repeat(10, minmax(0, 1fr));
+        gap: 3px;
+        margin-top: 5px;
+    }
+
+    .kn-number-choice {
+        min-height: 0;
+        font-size: 12px;
+    }
+}
+
+/* FINAL SPACING AND OVERLAP CORRECTION */
+
+.kn-number-intro {
+    margin: 0 0 12px;
+    padding: 0;
+    line-height: 1.5;
+}
+
+.kn-number-intro span {
+    display: block;
+    line-height: 1.5;
+    margin-bottom: 3px;
+}
+
+.kn-number-intro h1 {
+    margin: 3px 0 5px;
+    line-height: 1.4;
+    font-size: 23px;
+}
+
+.kn-number-intro p {
+    margin: 0;
+    line-height: 1.6;
+    font-size: 13px;
+}
+
+.kn-number-layout {
+    min-height: 0;
+    gap: 14px;
+}
+
+.kn-number-card {
+    justify-content: flex-start;
+    padding: 30px 18px 20px;
+    gap: 0;
+}
+
+.kn-number-count {
+    display: block;
+    line-height: 1.7;
+    margin-bottom: 12px;
+    font-size: 17px;
+}
+
+.kn-number-display {
+    flex-shrink: 0;
+    margin: 4px auto 12px;
+    line-height: 1;
+}
+
+.kn-number-card h2 {
+    display: block;
+    line-height: 1.6;
+    margin: 0 0 20px;
+    min-height: 38px;
+}
+
+.kn-number-controls {
+    margin-top: 12px;
+    flex-shrink: 0;
+}
+
+.kn-progress-track {
+    flex-shrink: 0;
+    margin-top: 20px;
+}
+
+.kn-progress-label {
+    line-height: 1.7;
+    margin: 8px 0 0;
+}
+
+.kn-number-selection h2 {
+    line-height: 1.6;
+    margin-bottom: 5px;
+}
+
+.kn-number-selection p {
+    line-height: 1.6;
+    margin-bottom: 3px;
+}
+
+@media (max-width: 899px) {
+    .kn-number-intro {
+        margin-bottom: 7px;
+    }
+
+    .kn-number-intro h1 {
+        font-size: 18px;
+    }
+
+    .kn-number-card {
+        justify-content: flex-start;
+        padding: 6px 10px;
+    }
+
+    .kn-number-count {
+        font-size: 12px;
+        margin-bottom: 2px;
+    }
+
+    .kn-number-display {
+        margin: 2px auto;
+    }
+
+    .kn-number-card h2 {
+        margin: 0 0 3px;
+        min-height: 0;
+        font-size: 15px;
+    }
+
+    .kn-progress-track {
+        margin-top: 5px;
+    }
+
+    .kn-progress-label {
+        margin-top: 2px;
+    }
+}
+
+
+.kn-number-selection .kn-number-intro {
+    text-align: left;
+    margin: 0 0 12px;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.kn-number-selection .kn-number-intro h1 {
+    font-size: 21px;
+    line-height: 1.5;
+    margin: 3px 0;
+}
+
+.kn-number-selection .kn-number-intro p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* Top introduction aligned to the left */
+.kn-number-container > .kn-number-intro {
+    width: 100%;
+    text-align: left;
+    padding-left: 8px;
+    margin-bottom: 12px;
+}
+
+.kn-number-container > .kn-number-intro h1 {
+    text-align: left;
+}
+
+.kn-number-container > .kn-number-intro p {
+    text-align: left;
+}
+
+
+/* Previous simple navigation-link style */
+.kn-back-link {
+    text-decoration: none;
+    color: #6548ce;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.kn-back-link:hover {
+    text-decoration: underline;
+}
+
+/* Keep every Kannada number inside its square */
+.kn-number-display {
+    box-sizing: border-box;
+    overflow: hidden;
+    white-space: nowrap;
+    text-align: center;
+    padding: 4px;
+}
+
+.kn-number-display.number-length-1 {
+    font-size: 78px;
+}
+
+.kn-number-display.number-length-2 {
+    font-size: 54px;
+}
+
+.kn-number-display.number-length-3 {
+    font-size: 36px;
+}
+
+@media (max-width: 899px) {
+    .kn-number-display.number-length-1 {
+        font-size: 43px;
+    }
+
+    .kn-number-display.number-length-2 {
+        font-size: 30px;
+    }
+
+    .kn-number-display.number-length-3 {
+        font-size: 21px;
+    }
+}
+
+/* Larger Kannada number display */
+.kn-number-display {
+    width: 175px !important;
+    height: 175px !important;
+    border-radius: 30px;
+}
+
+@media (max-width: 899px) {
+    .kn-number-display {
+        width: 115px !important;
+        height: 115px !important;
+        border-radius: 22px;
+    }
+}
+
+@media (max-width: 390px) {
+    .kn-number-display {
+        width: 105px !important;
+        height: 105px !important;
+    }
+}

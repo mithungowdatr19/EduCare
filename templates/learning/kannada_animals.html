@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ಪ್ರಾಣಿಗಳು ಮತ್ತು ಪಕ್ಷಿಗಳು | Smart Learn</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/learning-pro.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animals.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kannada-animals.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kannada-header.css') }}">
+</head>
+<body class="kannada-animals-page">
+
+<header class="navbar kannada-page-header">
+    <a href="{{ url_for('student_dashboard') }}" class="logo">
+        Smart Learn<span>.</span>
+    </a>
+
+    <h2 class="kannada-page-title">🐾 ಪ್ರಾಣಿಗಳು ಮತ್ತು ಪಕ್ಷಿಗಳು</h2>
+
+    <a href="{{ url_for('kannada_hub') }}">
+        Go to Kannada Learning
+    </a>
+</header>
+
+<main class="animals-container">
+
+    <section class="animals-heading">
+        <h1>ಪ್ರಾಣಿಗಳು ಮತ್ತು ಪಕ್ಷಿಗಳು 🐾</h1>
+        <p>ನಮಸ್ಕಾರ {{ student_name }}! ಪ್ರಾಣಿಗಳು ಮತ್ತು ಪಕ್ಷಿಗಳ ಅದ್ಭುತ ಜಗತ್ತನ್ನು ತಿಳಿಯೋಣ.</p>
+    </section>
+
+    <div class="category-tabs" role="group" aria-label="ಕಲಿಕೆಯ ವಿಭಾಗ ಆಯ್ಕೆಮಾಡಿ">
+        <button class="category-tab active" id="animalsTab"
+                type="button" aria-pressed="true">🐾 ಪ್ರಾಣಿಗಳು</button>
+        <button class="category-tab" id="birdsTab"
+                type="button" aria-pressed="false">🦜 ಪಕ್ಷಿಗಳು</button>
+    </div>
+
+    <section class="animals-learning-layout">
+
+        <article class="animal-display-card">
+            <div class="animal-count" id="itemCount">ಪ್ರಾಣಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</div>
+
+            <div class="animal-visual" id="itemVisual"
+                 role="img" aria-label="ಪ್ರಾಣಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ">🐾</div>
+
+            <h2 id="itemName">ಸ್ವಾಗತ ಪುಟಾಣಿ ಕಲಿಕಾರ್ಥಿ!</h2>
+
+            <p id="itemDescription">
+                ಕಲಿಯಲು ಕೆಳಗಿನ ಪಟ್ಟಿಯಿಂದ ಒಂದು ಪ್ರಾಣಿ ಅಥವಾ ಪಕ್ಷಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.
+            </p>
+
+            <div class="animal-controls">
+                <button class="animal-control" id="previousItem"
+                        type="button" disabled>← ಹಿಂದಿನದು</button>
+                <button class="animal-control next-control" id="nextItem"
+                        type="button" disabled>ಮುಂದಿನದು →</button>
+            </div>
+
+            <div class="animal-progress">
+                <div class="animal-progress-fill" id="progressFill"></div>
+            </div>
+
+            <p class="progress-label" id="progressLabel">0 / 20 ಕಲಿತಿದ್ದೀರಿ</p>
+        </article>
+
+        <section class="animal-selector">
+            <h2 id="selectorTitle">ಒಂದು ಪ್ರಾಣಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</h2>
+            <div class="animal-grid" id="itemGrid"></div>
+        </section>
+
+    </section>
+</main>
+
+<script src="{{ url_for('static', filename='js/kannada-animals.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+/* EduCare English Classroom Advertisement Display */
+
+.advertisement-section {
+    width: 100%;
+    margin-top: 30px;
+}
+
+.advertisement-screen {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 620px;
+    min-height: 220px;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #17152b;
+    box-shadow: 0 12px 35px rgba(35, 25, 70, .13);
+}
+
+.advertisement-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity .7s ease;
+    background: #17152b;
+}
+
+.advertisement-media.active {
+    opacity: 1;
+}
+
+.advertisement-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(135deg, #6651d9, #9b87f2);
+}
+
+.advertisement-empty .ad-empty-icon {
+    font-size: clamp(38px, 7vw, 76px);
+    margin-bottom: 15px;
+}
+
+.advertisement-empty h2 {
+    margin: 0 0 10px;
+    font-size: clamp(19px, 3vw, 30px);
+}
+
+.advertisement-empty p {
+    margin: 0;
+    font-size: clamp(12px, 1.5vw, 16px);
+    opacity: .9;
+}
+
+.advertisement-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 35px 20px 15px;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    background: linear-gradient(transparent, rgba(0,0,0,.65));
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+.advertisement-screen:hover .advertisement-caption {
+    opacity: 1;
+}
+
+.advertisement-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.advertisement-controls button {
+    border: 1px solid #e4e0f4;
+    border-radius: 20px;
+    padding: 8px 15px;
+    background: white;
+    color: #6651d9;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.advertisement-controls button:focus-visible {
+    outline: 3px solid #9b87f2;
+    outline-offset: 3px;
+}
+
+.advertisement-indicator {
+    color: #77758a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .advertisement-section {
+        margin-top: 22px;
+    }
+
+    .advertisement-screen {
+        border-radius: 14px;
+        min-height: 180px;
+    }
+
+    .advertisement-controls {
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .advertisement-media,
+    .advertisement-caption {
+        transition: none;
+    }
+}
+
+/* FIXED-SCREEN EDUCARE STUDENT DASHBOARD */
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+.dashboard-layout {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.main-content {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.main-content > .topbar {
+    flex: 0 0 76px;
+}
+
+.main-content > .dashboard-content {
+    width: 100%;
+    max-width: none;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0;
+    padding: clamp(10px, 2vh, 22px) clamp(12px, 2vw, 30px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.dashboard-content > .advertisement-section {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-content > .advertisement-section > .advertisement-screen {
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+}
+
+.dashboard-content > .dashboard-footer {
+    flex: 0 0 auto;
+    margin-top: 10px;
+    padding: 10px 0 2px;
+}
+
+@media (max-width: 850px) {
+    .main-content > .topbar {
+        flex-basis: 65px;
+    }
+
+    .main-content > .dashboard-content {
+        padding: 10px 14px;
+    }
+}
+
+@media (max-height: 500px) {
+    .main-content > .topbar {
+        flex-basis: 55px;
+        height: 55px;
+    }
+
+    .main-content > .dashboard-content {
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }
+
+    .dashboard-content > .dashboard-footer {
+        margin-top: 4px;
+        padding-top: 4px;
+    }
+}
+
+/* FINAL: RESPONSIVE 16:9 ADVERTISEMENT DISPLAY */
+.main-content > .dashboard-content {
+    align-items: center;
+    justify-content: center;
+}
+
+.dashboard-content > .advertisement-section {
+    flex: 0 1 auto;
+    width: min(100%, calc((100dvh - 190px) * 16 / 9));
+    min-height: 0;
+}
+
+.dashboard-content > .advertisement-section > .advertisement-screen {
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    max-height: none;
+}
+
+img.advertisement-media {
+    object-fit: cover;
+}
+
+video.advertisement-media {
+    object-fit: contain;
+}
+
+
+
+/* FINAL FIX: Keep advertisement fully opaque and hide placeholder */
+img.advertisement-media.active {
+    opacity: 1;
+}
+
+.advertisement-empty[hidden] {
+    display: none !important;
+}
+
+/* 5px EduCare advertisement screen border */
+.dashboard-content > .advertisement-section > .advertisement-screen {
+    border: 5px solid #5b4bd8;
+    box-sizing: border-box;
+}

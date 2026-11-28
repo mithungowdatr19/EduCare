@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Number Learning | Smart Learn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/learning-pro.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/english-learning-header.css') }}">
+</head>
+<body>
+    <header class="english-topbar">
+    <a class="english-topbar-brand"
+       href="{{ url_for('student_dashboard') }}">
+        Smart Learn<span>.</span>
+    </a>
+    <h2 class="english-topbar-title">🔢 Number Learning</h2>
+    <a class="english-topbar-link"
+       href="{{ url_for('english_hub') }}">
+        Go to English Learning
+    </a>
+</header>
+
+    <main class="alphabet-container">
+        <div class="learning-heading">
+            <span class="tag">LET'S COUNT TOGETHER</span>
+            <h1>Number Learning 🔢</h1>
+            <p>Hello {{ student_name }}! Explore numbers from 1 to 100.</p>
+        </div>
+
+        <section class="alphabet-card">
+            <div class="letter-count" id="numberCount">Select a number to begin</div>
+
+            <div class="letter-display" id="numberDisplay" aria-live="polite">?</div>
+
+            <h2 id="numberWord">Select a number below to start learning.</h2>
+
+
+            <div class="alphabet-controls">
+                <button type="button" id="previousNumber" class="control-btn" disabled>
+                    ← Previous
+                </button>
+                <button type="button" id="nextNumber" class="control-btn next-btn" disabled>
+                    Next →
+                </button>
+            </div>
+
+            <div class="progress-track" role="progressbar"
+                 aria-label="Number learning progress"
+                 aria-valuemin="1" aria-valuemax="100" aria-valuenow="1"
+                 id="numberProgress">
+                <div class="progress-fill" id="numberProgressFill"></div>
+            </div>
+        </section>
+
+        <section class="alphabet-list-section">
+            <h2>Choose a number</h2>
+            <div class="number-grid" id="numberGrid"></div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/numbers.js') }}"></script>
+</body>
+</html>

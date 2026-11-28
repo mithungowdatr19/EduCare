@@ -1,0 +1,288 @@
+/* Kannada Animals & Birds - same English learning layout */
+
+body {
+    font-family: Arial, "Noto Sans Kannada", sans-serif;
+}
+
+.navbar .kannada-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    border: 1px solid #DCD5FF;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #F3F0FF, #E9E3FF);
+    color: #5544B5;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.navbar .kannada-back:hover {
+    background: #E9E3FF;
+}
+
+.animals-heading h1,
+.animals-heading p,
+.animal-display-card h2,
+.animal-display-card > p,
+.animal-selector h2,
+.animal-count,
+.animal-choice,
+.animal-control,
+.category-tab,
+.progress-label {
+    font-family: Arial, "Noto Sans Kannada", sans-serif;
+}
+
+.animals-heading p {
+    line-height: 1.8;
+}
+
+.animal-display-card h2 {
+    line-height: 1.5;
+}
+
+.animal-display-card > p:not(.progress-label) {
+    line-height: 1.9;
+}
+
+.animal-choice {
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.animal-control {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+@media(max-width:520px) {
+    .navbar .kannada-back {
+        padding: 8px;
+        font-size: 11px;
+    }
+}
+
+/* ==========================================
+   KANNADA ANIMALS - SCREEN FIT CORRECTIONS
+   ========================================== */
+
+.kannada-animals-page,
+.kannada-animals-page * {
+    box-sizing: border-box;
+}
+
+.kannada-animals-page {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Three-column navbar: brand | title | back button */
+.kannada-animals-page .kannada-page-header {
+    width: 100%;
+    height: 76px;
+    min-height: 76px;
+    padding: 0 clamp(20px, 5vw, 75px);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+}
+
+.kannada-animals-page .kannada-page-header .logo {
+    justify-self: start;
+    white-space: nowrap;
+    font-size: 25px;
+}
+
+.kannada-animals-page .kannada-page-header .kannada-page-title {
+    position: static;
+    transform: none;
+    justify-self: center;
+    text-align: center;
+    white-space: nowrap;
+    font-size: clamp(16px, 1.5vw, 21px);
+}
+
+.kannada-animals-page .kannada-page-header > a:not(.logo) {
+    justify-self: end;
+    margin: 0;
+    padding: 11px 16px;
+    white-space: nowrap;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+/* Main page spacing */
+.kannada-animals-page .animals-container {
+    width: min( calc(100% - 64px), 1600px);
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 22px 0 28px;
+}
+
+/* Reduce unnecessary vertical gaps */
+.kannada-animals-page .animals-heading {
+    margin-bottom: 18px;
+}
+
+.kannada-animals-page .category-tabs {
+    margin-bottom: 18px;
+}
+
+/* Keep both learning panels within the screen */
+.kannada-animals-page .animals-learning-layout {
+    height: clamp(480px, 58vh, 650px);
+    min-height: 0;
+    align-items: stretch;
+    gap: 20px;
+}
+
+.kannada-animals-page .animal-display-card,
+.kannada-animals-page .animal-selector {
+    min-height: 0;
+    height: 100%;
+}
+
+/* Keep the animal selection panel scrollable */
+.kannada-animals-page .animal-selector {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.kannada-animals-page .animal-grid {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px 6px 12px 2px;
+}
+
+/* Keep the display panel content inside its card */
+.kannada-animals-page .animal-display-card {
+    overflow: hidden;
+}
+
+/* Tablet and mobile */
+@media (max-width: 900px) {
+    .kannada-animals-page .kannada-page-header {
+        grid-template-columns: 1fr auto;
+        height: auto;
+        min-height: 68px;
+        padding: 12px 18px;
+        row-gap: 8px;
+    }
+
+    .kannada-animals-page .kannada-page-header .kannada-page-title {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: center;
+        white-space: normal;
+    }
+
+    .kannada-animals-page .kannada-page-header > a:not(.logo) {
+        grid-column: 2;
+        grid-row: 1;
+        font-size: 12px;
+        padding: 9px 11px;
+    }
+
+    .kannada-animals-page .animals-container {
+        width: calc(100% - 32px);
+    }
+
+    .kannada-animals-page .animals-learning-layout {
+        height: auto;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .kannada-animals-page .animal-display-card {
+        min-height: 480px;
+    }
+
+    .kannada-animals-page .animal-selector {
+        height: auto;
+        max-height: 650px;
+        min-height: 400px;
+    }
+
+    .kannada-animals-page .animal-grid {
+        overflow-y: auto;
+    }
+}
+
+@media (max-width: 520px) {
+    .kannada-animals-page .kannada-page-header .logo {
+        font-size: 18px;
+    }
+
+    .kannada-animals-page .kannada-page-header > a:not(.logo) {
+        font-size: 10px;
+        padding: 8px;
+    }
+
+    .kannada-animals-page .animals-container {
+        width: calc(100% - 22px);
+    }
+
+    .kannada-animals-page .animal-display-card {
+        min-height: 440px;
+    }
+}
+
+/* Final viewport alignment and bottom spacing */
+.kannada-animals-page .animals-container {
+    padding-top: 12px !important;
+    padding-bottom: 36px !important;
+}
+
+.kannada-animals-page .animals-heading {
+    margin-bottom: 12px !important;
+}
+
+.kannada-animals-page .category-tabs {
+    margin-bottom: 12px !important;
+}
+
+.kannada-animals-page .animals-learning-layout {
+    height: min(54vh, 540px) !important;
+    min-height: 430px !important;
+    margin-bottom: 24px !important;
+}
+
+.kannada-animals-page .animal-display-card,
+.kannada-animals-page .animal-selector {
+    height: 100%;
+    min-height: 0;
+}
+
+.kannada-animals-page .animal-grid {
+    min-height: 0;
+    overflow-y: auto;
+}
+
+/* Smaller laptop screens */
+@media (max-height: 800px) and (min-width: 901px) {
+    .kannada-animals-page .animals-container {
+        padding-top: 8px !important;
+        padding-bottom: 30px !important;
+    }
+
+    .kannada-animals-page .animals-heading {
+        margin-bottom: 8px !important;
+    }
+
+    .kannada-animals-page .category-tabs {
+        margin-bottom: 10px !important;
+    }
+
+    .kannada-animals-page .animals-learning-layout {
+        height: 52vh !important;
+        min-height: 390px !important;
+    }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Learn | Accessible Learning Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+<body class="home-page">
+
+<header class="home-nav">
+    <a href="/" class="home-brand">Smart Learn<span>.</span></a>
+
+    <nav class="home-nav-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/student/dashboard">Dashboard</a>
+    </nav>
+
+    <div class="home-auth">
+        <a href="/login" class="nav-login">Login</a>
+        <a href="/register" class="nav-signup">Sign Up</a>
+    </div>
+</header>
+
+<main>
+    <section class="home-hero">
+        <div class="hero-copy">
+            <span class="hero-label">ACCESSIBLE LEARNING FOR EVERYONE</span>
+            <h1>WELCOME TO <span>SMART LEARN</span></h1>
+            <h2>Learning made simple,<br>for everyone.</h2>
+            <p>
+                Explore alphabets, numbers, colors, shapes and mathematics
+                through interactive activities, pictures and audio support.
+                Learn at your own pace in a friendly environment.
+            </p>
+
+            <div class="hero-actions">
+                <a href="/register" class="hero-primary">Get Started <span>→</span></a>
+                <a href="/login" class="hero-secondary">Student Login</a>
+                <a href="/teacher/login" class="hero-secondary teacher-login-link">Teacher Login</a>
+            </div>
+
+            <div class="hero-note">
+                <span>✓</span> Simple interface
+                <span>✓</span> Audio learning
+                <span>✓</span> Learn at your pace
+            </div>
+        </div>
+
+        <div class="hero-art" aria-label="Learning illustration">
+            <div class="art-circle"></div>
+            <div class="art-card art-main">
+                <div class="art-emoji">📚</div>
+                <h3>Every learner can grow</h3>
+                <p>Small steps. Great progress.</p>
+            </div>
+            <div class="art-card art-float art-letter">A</div>
+            <div class="art-card art-float art-number">123</div>
+            <div class="art-card art-float art-star">⭐</div>
+        </div>
+    </section>
+
+</main>
+
+
+
+</body>
+</html>

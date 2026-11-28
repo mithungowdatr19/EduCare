@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ಹಣ್ಣುಗಳು ಮತ್ತು ತರಕಾರಿಗಳು | Smart Learn</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/learning-pro.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/fruits.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kannada-header.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kannada-fruits.css') }}">
+</head>
+<body class="kannada-fruits-page">
+
+<header class="navbar kannada-page-header">
+    <a href="{{ url_for('student_dashboard') }}" class="logo">
+        Smart Learn<span>.</span>
+    </a>
+
+    <h2 class="kannada-page-title">🍎 ಹಣ್ಣುಗಳು ಮತ್ತು ತರಕಾರಿಗಳು</h2>
+
+    <a href="{{ url_for('kannada_hub') }}">
+        ಕನ್ನಡ ಕಲಿಕೆಗೆ ಹಿಂತಿರುಗಿ
+    </a>
+</header>
+
+<main class="animals-container">
+    <section class="fruits-heading">
+        <span class="fruits-tag">ನೋಡಿ • ಕೇಳಿ • ಕಲಿಯಿರಿ</span>
+        <h1>ಹಣ್ಣುಗಳು ಮತ್ತು ತರಕಾರಿಗಳು 🍎🥕</h1>
+        <p>ನಮಸ್ಕಾರ {{ student_name }}! ಬನ್ನಿ, ಹಣ್ಣುಗಳು ಮತ್ತು ತರಕಾರಿಗಳನ್ನು ಕಲಿಯೋಣ.</p>
+    </section>
+
+    <div class="category-tabs" role="group" aria-label="ಕಲಿಕೆಯ ವಿಭಾಗ">
+        <button class="category-tab active" id="fruitsTab"
+                type="button" aria-pressed="true">🍎 ಹಣ್ಣುಗಳು</button>
+        <button class="category-tab" id="vegetablesTab"
+                type="button" aria-pressed="false">🥕 ತರಕಾರಿಗಳು</button>
+    </div>
+
+    <section class="animals-learning-layout">
+        <article class="animal-display-card">
+            <div class="animal-count" id="itemCount">ಹಣ್ಣನ್ನು ಆಯ್ಕೆಮಾಡಿ</div>
+            <div class="animal-visual" id="itemVisual"
+                 role="img" aria-label="ಹಣ್ಣನ್ನು ಆಯ್ಕೆಮಾಡಿ">🍎</div>
+            <h2 id="itemName">ಹಣ್ಣುಗಳ ಲೋಕಕ್ಕೆ ಸ್ವಾಗತ!</h2>
+            <p id="itemDescription">ಕಲಿಯಲು ಕೆಳಗಿನ ಪಟ್ಟಿಯಿಂದ ಒಂದು ಹಣ್ಣನ್ನು ಆಯ್ಕೆಮಾಡಿ.</p>
+
+            <div class="animal-controls">
+                <button class="animal-control" id="previousItem"
+                        type="button" disabled>← ಹಿಂದಿನದು</button>
+                <button class="animal-control next-control" id="nextItem"
+                        type="button" disabled>ಮುಂದಿನದು →</button>
+            </div>
+
+            <div class="animal-progress">
+                <div class="animal-progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-label" id="progressLabel">0 / 20 ಕಲಿತಿದ್ದೀರಿ</p>
+        </article>
+
+        <section class="animal-selector">
+            <h2 id="selectorTitle">ಒಂದು ಹಣ್ಣನ್ನು ಆಯ್ಕೆಮಾಡಿ</h2>
+            <div class="animal-grid" id="itemGrid"></div>
+        </section>
+    </section>
+</main>
+
+<script src="{{ url_for('static', filename='js/kannada-fruits.js') }}"></script>
+</body>
+</html>

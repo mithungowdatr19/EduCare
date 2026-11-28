@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>हिंदी गणित सीखें | Smart Learn</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/learning-pro.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/english-learning-header.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/hindi_mathematics.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/hindi_math_viewport.css') }}">
+</head>
+
+<body class="hindi-math-page">
+
+<header class="english-topbar">
+    <a class="english-topbar-brand"
+       href="{{ url_for('student_dashboard') }}">
+        Smart Learn<span>.</span>
+    </a>
+
+    <h2 class="english-topbar-title">🧮 हिंदी गणित</h2>
+
+    <a class="english-topbar-link"
+       href="{{ url_for('hindi.hindi_hub') }}">
+        Go to Hindi Learning
+    </a>
+</header>
+
+<main class="km-container">
+
+    <section class="km-heading">
+        <span class="km-tag">मज़े से गणित सीखें</span>
+        <h1>आइए, गणित सीखें! 🧮</h1>
+        <p>नमस्ते {{ student_name }}! आइए, सरल गणित सीखें।</p>
+    </section>
+
+    <section class="km-card">
+
+        <div id="kmOperationSelection">
+            <h2>आप क्या सीखना चाहते हैं?</h2>
+            <p>एक गतिविधि चुनें।</p>
+
+            <div class="km-operation-grid">
+
+                <button type="button"
+                        class="km-operation km-addition"
+                        id="kmAdditionButton">
+                    <span>➕</span>
+                    <strong>जोड़</strong>
+                    <small>संख्याओं को जोड़ें</small>
+                </button>
+
+                <button type="button"
+                        class="km-operation km-subtraction"
+                        id="kmSubtractionButton">
+                    <span>➖</span>
+                    <strong>घटाव</strong>
+                    <small>संख्याओं को घटाएँ</small>
+                </button>
+
+            </div>
+        </div>
+
+        <div id="kmQuestionArea" hidden>
+
+            <div class="km-topline">
+                <button type="button" id="kmChangeOperation">
+                    ← गतिविधि बदलें
+                </button>
+
+                <span id="kmQuestionCount">प्रश्न 1</span>
+            </div>
+
+            <div class="km-progress-track">
+                <div id="kmProgressFill"></div>
+            </div>
+
+            <h2 id="kmInstruction">प्रश्न हल करें</h2>
+
+            <div class="km-question"
+                 id="kmQuestion"
+                 aria-live="polite">?</div>
+
+            <p id="kmPrompt">सही उत्तर चुनें।</p>
+
+            <div class="km-answer-grid" id="kmAnswerGrid"></div>
+
+            <div id="kmFeedback"
+                 class="km-feedback"
+                 role="status"
+                 aria-live="polite"></div>
+
+            <button type="button"
+                    id="kmNextQuestion"
+                    hidden>
+                अगला प्रश्न →
+            </button>
+
+            <div class="km-score">
+                सही उत्तर:
+                <strong id="kmCorrectScore">0</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/hindi_mathematics.js') }}"></script>
+
+</body>
+</html>

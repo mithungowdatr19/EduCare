@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>हिंदी वर्णमाला | Smart Learn</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/learning-pro.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/english-learning-header.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/hindi-varnamala.css') }}">
+</head>
+
+<body>
+
+<header class="english-topbar">
+    <a class="english-topbar-brand"
+       href="{{ url_for('student_dashboard') }}">
+        Smart Learn<span>.</span>
+    </a>
+
+    <h2 class="english-topbar-title">हिंदी वर्णमाला</h2>
+
+    <a class="english-topbar-link"
+       href="{{ url_for('hindi.hindi_hub') }}">
+        Go to Hindi Learning
+    </a>
+</header>
+
+<main class="alphabet-container">
+
+    <div class="learning-heading">
+        <span class="tag">आइए साथ मिलकर सीखें</span>
+        <h1>हिंदी वर्णमाला 🔤</h1>
+        <p>नमस्ते {{ student_name }}! हिंदी के अक्षर सीखें।</p>
+    </div>
+
+    <section class="alphabet-card"
+             aria-label="Hindi alphabet learning activity">
+
+        <div class="letter-count" id="letterCount">
+            शुरू करने के लिए एक अक्षर चुनें
+        </div>
+
+        <div class="letter-display"
+             id="letterDisplay"
+             aria-live="polite">?</div>
+
+        <div class="example-emoji"
+             id="exampleEmoji"
+             aria-hidden="true">🔤</div>
+
+        <h2 id="exampleWord">
+            सीखना शुरू करने के लिए नीचे एक अक्षर चुनें।
+        </h2>
+
+        <div class="alphabet-controls">
+            <button type="button"
+                    id="previousButton"
+                    class="control-btn"
+                    disabled>
+                ← पिछला
+            </button>
+
+            <button type="button"
+                    id="nextButton"
+                    class="control-btn next-btn"
+                    disabled>
+                अगला →
+            </button>
+        </div>
+
+        <div class="progress-track"
+             role="progressbar"
+             aria-label="Hindi alphabet learning progress"
+             aria-valuemin="0"
+             aria-valuemax="13"
+             aria-valuenow="0"
+             id="progressTrack">
+
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </section>
+
+    <section class="alphabet-list-section hindi-list-panel">
+
+        <h2>हिंदी अक्षरमाला</h2>
+
+        <div class="hindi-category-tabs"
+             role="group"
+             aria-label="हिंदी अक्षर श्रेणी">
+
+            <button type="button"
+                    class="hindi-tab active"
+                    data-category="vowels"
+                    aria-pressed="true">
+                स्वर
+            </button>
+
+            <button type="button"
+                    class="hindi-tab"
+                    data-category="consonants"
+                    aria-pressed="false">
+                व्यंजन
+            </button>
+
+            <button type="button"
+                    class="hindi-tab"
+                    data-category="combined"
+                    aria-pressed="false">
+                संयुक्ताक्षर
+            </button>
+        </div>
+
+        <div class="hindi-category-description"
+             id="categoryDescription">
+            स्वर — हिंदी के स्वतंत्र स्वर अक्षर
+        </div>
+
+        <div class="alphabet-list hindi-letter-list"
+             id="alphabetList"
+             aria-label="हिंदी अक्षर चुनें">
+        </div>
+
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/hindi-varnamala.js') }}"></script>
+
+</body>
+</html>

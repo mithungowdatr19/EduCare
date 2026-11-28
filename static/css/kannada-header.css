@@ -1,0 +1,93 @@
+.kannada-page-header {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    min-height: 68px;
+    padding: 0 clamp(18px, 6vw, 85px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-bottom: 1px solid var(--edu-border);
+    box-shadow: 0 2px 10px rgba(30, 40, 70, 0.025);
+    z-index: 10;
+}
+
+.kannada-page-header .kannada-page-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    color: var(--edu-primary-dark);
+    font-size: 20px;
+    white-space: nowrap;
+}
+
+.kannada-page-header > a:not(.logo) {
+    margin-left: auto;
+}
+
+@media (max-width: 600px) {
+    .kannada-page-header {
+        height: 62px;
+        min-height: 62px;
+        padding: 0 12px;
+        gap: 8px;
+    }
+
+    .kannada-page-header .logo {
+        font-size: 18px;
+    }
+
+    .kannada-page-header .kannada-page-title {
+        font-size: 14px;
+    }
+
+    .kannada-page-header > a:not(.logo) {
+        padding: 8px;
+        font-size: 11px;
+    }
+}
+
+/* Dashboard green navigation theme */
+.kannada-page-header > a:not(.logo) {
+    background: #eaf8f0;
+    color: #25865c;
+    border: 1px solid #dcf1e4;
+}
+
+.kannada-page-header > a:not(.logo):hover {
+    background: #dcf1e4;
+    color: #25865c;
+}
+
+/* Dark green Kannada navigation bar */
+.kannada-page-header {
+    background: #176b4d;
+    border-bottom: 1px solid #12583f;
+    box-shadow: 0 2px 10px rgba(0, 50, 30, 0.15);
+}
+
+.kannada-page-header .logo,
+.kannada-page-header .kannada-page-title {
+    color: #ffffff;
+}
+
+.kannada-page-header .logo span {
+    color: #b8f3d8;
+}
+
+/* Restore original navigation button */
+.kannada-page-header > a:not(.logo) {
+    background: #edf0fc;
+    color: #40549f;
+    border: none;
+}
+
+.kannada-page-header > a:not(.logo):hover {
+    background: #e2e7fa;
+    color: #40549f;
+}

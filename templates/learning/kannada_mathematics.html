@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>ಕನ್ನಡ ಗಣಿತ ಕಲಿಕೆ | Smart Learn</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/learning-pro.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/kannada-header.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/kannada_mathematics.css') }}">
+</head>
+
+<body class="kannada-math-page">
+
+<header class="navbar kannada-page-header">
+    <a href="{{ url_for('student_dashboard') }}" class="logo">
+        Smart Learn<span>.</span>
+    </a>
+
+    <h2 class="kannada-page-title">🧮 ಗಣಿತ ಕಲಿಕೆ</h2>
+
+    <a href="{{ url_for('kannada_hub') }}">
+        ಕನ್ನಡ ಕಲಿಕೆಗೆ ಹಿಂತಿರುಗಿ
+    </a>
+</header>
+
+<main class="km-container">
+
+    <section class="km-heading">
+        <span class="km-tag">ನಲಿಯುತ್ತಾ ಗಣಿತ ಕಲಿಯೋಣ</span>
+        <h1>ಗಣಿತ ಕಲಿಯೋಣ! 🧮</h1>
+        <p>ನಮಸ್ಕಾರ {{ student_name }}! ಬನ್ನಿ, ಸರಳ ಗಣಿತ ಕಲಿಯೋಣ.</p>
+    </section>
+
+    <section class="km-card">
+
+        <div id="kmOperationSelection">
+            <h2>ನೀವು ಏನು ಕಲಿಯಲು ಬಯಸುತ್ತೀರಿ?</h2>
+            <p>ಒಂದು ಚಟುವಟಿಕೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.</p>
+
+            <div class="km-operation-grid">
+
+                <button type="button"
+                        class="km-operation km-addition"
+                        id="kmAdditionButton">
+                    <span>➕</span>
+                    <strong>ಸಂಕಲನ</strong>
+                    <small>ಸಂಖ್ಯೆಗಳನ್ನು ಕೂಡಿಸೋಣ</small>
+                </button>
+
+                <button type="button"
+                        class="km-operation km-subtraction"
+                        id="kmSubtractionButton">
+                    <span>➖</span>
+                    <strong>ವ್ಯವಕಲನ</strong>
+                    <small>ಸಂಖ್ಯೆಗಳನ್ನು ಕಳೆಯೋಣ</small>
+                </button>
+
+            </div>
+        </div>
+
+        <div id="kmQuestionArea" hidden>
+
+            <div class="km-topline">
+                <button type="button" id="kmChangeOperation">
+                    ← ಚಟುವಟಿಕೆ ಬದಲಿಸಿ
+                </button>
+
+                <span id="kmQuestionCount">ಪ್ರಶ್ನೆ 1</span>
+            </div>
+
+            <div class="km-progress-track">
+                <div id="kmProgressFill"></div>
+            </div>
+
+            <h2 id="kmInstruction">ಪ್ರಶ್ನೆಯನ್ನು ಬಿಡಿಸಿ</h2>
+
+            <div class="km-question"
+                 id="kmQuestion"
+                 aria-live="polite">?</div>
+
+            <p id="kmPrompt">ಸರಿಯಾದ ಉತ್ತರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.</p>
+
+            <div class="km-answer-grid" id="kmAnswerGrid"></div>
+
+            <div id="kmFeedback"
+                 class="km-feedback"
+                 role="status"
+                 aria-live="polite"></div>
+
+            <button type="button"
+                    id="kmNextQuestion"
+                    hidden>
+                ಮುಂದಿನ ಪ್ರಶ್ನೆ →
+            </button>
+
+            <div class="km-score">
+                ಸರಿಯಾದ ಉತ್ತರಗಳು:
+                <strong id="kmCorrectScore">0</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/kannada_mathematics.js') }}"></script>
+
+</body>
+</html>

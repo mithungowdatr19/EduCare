@@ -1,0 +1,22 @@
+html:has(body.hindi-math-page){width:100%;height:100%;overflow:hidden}
+body.hindi-math-page{width:100%;height:100vh;height:100dvh;min-height:0;margin:0;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.hindi-math-page .english-topbar{flex:0 0 58px;width:100%;height:58px;min-height:58px;box-sizing:border-box}
+.hindi-math-page .km-container{width:min(1320px,96%);height:auto;min-height:0;flex:1 1 0;box-sizing:border-box;margin:0 auto;padding:8px 0;display:flex;flex-direction:column;justify-content:center;gap:8px;overflow:hidden}
+.hindi-math-page .km-heading{flex:0 0 auto;margin:0;text-align:center}
+.hindi-math-page .km-heading h1{margin:4px 0;font-size:clamp(22px,2.5vw,30px);line-height:1.2}
+.hindi-math-page .km-heading p{margin:3px 0;font-size:15px;line-height:1.3}
+.hindi-math-page .km-card{width:100%;min-height:0;box-sizing:border-box;padding:clamp(10px,2vh,20px) clamp(14px,2.5vw,30px);border-radius:20px}
+.hindi-math-page .km-card h2{margin:4px 0 8px;font-size:clamp(19px,2vw,25px)}
+.hindi-math-page .km-topline{margin-bottom:8px}
+.hindi-math-page .km-progress-track{margin-bottom:10px}
+.hindi-math-page #kmInstruction{margin:6px 0;font-size:clamp(17px,2vw,22px)}
+.hindi-math-page .km-question{min-width:0;max-width:100%;box-sizing:border-box;margin:8px auto;padding:12px 25px;font-size:clamp(36px,4.5vw,58px)}
+.hindi-math-page #kmPrompt{margin:5px 0;font-size:16px}
+.hindi-math-page .km-answer-grid{gap:12px;margin:10px 0}
+.hindi-math-page .km-answer-button{min-width:0;min-height:54px;padding:8px;font-size:clamp(22px,2.5vw,29px)}
+.hindi-math-page .km-feedback{min-height:24px;margin:5px 0;font-size:16px}
+.hindi-math-page #kmNextQuestion{margin:6px auto;padding:8px 22px;font-size:15px}
+.hindi-math-page .km-score{margin-top:8px;padding:8px;font-size:14px}
+.hindi-math-page .km-score strong{font-size:19px}
+@media(max-height:760px){.hindi-math-page .km-container{padding:4px 0;gap:4px}.hindi-math-page .km-heading h1{font-size:22px;margin:2px 0}.hindi-math-page .km-heading p{font-size:13px;margin:2px 0}.hindi-math-page .km-card{padding:8px 16px}.hindi-math-page .km-question{margin:5px auto;padding:7px 18px;font-size:38px}.hindi-math-page .km-answer-grid{margin:6px 0}.hindi-math-page .km-answer-button{min-height:46px}.hindi-math-page .km-score{margin-top:4px;padding:5px}}
+@media(max-width:600px){.hindi-math-page .english-topbar{flex-basis:auto;min-height:58px;height:auto}.hindi-math-page .km-container{width:96%;padding:5px 0;gap:5px}.hindi-math-page .km-heading h1{font-size:clamp(19px,5vw,25px)}.hindi-math-page .km-heading p{font-size:12px}.hindi-math-page .km-card{padding:9px 8px;border-radius:14px}.hindi-math-page .km-topline{gap:6px}.hindi-math-page .km-question{width:fit-content;max-width:100%;font-size:clamp(29px,8vw,40px);padding:8px 12px}.hindi-math-page .km-answer-grid{gap:6px}.hindi-math-page .km-answer-button{min-height:44px;font-size:clamp(18px,5vw,23px)}.hindi-math-page .km-score{font-size:13px}}

@@ -1,0 +1,251 @@
+/* Kannada Varnamala - matching English Alphabet layout */
+
+@media (min-width: 900px) {
+    body:has(#kannadaList) {
+        overflow: hidden;
+    }
+
+    body:has(#kannadaList) .kannada-container {
+        width: min(96vw, 1450px) !important;
+        max-width: 1450px !important;
+        height: calc(100vh - 76px) !important;
+        min-height: 0 !important;
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) 480px !important;
+        grid-template-rows: auto minmax(0, 1fr) !important;
+        gap: 16px 22px !important;
+        overflow: hidden !important;
+        padding-top: 18px !important;
+        padding-bottom: 18px !important;
+        box-sizing: border-box !important;
+    }
+
+    body:has(#kannadaList) .kannada-container > .learning-heading {
+        grid-column: 1 / -1 !important;
+        margin: 0 !important;
+    }
+
+    body:has(#kannadaList) .kannada-container > .alphabet-card {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+        min-width: 0;
+        min-height: 0;
+        height: 100% !important;
+        overflow: auto;
+    }
+
+    body:has(#kannadaList) .kannada-list-panel {
+        grid-column: 2 !important;
+        grid-row: 2 !important;
+        position: sticky !important;
+        top: 12px !important;
+        align-self: stretch !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        max-height: 100% !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 22px 24px !important;
+        border-radius: 22px !important;
+        background: #ffffff !important;
+        border: 1px solid #e3e9f5 !important;
+        box-shadow: 0 15px 35px rgba(45, 59, 105, .07) !important;
+    }
+
+    body:has(#kannadaList) .kannada-letter-list {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        align-content: start !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        grid-auto-rows: 56px !important;
+        grid-template-rows: none !important;
+        gap: 10px !important;
+        padding: 4px 7px 12px 2px !important;
+        scrollbar-width: thin;
+        scrollbar-color: #9aafe6 #edf2fc;
+    }
+
+    body:has(#kannadaList) .kannada-letter-choice {
+        width: 100% !important;
+        height: 56px !important;
+        min-height: 56px !important;
+        gap: 3px !important;
+        border-radius: 10px !important;
+    }
+}
+
+body:has(#kannadaList) .kannada-letter-display {
+    font-family: "Noto Sans Kannada", "Noto Sans", sans-serif;
+    line-height: 1.35;
+}
+
+body:has(#kannadaList) .kannada-letter-choice {
+    font-family: "Noto Sans Kannada", "Noto Sans", sans-serif;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+body:has(#kannadaList) .kannada-letter-choice span {
+    font-size: 23px;
+    line-height: 1.2;
+}
+
+body:has(#kannadaList) .kannada-letter-choice small {
+    font-size: 11px !important;
+    line-height: 1.2;
+}
+
+body:has(#kannadaList) .kannada-category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+}
+
+body:has(#kannadaList) .kannada-tab {
+    flex: 1 1 auto;
+    min-height: 38px;
+    padding: 7px 10px;
+    border: 1px solid #dce3f0;
+    border-radius: 9px;
+    background: #f5f7fc;
+    color: #52618d;
+    font-family: "Noto Sans Kannada", "Noto Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+body:has(#kannadaList) .kannada-tab.active,
+body:has(#kannadaList) .kannada-tab[aria-pressed="true"] {
+    background: linear-gradient(135deg, #657be0, #4b60b6);
+    border-color: #5368bd;
+    color: #ffffff;
+}
+
+body:has(#kannadaList) .kannada-tab:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+body:has(#kannadaList) .kannada-category-description {
+    color: #65718a;
+    font-family: "Noto Sans Kannada", "Noto Sans", sans-serif;
+    font-size: 12px;
+    margin: 0 0 12px;
+}
+
+body:has(#kannadaList) .kannada-letter-choice[aria-pressed="true"] {
+    background: linear-gradient(135deg, #657be0, #4b60b6) !important;
+    border-color: #5368bd !important;
+    color: #ffffff !important;
+}
+
+body:has(#kannadaList) .kannada-letter-choice:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+@media (max-width: 899px) {
+    body:has(#kannadaList) {
+        overflow: auto;
+    }
+
+    body:has(#kannadaList) .kannada-container {
+        width: min(94%, 900px) !important;
+        height: auto !important;
+        min-height: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: visible !important;
+        gap: 18px !important;
+    }
+
+    body:has(#kannadaList) .kannada-list-panel {
+        position: static !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 18px !important;
+    }
+
+    body:has(#kannadaList) .kannada-letter-list {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        grid-auto-rows: 54px;
+        gap: 8px !important;
+    }
+
+    body:has(#kannadaList) .kannada-letter-choice {
+        min-height: 54px !important;
+        border-radius: 9px !important;
+    }
+
+    body:has(#kannadaList) .kannada-letter-choice span {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 420px) {
+    body:has(#kannadaList) .kannada-letter-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+
+    body:has(#kannadaList) .kannada-tab {
+        font-size: 11px;
+        padding: 7px 5px;
+    }
+}
+
+/* Larger Varnamala display with a perfectly fitted Kannada character */
+body:has(#kannadaList) .kannada-letter-display {
+    width: 225px !important;
+    height: 225px !important;
+    min-width: 225px !important;
+    min-height: 225px !important;
+    max-width: 90% !important;
+    aspect-ratio: 1 / 1 !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 18px !important;
+    overflow: hidden !important;
+    font-family: "Noto Sans Kannada", sans-serif !important;
+    font-size: clamp(61px, 8.1vw, 119px) !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+}
+
+@media (max-width: 899px) {
+    body:has(#kannadaList) .kannada-letter-display {
+        width: 198px !important;
+        height: 198px !important;
+        min-width: 198px !important;
+        min-height: 198px !important;
+        font-size: clamp(61px, 14.4vw, 101px) !important;
+    }
+}
+
+@media (max-width: 420px) {
+    body:has(#kannadaList) .kannada-letter-display {
+        width: 171px !important;
+        height: 171px !important;
+        min-width: 171px !important;
+        min-height: 171px !important;
+        font-size: 61px !important;
+    }
+}
+
+/* Show the Kannada letter only inside the main blue display */
+body:has(#kannadaList) #exampleEmoji,
+body:has(#kannadaList) #exampleWord {
+    display: none !important;
+}

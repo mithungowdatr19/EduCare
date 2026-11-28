@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Animals & Birds | Smart Learn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animals.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/english-learning-header.css') }}">
+</head>
+<body>
+<header class="english-topbar">
+    <a class="english-topbar-brand"
+       href="{{ url_for('student_dashboard') }}">
+        Smart Learn<span>.</span>
+    </a>
+    <h2 class="english-topbar-title">🐾 Animals & Birds</h2>
+    <a class="english-topbar-link"
+       href="{{ url_for('english_hub') }}">
+        Go to English Learning
+    </a>
+</header>
+
+<main class="animals-container">
+    <section class="animals-heading">
+        <span class="animals-tag">EXPLORE THE ANIMAL WORLD</span>
+        <h1>Animals & Birds 🐾</h1>
+        <p>Hello {{ student_name }}! Let's discover amazing animals and birds together.</p>
+    </section>
+
+    <div class="category-tabs" role="group" aria-label="Choose a learning category">
+        <button class="category-tab active" id="animalsTab" type="button" aria-pressed="true">🐾 Animals</button>
+        <button class="category-tab" id="birdsTab" type="button" aria-pressed="false">🦜 Birds</button>
+    </div>
+
+    <section class="animals-learning-layout">
+        <article class="animal-display-card">
+            <div class="animal-count" id="itemCount">Choose an animal to begin</div>
+            <div class="animal-visual" id="itemVisual" role="img" aria-label="Choose an animal">🐾</div>
+            <h2 id="itemName">Welcome Explorer!</h2>
+            <p id="itemDescription">Select an animal or bird from the list to learn about it.</p>
+            <div class="animal-controls">
+                <button class="animal-control" id="previousItem" type="button" disabled>← Previous</button>
+                <button class="animal-control next-control" id="nextItem" type="button" disabled>Next →</button>
+            </div>
+            <div class="animal-progress">
+                <div class="animal-progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-label" id="progressLabel">0 of 20 explored</p>
+        </article>
+
+        <section class="animal-selector">
+            <h2 id="selectorTitle">Choose an animal</h2>
+            <div class="animal-grid" id="itemGrid"></div>
+        </section>
+    </section>
+</main>
+
+<script src="{{ url_for('static', filename='js/animals.js') }}"></script>
+</body>
+</html>

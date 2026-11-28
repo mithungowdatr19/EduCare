@@ -1,0 +1,426 @@
+.hub-content {
+    max-width: 1350px;
+    margin: auto;
+    padding: 34px 43px 50px;
+}
+
+.hub-hero {
+    min-height: 205px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 35px 45px;
+    border-radius: 23px;
+    color: white;
+    overflow: hidden;
+}
+
+.english-hero {
+    background: linear-gradient(115deg, #6651d9, #9b87f2);
+}
+
+.kannada-hero {
+    background: linear-gradient(115deg, #087f75, #36b5a1);
+}
+
+.hub-eyebrow {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    opacity: .8;
+}
+
+.hub-hero h1 {
+    margin: 14px 0 9px;
+    font-size: clamp(26px, 3vw, 36px);
+    letter-spacing: -1px;
+}
+
+.hub-hero p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+    opacity: .9;
+}
+
+.hub-hero-icon {
+    width: 130px;
+    height: 130px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 35px;
+    background: #ffffff25;
+    font-size: 70px;
+    transform: rotate(5deg);
+}
+
+.hub-section {
+    margin-top: 38px;
+}
+
+.hub-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.hub-heading .hub-eyebrow {
+    color: #8170d9;
+}
+
+.hub-heading h2 {
+    margin: 8px 0 5px;
+    font-size: 25px;
+    letter-spacing: -.6px;
+}
+
+.hub-heading p {
+    margin: 0;
+    color: #85849a;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.hub-count {
+    padding: 9px 14px;
+    border-radius: 30px;
+    background: #f0edff;
+    color: #6b55df;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.hub-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.hub-card {
+    min-height: 235px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 23px;
+    overflow: hidden;
+    border: 1px solid transparent;
+    border-radius: 19px;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.hub-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 28px #28204412;
+}
+
+.purple-card { background: #f1eeff; border-color: #e7e1ff; }
+.blue-card { background: #edf5ff; border-color: #e0edff; }
+.orange-card { background: #fff3e9; border-color: #ffead8; }
+.green-card { background: #eaf8f1; border-color: #d9f0e4; }
+.pink-card { background: #fff0f5; border-color: #ffe2ec; }
+.yellow-card { background: #fff9e8; border-color: #f8edc9; }
+
+.hub-icon {
+    width: 53px;
+    height: 53px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: #ffffffb8;
+    font-size: 29px;
+}
+
+.hub-number {
+    position: absolute;
+    top: 28px;
+    right: 23px;
+    color: #77748b77;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.hub-card h3 {
+    margin: 18px 0 6px;
+    font-size: 17px;
+    color: #29273d;
+}
+
+.hub-card p {
+    margin: 0 0 18px;
+    color: #77758a;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.hub-go {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 13px;
+    border-top: 1px solid #00000012;
+    color: #5145a4;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.hub-go span {
+    font-size: 18px;
+}
+
+.kannada-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.kannada-card {
+    background: #e9f8f5;
+    border-color: #d5eee8;
+}
+
+.kannada-card .hub-icon {
+    color: #087f75;
+}
+
+.kannada-card .hub-go {
+    color: #087f75;
+}
+
+.kannada-symbol {
+    font-family: "Noto Sans Kannada", "Tunga", sans-serif;
+}
+
+.future-note {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 28px;
+    padding: 20px;
+    border: 1px dashed #d8d4e8;
+    border-radius: 16px;
+    background: #ffffffa8;
+}
+
+.future-note > span {
+    font-size: 27px;
+}
+
+.future-note strong {
+    font-size: 13px;
+}
+
+.future-note p {
+    margin: 5px 0 0;
+    color: #85849a;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.breadcrumb a {
+    color: #77768b;
+}
+
+@media (max-width: 1050px) {
+    .hub-grid,
+    .kannada-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hub-content {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    .hub-content {
+        padding: 22px 16px 35px;
+    }
+
+    .hub-hero {
+        min-height: 175px;
+        padding: 25px 22px;
+    }
+
+    .hub-hero-icon {
+        width: 75px;
+        height: 75px;
+        border-radius: 22px;
+        font-size: 43px;
+    }
+
+    .hub-grid,
+    .kannada-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .hub-card {
+        min-height: 215px;
+    }
+
+    .hub-heading {
+        align-items: flex-start;
+    }
+}
+
+/* ==========================================
+   EDUCARE PREMIUM GLOSSY ENGLISH CARDS
+   ========================================== */
+
+.hub-grid .hub-card {
+    border-width: 2px;
+    border-style: solid;
+    border-radius: 20px;
+
+    background-image:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.88) 0%,
+            rgba(255,255,255,.30) 35%,
+            rgba(255,255,255,.08) 100%
+        );
+
+    background-blend-mode: screen;
+
+    box-shadow:
+        inset 0 2px 3px rgba(255,255,255,.95),
+        inset 0 -2px 5px rgba(80,70,120,.05),
+        0 5px 14px rgba(60,50,100,.06);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+}
+
+/* Individual glossy border colors */
+.hub-grid .purple-card {
+    border-color: #C9B8FF;
+    background-color: #F1EEFF;
+}
+
+.hub-grid .blue-card {
+    border-color: #AFCFFF;
+    background-color: #EDF5FF;
+}
+
+.hub-grid .orange-card {
+    border-color: #FFC99F;
+    background-color: #FFF3E9;
+}
+
+.hub-grid .green-card {
+    border-color: #A9DFC2;
+    background-color: #EAF8F1;
+}
+
+.hub-grid .pink-card {
+    border-color: #FFBBD1;
+    background-color: #FFF0F5;
+}
+
+.hub-grid .yellow-card {
+    border-color: #F0D58A;
+    background-color: #FFF9E8;
+}
+
+/* Glossy hover effect */
+.hub-grid .hub-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        inset 0 2px 4px rgba(255,255,255,1),
+        0 12px 26px rgba(60,50,100,.13),
+        0 0 0 2px rgba(255,255,255,.65);
+}
+
+/* Keyboard accessibility */
+.hub-grid .hub-card:focus-visible {
+    outline: 3px solid #7964DF;
+    outline-offset: 4px;
+}
+
+/* Slightly glossy activity icons */
+.hub-grid .hub-icon {
+    border: 1px solid rgba(255,255,255,.9);
+    box-shadow:
+        inset 0 2px 4px rgba(255,255,255,.9),
+        0 3px 8px rgba(60,50,100,.06);
+}
+
+/* Smooth card number and Go section */
+.hub-grid .hub-go {
+    border-top-color: rgba(80,70,120,.13);
+}
+
+
+
+
+/* KANNADA GLOSSY COLORFUL CARDS */
+
+.kannada-grid .kannada-card {
+    border: 2px solid #b9a5ef !important;
+    border-radius: 22px;
+    box-shadow:
+        0 8px 22px rgba(93, 72, 160, 0.10),
+        inset 0 2px 5px rgba(255, 255, 255, 0.95);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.kannada-grid .kannada-card:nth-child(1) {
+    background: linear-gradient(145deg, #ffffff, #e8dfff) !important;
+    border-color: #9665e8 !important;
+}
+
+.kannada-grid .kannada-card:nth-child(2) {
+    background: linear-gradient(145deg, #ffffff, #ddf3ff) !important;
+    border-color: #39a5db !important;
+}
+
+.kannada-grid .kannada-card:nth-child(3) {
+    background: linear-gradient(145deg, #ffffff, #ffe5ef) !important;
+    border-color: #e66c9c !important;
+}
+
+.kannada-grid .kannada-card:nth-child(4) {
+    background: linear-gradient(145deg, #ffffff, #ffe9d5) !important;
+    border-color: #e99a45 !important;
+}
+
+.kannada-grid .kannada-card:nth-child(5) {
+    background: linear-gradient(145deg, #ffffff, #ddf7e9) !important;
+    border-color: #48b982 !important;
+}
+
+.kannada-grid .kannada-card:nth-child(6) {
+    background: linear-gradient(145deg, #ffffff, #fff4cc) !important;
+    border-color: #d9af35 !important;
+}
+
+.kannada-grid .kannada-card:nth-child(7) {
+    background: linear-gradient(145deg, #ffffff, #ddf2f4) !important;
+    border-color: #43a6ad !important;
+}
+
+.kannada-grid .kannada-card:nth-child(8) {
+    background: linear-gradient(145deg, #ffffff, #fce1d8) !important;
+    border-color: #e27e61 !important;
+}
+
+.kannada-grid .kannada-card:nth-child(9) {
+    background: linear-gradient(145deg, #ffffff, #e6e8ff) !important;
+    border-color: #777edb !important;
+}
+
+.kannada-grid .kannada-card:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 14px 28px rgba(70, 65, 130, 0.16),
+        inset 0 2px 6px rgba(255, 255, 255, 0.95);
+}

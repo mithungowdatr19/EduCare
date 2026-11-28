@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>हिंदी इंटरैक्टिव क्विज़ | EduCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/learning-pro.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/english-learning-header.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/hindi-quiz.css') }}">
+</head>
+<body>
+<header class="english-topbar">
+    <a class="english-topbar-brand"
+       href="{{ url_for('student_dashboard') }}">
+        EduCare<span>.</span>
+    </a>
+    <h2 class="english-topbar-title">🌟 हिंदी इंटरैक्टिव क्विज़</h2>
+    <a class="english-topbar-link"
+       href="{{ url_for('hindi.hindi_hub') }}">
+        Go to Hindi Learning
+    </a>
+</header>
+
+<main class="quiz-container">
+    <section class="quiz-card">
+        <h1>🌟 खेलें और सीखें!</h1>
+        <p class="quiz-subtitle">एक विषय चुनें और प्रश्नों के उत्तर दें।</p>
+
+        <section id="categorySelection">
+            <h2>आप किसका अभ्यास करना चाहेंगे?</h2>
+
+            <div class="quiz-category-grid">
+                <button class="quiz-category" data-category="alphabets">
+                    🔤<span>वर्णमाला</span>
+                </button>
+                <button class="quiz-category" data-category="numbers">
+                    🔢<span>संख्याएँ</span>
+                </button>
+                <button class="quiz-category" data-category="colors">
+                    🎨<span>रंग</span>
+                </button>
+                <button class="quiz-category" data-category="shapes">
+                    🔺<span>आकार</span>
+                </button>
+                <button class="quiz-category" data-category="mathematics">
+                    🧮<span>गणित</span>
+                </button>
+            </div>
+        </section>
+
+        <section id="questionArea" hidden>
+            <div class="quiz-topline">
+                <span id="categoryName"></span>
+                <span id="questionCount">प्रश्न 1 / 10</span>
+            </div>
+
+            <div class="quiz-progress">
+                <div id="quizProgressFill"></div>
+            </div>
+
+            <div id="quizQuestion" class="quiz-question">
+                शुरू करने के लिए एक विषय चुनें।
+            </div>
+
+            <div id="quizPrompt" class="quiz-prompt">
+                अपना उत्तर चुनें।
+            </div>
+
+            <div id="quizAnswers" class="quiz-answer-grid"></div>
+
+            <div id="quizFeedback" class="quiz-feedback" aria-live="polite"></div>
+
+            <button id="nextQuizQuestion" class="quiz-next" hidden>
+                अगला प्रश्न →
+            </button>
+
+            <button id="finishQuiz" class="quiz-next" hidden>
+                मेरा परिणाम देखें
+            </button>
+        </section>
+
+        <section id="quizCompletion" hidden>
+            <div class="quiz-completion-icon">🏆</div>
+            <h2>बहुत अच्छा प्रयास!</h2>
+            <p id="finalScore"></p>
+            <p id="saveStatus" aria-live="polite">आपका परिणाम सहेजा जा रहा है...</p>
+
+            <button id="practiceAgain" class="quiz-next">
+                फिर से अभ्यास करें
+            </button>
+            <button id="backToCategories" class="quiz-secondary">
+                दूसरा विषय चुनें
+            </button>
+        </section>
+        <a class="quiz-back" href="{{ url_for('hindi.hindi_hub') }}">
+            ← हिंदी सीखने पर वापस जाएँ
+        </a>
+    </section>
+</main>
+
+<script src="{{ url_for('static', filename='js/hindi-quiz.js') }}"></script>
+</body>
+</html>

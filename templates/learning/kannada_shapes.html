@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ಕನ್ನಡ ಆಕಾರಗಳ ಕಲಿಕೆ | Smart Learn</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/learning-pro.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kannada-header.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kannada_shapes.css') }}">
+</head>
+<body>
+
+<header class="navbar kannada-page-header">
+    <a href="{{ url_for('student_dashboard') }}" class="logo">
+        Smart Learn<span>.</span>
+    </a>
+
+    <h2 class="kannada-page-title">🔺 ಆಕಾರಗಳ ಕಲಿಕೆ</h2>
+
+    <a href="{{ url_for('kannada_hub') }}">
+        Go to Kannada Learning
+    </a>
+</header>
+
+<main class="alphabet-container kannada-shapes-container">
+
+    <div class="learning-heading">
+        <span class="tag">ಆಕಾರಗಳ ಸುಂದರ ಲೋಕಕ್ಕೆ ಸ್ವಾಗತ</span>
+        <h1>ಆಕಾರಗಳನ್ನು ಕಲಿಯೋಣ! 🔺</h1>
+        <p>ನಮಸ್ಕಾರ {{ student_name }}! ವಿವಿಧ ಆಕಾರಗಳನ್ನು ನೋಡಿ ಮತ್ತು ಕಲಿಯೋಣ.</p>
+    </div>
+
+    <section class="alphabet-card">
+        <div class="letter-count" id="shapeCount">ಆಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ</div>
+
+        <div class="shape-stage">
+            <div id="shapeDisplay" role="img"
+                 aria-label="ಯಾವುದೇ ಆಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿಲ್ಲ"></div>
+        </div>
+
+        <h2 id="shapeName">ಆಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ</h2>
+        <p id="shapeDescription">ಕಲಿಯಲು ಕೆಳಗಿನ ಯಾವುದೇ ಆಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.</p>
+
+        <div class="alphabet-controls">
+            <button class="control-btn" id="previousShape"
+                    type="button" disabled>← ಹಿಂದಿನದು</button>
+
+            <button class="control-btn next-btn" id="nextShape"
+                    type="button" disabled>ಮುಂದಿನದು →</button>
+        </div>
+
+        <div class="progress-track" id="shapeProgress"
+             role="progressbar"
+             aria-label="ಆಕಾರಗಳ ಕಲಿಕೆಯ ಪ್ರಗತಿ"
+             aria-valuemin="0"
+             aria-valuemax="20"
+             aria-valuenow="0">
+            <div class="progress-fill" id="shapeProgressFill"></div>
+        </div>
+
+        <p id="shapeAudioStatus" class="shape-audio-status"
+           role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="alphabet-list-section">
+        <h2>ಒಂದು ಆಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ</h2>
+        <p>ಆಕಾರದ ಮೇಲೆ ಒತ್ತಿದಾಗ ಅದರ ಹೆಸರು ಮತ್ತು ವಿವರಣೆಯನ್ನು ಕೇಳಬಹುದು.</p>
+        <div class="shape-grid" id="shapeGrid"></div>
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/kannada_shapes.js') }}"></script>
+</body>
+</html>

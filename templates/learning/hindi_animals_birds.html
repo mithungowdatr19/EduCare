@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>जानवर और पक्षी | EduCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/hindi-animals-birds.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/english-learning-header.css') }}">
+</head>
+<body>
+<header class="english-topbar">
+    <a class="english-topbar-brand"
+       href="{{ url_for('student_dashboard') }}">
+        Smart Learn<span>.</span>
+    </a>
+    <h2 class="english-topbar-title">🐾 जानवर और पक्षी</h2>
+    <a class="english-topbar-link"
+       href="{{ url_for('hindi.hindi_hub') }}">
+        Go to Hindi Learning
+    </a>
+</header>
+
+<main class="animals-container">
+    <section class="animals-heading">
+        <span class="animals-tag">जानवरों की दुनिया देखें</span>
+        <h1>जानवर और पक्षी 🐾</h1>
+        <p>नमस्ते {{ student_name }}! आइए जानवरों और पक्षियों को पहचानना सीखें।</p>
+    </section>
+
+    <div class="category-tabs" role="group" aria-label="सीखने की श्रेणी चुनें">
+        <button class="category-tab active" id="animalsTab" type="button" aria-pressed="true">🐾 जानवर</button>
+        <button class="category-tab" id="birdsTab" type="button" aria-pressed="false">🦜 पक्षी</button>
+    </div>
+
+    <section class="animals-learning-layout">
+        <article class="animal-display-card">
+            <div class="animal-count" id="itemCount">शुरू करने के लिए एक जानवर चुनें</div>
+            <div class="animal-visual" id="itemVisual" role="img" aria-label="एक जानवर चुनें">🐾</div>
+            <h2 id="itemName">स्वागत है!</h2>
+            <p id="itemDescription">सूची में से जानवर या पक्षी चुनकर उसके बारे में जानें।</p>
+            <div class="animal-controls">
+                <button class="animal-control" id="previousItem" type="button" disabled>← पिछला</button>
+                <button class="animal-control next-control" id="nextItem" type="button" disabled>अगला →</button>
+            </div>
+            <div class="animal-progress">
+                <div class="animal-progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-label" id="progressLabel">20 में से 0 सीखे</p>
+        </article>
+
+        <section class="animal-selector">
+            <h2 id="selectorTitle">एक जानवर चुनें</h2>
+            <div class="animal-grid" id="itemGrid"></div>
+        </section>
+    </section>
+</main>
+
+<script src="{{ url_for('static', filename='js/hindi-animals-birds.js') }}"></script>
+</body>
+</html>

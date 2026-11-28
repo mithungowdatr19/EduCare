@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kannada Varnamala | Smart Learn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/learning-pro.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kannada-header.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kannada.css') }}">
+</head>
+<body>
+    <header class="navbar kannada-page-header">
+        <a class="logo" href="{{ url_for('student_dashboard') }}">Smart Learn<span>.</span></a>
+        <h2 class="kannada-page-title">ಕನ್ನಡ ವರ್ಣಮಾಲೆ</h2>
+        <a href="{{ url_for('kannada_hub') }}">Go to Kannada Learning</a>
+    </header>
+
+    <main class="alphabet-container kannada-container">
+        <div class="learning-heading">
+            <span class="tag">ಕನ್ನಡ ಕಲಿಯೋಣ</span>
+            <h1>Kannada Varnamala ಅ</h1>
+            <p>ನಮಸ್ಕಾರ {{ student_name }}! ಕನ್ನಡ ಅಕ್ಷರಗಳನ್ನು ಕಲಿಯೋಣ.</p>
+        </div>
+
+        <section class="alphabet-card" aria-label="Kannada letter learning">
+            <div class="letter-count" id="letterCount">ಅಕ್ಷರವನ್ನು ಆಯ್ಕೆಮಾಡಿ</div>
+
+            <div class="letter-display kannada-letter-display"
+                 id="letterDisplay" aria-live="polite">ಅ</div>
+
+            <div class="example-emoji" id="exampleEmoji" aria-hidden="true">ಅ</div>
+
+            <h2 id="exampleWord">ಕೆಳಗಿನ ಅಕ್ಷರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.</h2>
+
+            <div class="alphabet-controls">
+                <button type="button" id="previousButton" class="control-btn" disabled>
+                    ← ಹಿಂದಿನದು
+                </button>
+                <button type="button" id="nextButton" class="control-btn next-btn" disabled>
+                    ಮುಂದಿನದು →
+                </button>
+            </div>
+
+            <div class="progress-track" id="progressTrack"
+                 role="progressbar" aria-label="Learning progress"
+                 aria-valuemin="0" aria-valuemax="13" aria-valuenow="0">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </section>
+
+        <section class="alphabet-list-section kannada-list-panel">
+            <h2>ಕನ್ನಡ ಅಕ್ಷರಮಾಲೆ</h2>
+
+            <div class="kannada-category-tabs" role="group" aria-label="Letter category">
+                <button type="button" class="kannada-tab active"
+                        data-category="vowels" aria-pressed="true">ಸ್ವರಗಳು</button>
+                <button type="button" class="kannada-tab"
+                        data-category="consonants" aria-pressed="false">ವ್ಯಂಜನಗಳು</button>
+                <button type="button" class="kannada-tab"
+                        data-category="combined" aria-pressed="false">ಸಂಯುಕ್ತಾಕ್ಷರಗಳು</button>
+            </div>
+
+            <div class="kannada-category-description" id="categoryDescription">
+                ಸ್ವರಗಳು — ಕನ್ನಡದ ಸ್ವತಂತ್ರ ಸ್ವರ ಅಕ್ಷರಗಳು
+            </div>
+
+            <div class="alphabet-list kannada-letter-list"
+                 id="kannadaList" aria-label="Choose a Kannada letter"></div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/kannada.js') }}"></script>
+</body>
+</html>

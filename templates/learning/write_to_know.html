@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Write to Know | Smart Learn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/write-to-know.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/english-learning-header.css') }}">
+</head>
+<body>
+    <header class="english-topbar">
+    <a class="english-topbar-brand"
+       href="{{ url_for('student_dashboard') }}">
+        Smart Learn<span>.</span>
+    </a>
+    <h2 class="english-topbar-title">✍️ Write to Know</h2>
+    <a class="english-topbar-link"
+       href="{{ url_for('english_hub') }}">
+        Go to English Learning
+    </a>
+</header>
+    
+
+
+    <main class="writing-only">
+        <div class="writing-board">
+            <canvas id="writingCanvas" aria-label="Writing canvas"></canvas>
+            <div class="canvas-tools">
+                <button type="button" id="penBtn">✏️ Pen</button>
+                <button type="button" id="undoBtn">↶ Undo</button>
+                <button type="button" id="clearBtn">⌫ Clear</button>
+                <button type="button" id="eraseBtn">🧽 Eraser</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/write-to-know.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>English Learning | Smart Learn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/language-hubs.css') }}">
+</head>
+<body>
+<div class="dashboard-layout">
+    <aside class="sidebar" id="sidebar">
+        <a href="{{ url_for('student_dashboard') }}" class="brand">
+            <span class="brand-icon">E</span>
+            <span>Smart Learn<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="sidebar-label">LANGUAGES</div>
+        <a class="nav-item dashboard-home-link"
+           href="{{ url_for('student_dashboard') }}"
+           title="Go to Dashboard"
+           aria-label="Go to Dashboard">
+            <span>⌂</span>
+            <span>Dashboard</span>
+        </a>
+
+        <nav class="sidebar-nav">
+            <a class="nav-item active" href="{{ url_for('english_hub') }}">
+                <span>🔤</span> English
+            </a>
+            <a class="nav-item" href="{{ url_for('kannada_hub') }}">
+                <span>ಅ</span> Kannada
+            </a>
+
+            <a class="nav-item" href="{{ url_for('hindi.hindi_hub') }}">
+                <span>अ</span>
+                <span class="hindi-label">Hindi</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="support-card">
+                <div class="support-icon">💜</div>
+                <h3>Keep learning!</h3>
+                <p>Every small step is a big achievement.</p>
+            </div>
+            <a class="logout-link" href="{{ url_for('auth.logout') }}">
+                <span>↪</span> Log out
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+            <div class="breadcrumb">
+                <a href="{{ url_for('student_dashboard') }}">Dashboard</a>
+                <span>/</span>
+                <strong>English Learning</strong>
+            </div>
+            <div class="topbar-right">
+                <div class="status-pill"><span></span> Learning space</div>
+                <div class="profile-avatar">{{ student_name[:1]|upper }}</div>
+            </div>
+        </header>
+
+        <div class="hub-content">
+            <section class="hub-hero english-hero">
+                <div>
+                    <span class="hub-eyebrow">YOUR ENGLISH CLASSROOM</span>
+                    <h1>Let's learn English! 👋</h1>
+                    <p>Choose an activity and explore at your own pace.</p>
+                </div>
+                <div class="hub-hero-icon">📚</div>
+            </section>
+
+            <section class="hub-section">
+                <div class="hub-heading">
+                    <div>
+                        <span class="hub-eyebrow">LEARNING ACTIVITIES</span>
+                        <h2>Explore English</h2>
+                        <p>Choose one of the activities below to get started.</p>
+                    </div>
+                    <span class="hub-count">9 Activities</span>
+                </div>
+
+                <div class="hub-grid">
+                    <a class="hub-card purple-card" href="{{ url_for('alphabet.alphabet_learning') }}">
+                        <span class="hub-icon">🔤</span>
+                        <span class="hub-number">01</span>
+                        <h3>Alphabets</h3>
+                        <p>Learn letters from A to Z.</p>
+                        <span class="hub-go">Go <span>→</span></span>
+                    </a>
+
+                    <a class="hub-card blue-card" href="{{ url_for('number.number_learning') }}">
+                        <span class="hub-icon">🔢</span>
+                        <span class="hub-number">02</span>
+                        <h3>Numbers</h3>
+                        <p>Explore numbers and counting.</p>
+                        <span class="hub-go">Go <span>→</span></span>
+                    </a>
+
+                    <a class="hub-card orange-card" href="{{ url_for('color.color_learning') }}">
+                        <span class="hub-icon">🎨</span>
+                        <span class="hub-number">03</span>
+                        <h3>Colors</h3>
+                        <p>Discover and recognize colors.</p>
+                        <span class="hub-go">Go <span>→</span></span>
+                    </a>
+
+                    <a class="hub-card green-card" href="{{ url_for('shape.shape_learning') }}">
+                        <span class="hub-icon">🔷</span>
+                        <span class="hub-number">04</span>
+                        <h3>Shapes</h3>
+                        <p>Explore different shapes.</p>
+                        <span class="hub-go">Go <span>→</span></span>
+                    </a>
+
+                    <a class="hub-card pink-card" href="{{ url_for('math.mathematics_learning') }}">
+                        <span class="hub-icon">🧮</span>
+                        <span class="hub-number">05</span>
+                        <h3>Mathematics</h3>
+                        <p>Practice basic mathematics.</p>
+                        <span class="hub-go">Go <span>→</span></span>
+                    </a>
+
+                    <a class="hub-card yellow-card" href="{{ url_for('write_know.write_to_know') }}">
+                        <span class="hub-icon">✍️</span>
+                        <span class="hub-number">06</span>
+                        <h3>Write to Know</h3>
+                        <p>Practice writing and recognition.</p>
+                        <span class="hub-go">Go <span>→</span></span>
+                    </a>
+
+                    <a class="hub-card green-card" href="{{ url_for('animals.animals_learning') }}">
+                        <span class="hub-icon">🐾</span>
+                        <span class="hub-number">07</span>
+                        <h3>Animals & Birds</h3>
+                        <p>Discover animals and birds.</p>
+                        <span class="hub-go">Go <span>→</span></span>
+                    </a>
+
+                    <a class="hub-card orange-card" href="{{ url_for('fruits.fruits_learning') }}">
+                        <span class="hub-icon">🍎🥕</span>
+                        <span class="hub-number">08</span>
+                        <h3>Fruits & Vegetables</h3>
+                        <p>Explore fruits and vegetables.</p>
+                        <span class="hub-go">Go <span>→</span></span>
+                    </a>
+
+                    <a class="hub-card purple-card" href="{{ url_for('quiz.quiz_learning') }}">
+                        <span class="hub-icon">⭐</span>
+                        <span class="hub-number">09</span>
+                        <h3>Interactive Quiz</h3>
+                        <p>Practice what you have learned.</p>
+                        <span class="hub-go">Go <span>→</span></span>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const sidebar = document.getElementById("sidebar");
+
+menuToggle.addEventListener("click", () => {
+    sidebar.classList.toggle("sidebar-open");
+});
+
+document.addEventListener("click", (event) => {
+    if (
+        window.innerWidth <= 850 &&
+        sidebar.classList.contains("sidebar-open") &&
+        !sidebar.contains(event.target) &&
+        !menuToggle.contains(event.target)
+    ) {
+        sidebar.classList.remove("sidebar-open");
+    }
+});
+</script>
+</body>
+</html>

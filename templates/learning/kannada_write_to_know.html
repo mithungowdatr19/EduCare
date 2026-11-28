@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ಕನ್ನಡ ಬರವಣಿಗೆ ಅಭ್ಯಾಸ | Smart Learn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kannada-write-to-know.css') }}">
+</head>
+<body>
+    <header class="kannada-topbar">
+        <a class="top-brand" href="{{ url_for('student_dashboard') }}">
+            Smart Learn<span>.</span>
+        </a>
+
+        <h2 class="top-title">✍️ ಕನ್ನಡ ಬರವಣಿಗೆ ಅಭ್ಯಾಸ</h2>
+
+        <a class="top-link" href="{{ url_for('kannada_hub') }}">
+            Go to Kannada Learning
+        </a>
+    </header>
+
+    <main class="writing-only">
+        <div class="writing-board">
+            <canvas id="kannadaWritingCanvas"
+                    aria-label="ಕನ್ನಡ ಬರೆಯುವ ಫಲಕ"></canvas>
+
+            <div class="canvas-tools">
+                <button type="button" id="knPenBtn" class="active">
+                    ✏️ ಪೆನ್
+                </button>
+
+                <button type="button" id="knUndoBtn">
+                    ↶ ಹಿಂದಕ್ಕೆ
+                </button>
+
+                <button type="button" id="knClearBtn">
+                    ⌫ ಅಳಿಸಿ
+                </button>
+
+                <button type="button" id="knEraseBtn">
+                    🧽 ಅಳಿಸುವ ಸಾಧನ
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/kannada-write-to-know.js') }}"></script>
+</body>
+</html>

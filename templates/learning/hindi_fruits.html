@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>फल और सब्जियाँ | EduCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/hindi-fruits.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/english-learning-header.css') }}">
+</head>
+<body>
+<header class="english-topbar">
+    <a class="english-topbar-brand"
+       href="{{ url_for('student_dashboard') }}">
+        Smart Learn<span>.</span>
+    </a>
+    <h2 class="english-topbar-title">🍎 फल और सब्जियाँ</h2>
+    <a class="english-topbar-link"
+       href="{{ url_for('hindi.hindi_hub') }}">
+        हिंदी सीखने पर जाएँ
+    </a>
+</header>
+
+<main class="animals-container">
+    <section class="fruits-heading">
+        <span class="fruits-tag">फल और सब्जियों की दुनिया देखें</span>
+        <h1>फल और सब्जियाँ 🍎🥕</h1>
+        <p>नमस्ते {{ student_name }}! आइए स्वादिष्ट फल और सेहतमंद सब्जियों को पहचानना सीखें।</p>
+    </section>
+
+    <div class="category-tabs" role="group" aria-label="सीखने की श्रेणी चुनें">
+        <button class="category-tab active" id="fruitsTab" type="button" aria-pressed="true">🍎 फल</button>
+        <button class="category-tab" id="vegetablesTab" type="button" aria-pressed="false">🥕 सब्जियाँ</button>
+    </div>
+
+    <section class="animals-learning-layout">
+        <article class="animal-display-card">
+            <div class="animal-count" id="itemCount">शुरू करने के लिए एक चीज़ चुनें</div>
+            <div class="animal-visual" id="itemVisual" role="img" aria-label="अभी कुछ नहीं चुना गया है"></div>
+            <h2 id="itemName"></h2>
+            <p id="itemDescription"></p>
+            <div class="animal-controls">
+                <button class="animal-control" id="previousItem" type="button" disabled>← पिछला</button>
+                <button class="animal-control next-control" id="nextItem" type="button" disabled>अगला →</button>
+            </div>
+            <div class="animal-progress">
+                <div class="animal-progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-label" id="progressLabel">20 में से 0 सीखे</p>
+        </article>
+
+        <section class="animal-selector">
+            <h2 id="selectorTitle">एक फल चुनें</h2>
+            <div class="animal-grid" id="itemGrid"></div>
+        </section>
+    </section>
+</main>
+
+<script src="{{ url_for('static', filename='js/hindi-fruits.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,1154 @@
+
+
+:root {
+    --ink: #24233a;
+    --muted: #85849a;
+    --purple: #7661e9;
+    --surface: #ffffff;
+    --page: #f7f7fc;
+    --line: #eeedf5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: Inter, 'Segoe UI', Arial, sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.dashboard-layout {
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 255px;
+    height: 100vh;
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    padding: 27px 19px 20px;
+    background: #fff;
+    border-right: 1px solid var(--line);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 10px 34px;
+    font-family: Inter, 'Segoe UI', Arial, sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.brand-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    color: white;
+    background: linear-gradient(140deg, #9a83ff, #654ee0);
+    border-radius: 13px;
+    box-shadow: 0 7px 16px #7661e944;
+}
+
+.brand-dot {
+    color: #8068f0;
+}
+
+.sidebar-label {
+    padding: 0 12px 12px;
+    color: #aaa8b9;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.sidebar-nav {
+    display: grid;
+    gap: 6px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 13px;
+    border-radius: 12px;
+    color: #77768b;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s ease;
+}
+
+.nav-item span {
+    width: 22px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    color: #6b55df;
+    background: #f1efff;
+}
+
+.nav-item.active {
+    font-weight: 800;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.support-card {
+    padding: 17px;
+    background: linear-gradient(140deg, #f2efff, #f8f5ff);
+    border: 1px solid #ebe6ff;
+    border-radius: 17px;
+}
+
+.support-icon {
+    font-size: 24px;
+}
+
+.support-card h3 {
+    margin: 10px 0 5px;
+    font-size: 14px;
+}
+
+.support-card p {
+    margin: 0;
+    color: #85819e;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.logout-link {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 20px 12px 5px;
+    color: #88869a;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.logout-link:hover {
+    color: #e05b72;
+}
+
+.main-content {
+    margin-left: 255px;
+    min-height: 100vh;
+}
+
+.topbar {
+    height: 76px;
+    padding: 0 43px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255,255,255,.88);
+    border-bottom: 1px solid var(--line);
+}
+
+.breadcrumb {
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    color: #aaa8b8;
+    font-size: 12px;
+}
+
+.breadcrumb strong {
+    color: #38364c;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.status-pill {
+    padding: 9px 13px;
+    border: 1px solid #e9e7f1;
+    border-radius: 30px;
+    color: #77748b;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status-pill span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 6px;
+    background: #41c997;
+    border-radius: 50%;
+}
+
+.profile-avatar {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #eeeaff;
+    color: #6b55df;
+    font-weight: 800;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+.dashboard-content {
+    max-width: 1350px;
+    margin: auto;
+    padding: 34px 43px 25px;
+}
+
+.welcome-banner {
+    min-height: 250px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: 38px 48px;
+    color: white;
+    background: linear-gradient(110deg, #6651d9 0%, #816ce9 60%, #a18df4 100%);
+    border-radius: 23px;
+    box-shadow: 0 15px 35px #7864e82c;
+}
+
+.welcome-copy {
+    max-width: 570px;
+    position: relative;
+    z-index: 2;
+}
+
+.welcome-tag,
+.eyebrow {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.welcome-tag {
+    color: #e2dcff;
+}
+
+.welcome-copy h1 {
+    margin: 17px 0 11px;
+    font-family: Inter, 'Segoe UI', Arial, sans-serif;
+    font-size: clamp(27px, 3.2vw, 39px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+}
+
+.welcome-copy p {
+    max-width: 490px;
+    margin: 0 0 23px;
+    color: #eeeaff;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.primary-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 17px;
+    padding: 13px 19px;
+    border-radius: 10px;
+    background: white;
+    color: #6550d5;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.primary-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #33217b55;
+}
+
+.welcome-art {
+    width: 300px;
+    height: 220px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.art-circle {
+    position: absolute;
+    width: 195px;
+    height: 195px;
+    top: 10px;
+    right: 28px;
+    border: 1px solid #ffffff55;
+    border-radius: 50%;
+    background: #ffffff19;
+}
+
+.art-book {
+    position: absolute;
+    top: 52px;
+    right: 73px;
+    font-size: 95px;
+    transform: rotate(-9deg);
+    filter: drop-shadow(0 13px 12px #3c2c8b44);
+}
+
+.art-pencil {
+    position: absolute;
+    right: 12px;
+    bottom: 30px;
+    font-size: 47px;
+    transform: rotate(-25deg);
+}
+
+.art-star {
+    position: absolute;
+    color: #fff1a9;
+}
+
+.star-one {
+    top: 10px;
+    right: 15px;
+    font-size: 30px;
+}
+
+.star-two {
+    bottom: 15px;
+    right: 190px;
+    font-size: 36px;
+}
+
+.art-spark {
+    position: absolute;
+    top: 110px;
+    left: 10px;
+    color: #ffeb9c;
+    font-size: 25px;
+}
+
+.section-heading {
+    margin: 39px 0 22px;
+}
+
+.eyebrow {
+    color: #9b91c8;
+}
+
+.section-heading h2 {
+    margin: 8px 0 5px;
+    font-family: Inter, 'Segoe UI', Arial, sans-serif;
+    font-size: 23px;
+    letter-spacing: -.6px;
+}
+
+.section-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.learning-card {
+    min-height: 218px;
+    display: flex;
+    flex-direction: column;
+    padding: 21px;
+    overflow: hidden;
+    border: 1px solid transparent;
+    border-radius: 18px;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.learning-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 28px #29264b13;
+}
+
+.card-purple { background: #f1edff; border-color: #e9e2ff; }
+.card-blue { background: #eaf4ff; border-color: #dcecff; }
+.card-orange { background: #fff2e8; border-color: #ffe8d7; }
+.card-green { background: #eaf8f0; border-color: #dcf1e4; }
+.card-pink { background: #fff0f5; border-color: #ffe3ec; }
+.card-yellow { background: #fff8df; border-color: #f8edc8; }
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-icon {
+    width: 49px;
+    height: 49px;
+    display: grid;
+    place-items: center;
+    background: #ffffffb8;
+    border-radius: 14px;
+    font-size: 25px;
+}
+
+.card-arrow {
+    color: #8e8ba1;
+    font-size: 21px;
+}
+
+.card-label {
+    margin-top: 18px;
+    color: #918ba8;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.learning-card h3 {
+    margin: 7px 0;
+    font-family: Inter, 'Segoe UI', Arial, sans-serif;
+    font-size: 19px;
+}
+
+.learning-card p {
+    margin: 0;
+    color: #77758b;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 16px;
+    color: #6252c7;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.bottom-panel {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 17px;
+    margin-top: 25px;
+}
+
+.progress-promo,
+.encouragement-card {
+    padding: 23px;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    background: white;
+}
+
+.progress-promo {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.promo-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #f0edff;
+    font-size: 24px;
+}
+
+.progress-promo h2 {
+    margin: 8px 0;
+    font-size: 17px;
+}
+
+.progress-promo p,
+.encouragement-card p {
+    color: #89869a;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.progress-promo a {
+    display: inline-block;
+    margin-top: 7px;
+    color: #705bdf;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.encouragement-card {
+    background: linear-gradient(135deg, #fff9e9, #fffdf5);
+    border-color: #f8efda;
+}
+
+.encouragement-icon {
+    font-size: 27px;
+}
+
+.encouragement-card h3 {
+    margin: 9px 0 5px;
+    font-size: 15px;
+}
+
+.dashboard-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 30px;
+    padding: 18px 0 5px;
+    border-top: 1px solid var(--line);
+    color: #a09eae;
+    font-size: 10px;
+}
+
+.dashboard-footer > span {
+    color: #6c5bd0;
+    font-weight: 800;
+}
+
+.dashboard-footer p {
+    margin: 0;
+}
+
+@media (max-width: 1100px) {
+    .learning-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .welcome-art {
+        opacity: .75;
+        transform: scale(.85);
+        transform-origin: right center;
+        margin-left: -50px;
+    }
+}
+
+@media (max-width: 850px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform .25s ease;
+        box-shadow: 10px 0 30px #17152b14;
+    }
+
+    .sidebar.sidebar-open {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .menu-toggle {
+        display: block;
+        border: 0;
+        background: #f1efff;
+        color: #6b55df;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        font-size: 19px;
+        cursor: pointer;
+    }
+
+    .topbar {
+        padding: 0 22px;
+        gap: 12px;
+    }
+
+    .dashboard-content {
+        padding: 25px 22px;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-content {
+        padding: 18px 14px;
+    }
+
+    .topbar {
+        height: 65px;
+        padding: 0 14px;
+    }
+
+    .status-pill {
+        display: none;
+    }
+
+    .welcome-banner {
+        min-height: 260px;
+        padding: 28px 23px;
+    }
+
+    .welcome-copy {
+        max-width: 100%;
+    }
+
+    .welcome-art {
+        position: absolute;
+        right: -105px;
+        bottom: -30px;
+        opacity: .2;
+    }
+
+    .welcome-copy p {
+        max-width: 95%;
+    }
+
+    .learning-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .learning-card {
+        min-height: 195px;
+    }
+
+    .bottom-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-footer {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* Independent scrolling for dashboard sidebar menu */
+.sidebar {
+    overflow: hidden;
+}
+
+.sidebar-nav {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 5px;
+    scrollbar-width: thin;
+    scrollbar-color: #c8c1f5 transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: #c8c1f5;
+    border-radius: 10px;
+}
+
+.sidebar-bottom {
+    flex-shrink: 0;
+}
+
+/* EDUCARE LANGUAGE SIDEBAR COLORS */
+
+/* Compact language cards */
+.sidebar-nav .nav-item {
+    min-height: 42px;
+    padding: 9px 11px;
+    gap: 10px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    transition: background .2s ease, color .2s ease,
+                box-shadow .2s ease, transform .2s ease;
+}
+
+/* ENGLISH — Orange theme */
+.sidebar-nav .nav-item[href*="/student/english"] {
+    color: #A65316;
+    background: #FFF3E6;
+    border-color: #F6D9BD;
+}
+
+.sidebar-nav .nav-item[href*="/student/english"]:hover,
+.sidebar-nav .nav-item[href*="/student/english"].active {
+    color: #873D0B;
+    background: #FFE4C7;
+    border-color: #F2C28F;
+    box-shadow: 0 3px 9px rgba(190, 105, 35, .12);
+    transform: translateY(-1px);
+}
+
+/* KANNADA — Green theme */
+.sidebar-nav .nav-item[href*="/student/kannada"] {
+    color: #267442;
+    background: #EAF6EC;
+    border-color: #CDE8D2;
+}
+
+.sidebar-nav .nav-item[href*="/student/kannada"]:hover,
+.sidebar-nav .nav-item[href*="/student/kannada"].active {
+    color: #185B30;
+    background: #D5EED9;
+    border-color: #A9D8B3;
+    box-shadow: 0 3px 9px rgba(39, 125, 65, .12);
+    transform: translateY(-1px);
+}
+
+
+/* FIX: Prevent language cards from stretching vertically */
+.sidebar-nav {
+    align-content: start;
+    grid-auto-rows: 112px;
+}
+
+.sidebar-nav .nav-item {
+    height: 112px;
+    min-height: 112px;
+    box-sizing: border-box;
+}
+
+
+/* HINDI — Blue Coming Soon Card */
+.sidebar-nav .hindi-coming-soon {
+    color: #2456A6;
+    background: #EAF2FF;
+    border: 1px solid #C9DBFA;
+    cursor: default;
+    transform: none;
+}
+
+.sidebar-nav .hindi-coming-soon:hover {
+    color: #2456A6;
+    background: #EAF2FF;
+    box-shadow: none;
+    transform: none;
+}
+
+.hindi-label {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.hindi-label small {
+    color: #5278B7;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* Compact Dashboard Home Link */
+.sidebar .dashboard-home-link {
+    min-height: 34px;
+    height: 34px;
+    margin: 0 0 10px;
+    padding: 6px 10px;
+    color: #6254A5;
+    background: #F2F0FF;
+    border: 1px solid #E2DDFB;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.sidebar .dashboard-home-link span:first-child {
+    font-size: 17px;
+}
+
+.sidebar .dashboard-home-link:hover {
+    color: #493A91;
+    background: #E8E3FF;
+}
+
+/* EDUCARE: FIXED, NON-SCROLLING LANGUAGE SIDEBAR */
+
+/* Keep the sidebar fixed */
+.sidebar {
+    overflow: hidden;
+}
+
+/* Keep all language cards visible without an inner scrollbar */
+.sidebar-nav {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0;
+    max-height: none !important;
+    overflow: visible !important;
+    overscroll-behavior: auto;
+    padding-right: 0;
+    scrollbar-width: none;
+}
+
+/* Hide scrollbar in Chrome and other WebKit browsers */
+.sidebar-nav::-webkit-scrollbar {
+    display: none;
+    width: 0;
+}
+
+/* Consistent compact card dimensions */
+.sidebar-nav .nav-item {
+    height: 88px;
+    min-height: 88px;
+    box-sizing: border-box;
+}
+
+/* Keep Dashboard link compact */
+.sidebar .dashboard-home-link {
+    flex: 0 0 34px;
+    height: 34px;
+    min-height: 34px;
+}
+
+/* Keep support and logout below the language navigation */
+.sidebar-bottom {
+    flex-shrink: 0;
+    margin-top: auto;
+}
+
+
+/* HINDI — Consistent blue language card */
+.sidebar-nav .nav-item[href*="/student/hindi"] {
+    color: #2456A6;
+    background: #EAF2FF;
+    border: 1px solid #C9DBFA;
+}
+
+.sidebar-nav .nav-item[href*="/student/hindi"]:hover,
+.sidebar-nav .nav-item[href*="/student/hindi"].active {
+    color: #194487;
+    background: #DCEAFF;
+    border-color: #AFCBF5;
+    box-shadow: 0 3px 9px rgba(36, 86, 166, .12);
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   EDUCARE - THREE LANGUAGE ACTIVITY CARDS
+   ========================================= */
+
+.language-activities {
+    margin-top: 38px;
+}
+
+.language-heading {
+    margin-bottom: 23px;
+}
+
+.language-heading > span {
+    color: #9186bd;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.language-heading h2 {
+    margin: 9px 0 6px;
+    color: #29273d;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.language-heading p {
+    margin: 0;
+    color: #85849a;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.language-activity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.language-activity-card {
+    min-height: 255px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: transform .25s ease,
+                box-shadow .25s ease;
+}
+
+.language-activity-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 16px 32px rgba(40, 35, 75, .12);
+}
+
+.language-symbol {
+    width: 59px;
+    height: 59px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 19px;
+    border-radius: 17px;
+    background: rgba(255, 255, 255, .85);
+    font-size: 31px;
+    font-weight: 800;
+}
+
+.language-label {
+    margin-bottom: 8px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.language-activity-card h3 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.language-activity-card p {
+    margin: 0 0 20px;
+    font-size: 12px;
+    line-height: 1.8;
+    opacity: .8;
+}
+
+.language-action {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid rgba(0, 0, 0, .08);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* ENGLISH - ORANGE */
+
+.english-activity {
+    color: #A65316;
+    background: linear-gradient(145deg, #FFF5E9, #FFE9D1);
+    border-color: #F5D9BB;
+}
+
+.english-activity .language-label {
+    color: #BA7135;
+}
+
+/* KANNADA - GREEN */
+
+.kannada-activity {
+    color: #267442;
+    background: linear-gradient(145deg, #F0FAF1, #DDF2E1);
+    border-color: #CDE8D2;
+}
+
+.kannada-activity .language-label {
+    color: #438C59;
+}
+
+/* HINDI - BLUE */
+
+.hindi-activity {
+    color: #2456A6;
+    background: linear-gradient(145deg, #F0F5FF, #DFEAFF);
+    border-color: #C9DBFA;
+}
+
+.hindi-activity .language-label {
+    color: #5278B7;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.language-activity-card:focus-visible {
+    outline: 3px solid #7661e9;
+    outline-offset: 4px;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+    .language-activity-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .language-activities {
+        margin-top: 30px;
+    }
+
+    .language-heading h2 {
+        font-size: 22px;
+    }
+
+    .language-activity-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .language-activity-card {
+        min-height: 235px;
+        padding: 22px;
+    }
+}
+
+
+
+/* Smart Learn guest entry and authenticated logout buttons */
+.session-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 46px;
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: background .2s ease, transform .2s ease,
+                box-shadow .2s ease;
+}
+
+.session-action-enter {
+    background: #315fc5;
+    box-shadow: 0 4px 12px rgba(49, 95, 197, .20);
+}
+
+.session-action-enter:hover {
+    background: #244b9f;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.session-action-logout {
+    background: #dc3545;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, .18);
+}
+
+.session-action-logout:hover {
+    background: #b92332;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.session-action:focus-visible {
+    outline: 3px solid #9bbaff;
+    outline-offset: 3px;
+}
+
+/* Compact sidebar support card so the session button remains visible */
+.sidebar-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.support-card {
+    padding: 10px 12px;
+    border-radius: 13px;
+}
+
+.support-icon {
+    font-size: 18px;
+    line-height: 1.2;
+}
+
+.support-card h3 {
+    margin: 4px 0 2px;
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+.support-card p {
+    font-size: 10px;
+    line-height: 1.35;
+}
+
+.session-action {
+    min-height: 40px;
+    margin-top: 0;
+    padding: 9px 12px;
+}
+
+@media (max-height: 800px) {
+    .support-card {
+        padding: 8px 10px;
+    }
+
+    .sidebar-bottom {
+        gap: 8px;
+    }
+
+    .session-action {
+        min-height: 38px;
+    }
+}
+
+/* Add breathing room between Dashboard and language cards */
+.sidebar-nav .dashboard-home-link {
+    margin-bottom: 14px;
+}
+
+/* Match logout buttons across all student learning pages */
+.sidebar .logout-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 40px;
+    margin-top: 0;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: #dc3545;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, .18);
+    box-sizing: border-box;
+    transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.sidebar .logout-link:hover {
+    background: #b92332;
+    color: #ffffff;
+    transform: translateY(-1px);
+}

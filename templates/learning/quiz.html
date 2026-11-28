@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Interactive Quiz | Smart Learn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/learning-pro.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/english-learning-header.css') }}">
+</head>
+<body>
+<header class="english-topbar">
+    <a class="english-topbar-brand"
+       href="{{ url_for('student_dashboard') }}">
+        Smart Learn<span>.</span>
+    </a>
+    <h2 class="english-topbar-title">🌟 Interactive Quiz</h2>
+    <a class="english-topbar-link"
+       href="{{ url_for('english_hub') }}">
+        Go to English Learning
+    </a>
+</header>
+
+<main class="quiz-container">
+    <section class="quiz-card">
+        <h1>🌟 Let's Play and Learn!</h1>
+        <p class="quiz-subtitle">Choose a subject and answer the questions.</p>
+
+        <section id="categorySelection">
+            <h2>What would you like to practise?</h2>
+
+            <div class="quiz-category-grid">
+                <button class="quiz-category" data-category="alphabets">
+                    🔤<span>Alphabets</span>
+                </button>
+                <button class="quiz-category" data-category="numbers">
+                    🔢<span>Numbers</span>
+                </button>
+                <button class="quiz-category" data-category="colors">
+                    🎨<span>Colors</span>
+                </button>
+                <button class="quiz-category" data-category="shapes">
+                    🔺<span>Shapes</span>
+                </button>
+                <button class="quiz-category" data-category="mathematics">
+                    🧮<span>Mathematics</span>
+                </button>
+            </div>
+        </section>
+
+        <section id="questionArea" hidden>
+            <div class="quiz-topline">
+                <span id="categoryName"></span>
+                <span id="questionCount">Question 1 of 10</span>
+            </div>
+
+            <div class="quiz-progress">
+                <div id="quizProgressFill"></div>
+            </div>
+
+            <div id="quizQuestion" class="quiz-question">
+                Select a subject to begin.
+            </div>
+
+            <div id="quizPrompt" class="quiz-prompt">
+                Choose your answer.
+            </div>
+
+            <div id="quizAnswers" class="quiz-answer-grid"></div>
+
+            <div id="quizFeedback" class="quiz-feedback" aria-live="polite"></div>
+
+            <button id="nextQuizQuestion" class="quiz-next" hidden>
+                Next Question →
+            </button>
+
+            <button id="finishQuiz" class="quiz-next" hidden>
+                View My Result
+            </button>
+        </section>
+
+        <section id="quizCompletion" hidden>
+            <div class="quiz-completion-icon">🏆</div>
+            <h2>Wonderful effort!</h2>
+            <p id="finalScore"></p>
+            <p id="saveStatus" aria-live="polite">Saving your result...</p>
+
+            <button id="practiceAgain" class="quiz-next">
+                Practise Again
+            </button>
+            <button id="backToCategories" class="quiz-secondary">
+                Choose Another Subject
+            </button>
+        </section>
+        <a class="quiz-back" href="{{ url_for('quiz.quiz_learning') }}">
+            ← Back to Interactive Quiz
+        </a>
+    </section>
+</main>
+
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+</body>
+</html>

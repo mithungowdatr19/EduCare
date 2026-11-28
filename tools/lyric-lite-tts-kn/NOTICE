@@ -1,0 +1,49 @@
+LYRIC LITE — THIRD-PARTY NOTICES
+
+Lyric Lite is made by 10X Technologies (Pikachu Global Technologies
+Private Limited). It is licensed under the Lyric Community License (see
+LICENSE), except for the third-party components below, which remain
+under their own licences.
+
+
+1. KYUTAI POCKET TTS (original base model)
+
+Lyric Lite is distilled from Lyric Voice, which is fine-tuned from
+Kyutai's Pocket TTS English 24-layer model.
+
+  Source:     https://huggingface.co/kyutai/pocket-tts
+  Checkpoint: languages/english_2026-04_24l/model.safetensors
+  Revision:   492522650173a0653b7575cdc25ae09810e5d741
+  Creator:    Kyutai
+  Licence:    Creative Commons Attribution 4.0 International (CC BY 4.0)
+              https://creativecommons.org/licenses/by/4.0/
+
+  Modifications by 10X Technologies:
+  - Lyric Voice: fine-tuned for a single Indian language per model,
+    with a new SentencePiece tokenizer (4,000 tokens) and a newly
+    initialised text embedding.
+  - Lyric Lite: reduced to 6 transformer layers and trained by
+    distillation from Lyric Voice for the same language.
+
+  This repository does not include Kyutai's Pocket TTS code. Its
+  inference code was written by 10X Technologies.
+
+
+2. MIMI AUDIO CODEC (included, unmodified)
+
+  Source:     https://huggingface.co/kyutai/mimi
+  Creator:    Kyutai
+  Licence:    Creative Commons Attribution 4.0 International (CC BY 4.0)
+              https://creativecommons.org/licenses/by/4.0/
+  Status:     Included without modification. Your rights in Mimi are
+              governed by CC BY 4.0, not by the Lyric Community License.
+
+
+3. SYNTHETIC TRAINING AUDIO
+
+  The training audio for Lyric Voice, from which Lyric Lite is
+  distilled, was generated synthetically with Maya 2 Native by Maya
+  Research, using its built-in "Ahana" voice.
+
+  Source:     https://huggingface.co/maya-research/maya2-native
+  Licence:    Apache License 2.0

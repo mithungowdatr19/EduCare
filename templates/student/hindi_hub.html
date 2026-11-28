@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>हिंदी सीखें | Smart Learn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/language-hubs.css') }}">
+    <style>
+        .hindi-hero {
+            background: linear-gradient(115deg, #4056b5, #8296ed);
+        }
+        .hindi-card {
+            background: #eef1ff;
+            border-color: #dfe5ff;
+        }
+        .hindi-card .hub-go {
+            color: #4056b5;
+        }
+        .hindi-card.coming-soon {
+            opacity: .72;
+            cursor: default;
+        }
+        .hindi-card.coming-soon:hover {
+            transform: none;
+            box-shadow: none;
+        }
+        .coming-label {
+            color: #77758a;
+            font-size: 11px;
+            font-weight: 700;
+        }
+    
+
+    /* HINDI GLOSSY COLORFUL CARDS */
+
+    .hub-grid .hindi-card {
+        border: 2px solid #b9a5ef !important;
+        border-radius: 22px;
+        background: linear-gradient(145deg, #ffffff, #eee8ff) !important;
+        box-shadow:
+            0 8px 22px rgba(93, 72, 160, 0.10),
+            inset 0 2px 5px rgba(255, 255, 255, 0.95);
+        transition: transform .25s ease, box-shadow .25s ease;
+        opacity: 1 !important;
+    }
+
+    .hub-grid .hindi-card:nth-child(1) {
+        background: linear-gradient(145deg, #ffffff, #e8dfff) !important;
+        border-color: #9665e8 !important;
+    }
+
+    .hub-grid .hindi-card:nth-child(2) {
+        background: linear-gradient(145deg, #ffffff, #ddf3ff) !important;
+        border-color: #39a5db !important;
+    }
+
+    .hub-grid .hindi-card:nth-child(3) {
+        background: linear-gradient(145deg, #ffffff, #ffe5ef) !important;
+        border-color: #e66c9c !important;
+    }
+
+    .hub-grid .hindi-card:nth-child(4) {
+        background: linear-gradient(145deg, #ffffff, #ffe9d5) !important;
+        border-color: #e99a45 !important;
+    }
+
+    .hub-grid .hindi-card:nth-child(5) {
+        background: linear-gradient(145deg, #ffffff, #ddf7e9) !important;
+        border-color: #48b982 !important;
+    }
+
+    .hub-grid .hindi-card:nth-child(6) {
+        background: linear-gradient(145deg, #ffffff, #fff4cc) !important;
+        border-color: #d9af35 !important;
+    }
+
+    .hub-grid .hindi-card:nth-child(7) {
+        background: linear-gradient(145deg, #ffffff, #ddf2f4) !important;
+        border-color: #43a6ad !important;
+    }
+
+    .hub-grid .hindi-card:nth-child(8) {
+        background: linear-gradient(145deg, #ffffff, #fce1d8) !important;
+        border-color: #e27e61 !important;
+    }
+
+    .hub-grid .hindi-card:nth-child(9) {
+        background: linear-gradient(145deg, #ffffff, #e6e8ff) !important;
+        border-color: #777edb !important;
+    }
+
+    .hub-grid .hindi-card:hover {
+        transform: translateY(-5px);
+        box-shadow:
+            0 14px 28px rgba(70, 65, 130, 0.16),
+            inset 0 2px 6px rgba(255, 255, 255, 0.95);
+    }
+
+    .hub-grid .hindi-card.coming-soon {
+        opacity: 1 !important;
+        cursor: default;
+    }
+
+    .hub-grid .hindi-card.coming-soon:hover {
+        transform: none;
+    }
+
+</style>
+</head>
+<body>
+<div class="dashboard-layout">
+    <aside class="sidebar" id="sidebar">
+        <a href="{{ url_for('student_dashboard') }}" class="brand">
+            <span class="brand-icon">E</span>
+            <span>Smart Learn<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="sidebar-label">LANGUAGES</div>
+
+        <a class="nav-item dashboard-home-link" href="{{ url_for('student_dashboard') }}">
+            <span>⌂</span><span>Dashboard</span>
+        </a>
+
+        <nav class="sidebar-nav">
+            <a class="nav-item" href="{{ url_for('english_hub') }}">
+                <span>🔤</span> English
+            </a>
+            <a class="nav-item" href="{{ url_for('kannada_hub') }}">
+                <span>ಅ</span> Kannada
+            </a>
+            <a class="nav-item active" href="{{ url_for('hindi.hindi_hub') }}">
+                <span>अ</span> Hindi
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="support-card">
+                <div class="support-icon">💜</div>
+                <h3>Keep learning!</h3>
+                <p>Every small step is a big achievement.</p>
+            </div>
+            <a class="logout-link" href="{{ url_for('auth.logout') }}">
+                <span>↪</span> Log out
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+            <div class="breadcrumb">
+                <a href="{{ url_for('student_dashboard') }}">Dashboard</a>
+                <span>/</span>
+                <strong>Hindi Learning</strong>
+            </div>
+            <div class="topbar-right">
+                <div class="status-pill"><span></span> Learning space</div>
+                <div class="profile-avatar">{{ student_name[:1]|upper }}</div>
+            </div>
+        </header>
+
+        <div class="hub-content">
+            <section class="hub-hero hindi-hero">
+                <div>
+                    <span class="hub-eyebrow">आपकी हिंदी कक्षा</span>
+                    <h1>आओ हिंदी सीखें! 👋</h1>
+                    <p>देखकर, सुनकर और अभ्यास करके हिंदी सीखें।</p>
+                </div>
+                <div class="hub-hero-icon">अ</div>
+            </section>
+
+            <section class="hub-section">
+                <div class="hub-heading">
+                    <div>
+                        <span class="hub-eyebrow">सीखने की गतिविधियाँ</span>
+                        <h2>हिंदी सीखने के विभाग</h2>
+                        <p>अपनी पसंद की गतिविधि चुनें और सीखना शुरू करें।</p>
+                    </div>
+                    <span class="hub-count">9 गतिविधियाँ</span>
+                </div>
+
+                <div class="hub-grid">
+                    <a class="hub-card hindi-card" href="{{ url_for('hindi.hindi_varnamala') }}">
+                        <span class="hub-icon">अ</span>
+                        <span class="hub-number">01</span>
+                        <h3>हिंदी वर्णमाला</h3>
+                        <p>स्वर, व्यंजन और संयुक्ताक्षर सीखें।</p>
+                        <span class="hub-go">सीखना शुरू करें <span>→</span></span>
+                    </a>
+
+                    <a class="hub-card hindi-card" href="{{ url_for('hindi.hindi_numbers') }}">
+    <span class="hub-icon">🔢</span>
+    <span class="hub-number">02</span>
+    <h3>हिंदी संख्याएँ</h3>
+    <p>हिंदी में संख्याएँ पहचानना सीखें।</p>
+    <span class="hub-go">सीखना शुरू करें <span>→</span></span>
+</a>
+
+                    <a class="hub-card hindi-card" href="{{ url_for('hindi.hindi_colors') }}">
+                        <span class="hub-icon">🎨</span>
+                        <span class="hub-number">03</span>
+                        <h3>रंग</h3>
+                        <p>अलग-अलग रंगों को पहचानें।</p>
+                        <span class="hub-go">सीखना शुरू करें <span>→</span></span>
+                    </a>
+
+                    <a href="{{ url_for('hindi.hindi_shapes') }}" class="hub-card hindi-card">
+                        <span class="hub-icon">🔺</span>
+                        <span class="hub-number">04</span>
+                        <h3>आकार</h3>
+                        <p>विभिन्न आकारों को पहचानें।</p>
+                        <span class="hub-go">सीखना शुरू करें <span>→</span></span>
+                    </a>
+
+                    <a href="{{ url_for('hindi.hindi_mathematics') }}"
+                       class="hub-card hindi-card">
+                        <span class="hub-icon">➕</span>
+                        <span class="hub-number">05</span>
+                        <h3>गणित</h3>
+                        <p>सरल गणित का अभ्यास करें।</p>
+                        <span class="hub-go">सीखना शुरू करें <span>→</span></span>
+                    </a>
+
+                    
+                    <a href="{{ url_for('hindi.hindi_write_to_know') }}"
+                       class="hub-card hindi-card">
+                        <span class="hub-icon">✍️</span>
+                        <span class="hub-number">06</span>
+                        <h3>हिंदी लिखना सीखें</h3>
+                        <p>लिखने और अक्षरों का अभ्यास करें।</p>
+                        <span class="hub-go">सीखना शुरू करें <span>→</span></span>
+                    </a>
+
+                    <a class="hub-card hindi-card" href="{{ url_for('hindi.hindi_animals_birds') }}">
+                        <span class="hub-icon">🐘</span>
+                        <span class="hub-number">07</span>
+                        <h3>जानवर और पक्षी</h3>
+                        <p>जानवरों और पक्षियों को पहचानना सीखें।</p>
+                        <span class="hub-go">सीखना शुरू करें <span>→</span></span>
+                    </a>
+
+                    <a class="hub-card hindi-card" href="{{ url_for('hindi.hindi_fruits_vegetables') }}">
+                        <span class="hub-icon">🍎</span>
+                        <span class="hub-number">08</span>
+                        <h3>फल और सब्जियाँ</h3>
+                        <p>अलग-अलग फल और सब्जियाँ पहचानें।</p>
+                        <span class="hub-go">सीखना शुरू करें <span>→</span></span>
+                    </a>
+
+                    <a class="hub-card hindi-card" href="{{ url_for('hindi.hindi_quiz') }}">
+                        <span class="hub-icon">🎯</span>
+                        <span class="hub-number">09</span>
+                        <h3>इंटरैक्टिव क्विज़</h3>
+                        <p>खेल-खेल में सीखी हुई चीज़ों का अभ्यास करें।</p>
+                        <span class="hub-go">सीखना शुरू करें <span>→</span></span>
+                    </a>
+
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const sidebar = document.getElementById("sidebar");
+
+menuToggle.addEventListener("click", () => {
+    sidebar.classList.toggle("sidebar-open");
+});
+
+document.addEventListener("click", (event) => {
+    if (
+        window.innerWidth <= 850 &&
+        sidebar.classList.contains("sidebar-open") &&
+        !sidebar.contains(event.target) &&
+        !menuToggle.contains(event.target)
+    ) {
+        sidebar.classList.remove("sidebar-open");
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ಕನ್ನಡ ಸಂಖ್ಯೆಗಳು | Smart Learn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/learning-pro.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kannada-header.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kannada_numbers.css') }}">
+</head>
+<body>
+
+<header class="navbar kannada-page-header">
+    <a href="{{ url_for('student_dashboard') }}" class="logo">
+        Smart Learn<span>.</span>
+    </a>
+    <h2 class="kannada-page-title">🔢 ಕನ್ನಡ ಸಂಖ್ಯೆಗಳು</h2>
+    <a href="{{ url_for('kannada_hub') }}" >
+        Go to Kannada Learning
+    </a>
+</header>
+
+<main class="kn-number-container">
+
+    
+
+    <section class="kn-number-intro">
+        <span>ನಮ್ಮ ಸಂಖ್ಯೆಗಳ ತರಗತಿ</span>
+        <h1>ಸಂಖ್ಯೆಗಳನ್ನು ಕಲಿಯೋಣ! 🎉</h1>
+        <p>ಸಂಖ್ಯೆಗಳನ್ನು ನೋಡಿ, ಕೇಳಿ ಮತ್ತು ಎಣಿಸಲು ಕಲಿಯಿರಿ.</p>
+    </section>
+<div class="kn-number-layout">
+
+        <section class="kn-number-card">
+            <div class="kn-number-count" id="numberCount">
+                ಸಂಖ್ಯೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ
+            </div>
+
+            <div class="kn-number-display" id="numberDisplay"
+                 aria-live="polite">೧</div>
+
+            <h2 id="numberWord">ಒಂದು</h2>
+
+            <div class="kn-object-display" id="numberObjects"
+                 aria-label="ಎಣಿಸುವ ಚಿತ್ರಗಳು"></div>
+
+            <div class="kn-number-controls">
+                <button type="button" id="previousNumber" disabled>
+                    ← ಹಿಂದಿನದು
+                </button>
+                <button type="button" id="nextNumber">
+                    ಮುಂದಿನದು →
+                </button>
+            </div>
+
+            <div class="kn-progress-track"
+                 role="progressbar"
+                 id="numberProgress"
+                 aria-valuemin="1"
+                 aria-valuemax="100"
+                 aria-valuenow="1">
+                <div class="kn-progress-fill"
+                     id="numberProgressFill"></div>
+            </div>
+
+            <p class="kn-progress-label" id="progressLabel">
+                ಸಂಖ್ಯೆ: ೧ / ೧೦೦
+            </p>
+        </section>
+
+        <section class="kn-number-selection">
+
+            <h2>ಸಂಖ್ಯೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</h2>
+            <p>ಯಾವುದೇ ಸಂಖ್ಯೆಯ ಮೇಲೆ ಒತ್ತಿ ಕಲಿಯಿರಿ.</p>
+            <div class="kn-number-grid" id="numberGrid"></div>
+        </section>
+
+    </div>
+</main>
+
+<script src="{{ url_for('static', filename='js/kannada_numbers.js') }}"></script>
+</body>
+</html>

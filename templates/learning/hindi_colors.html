@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>रंग सीखें | Smart Learn</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/learning-pro.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/english-learning-header.css') }}">
+
+<style>
+/* Hindi Colors: compact display + expanded selection */
+
+.hindi-colors-page {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.5fr);
+    column-gap: 24px;
+    row-gap: 20px;
+    align-items: start;
+}
+
+.hindi-colors-page > .learning-heading {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+.hindi-colors-page > .alphabet-card {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 20px;
+}
+
+.hindi-colors-page .color-display {
+    width: 115px;
+    height: 115px;
+    margin: 16px auto;
+    border-radius: 14px;
+}
+
+.hindi-colors-page .alphabet-card > h2 {
+    margin: 8px 0 12px;
+    font-size: 21px;
+}
+
+.hindi-colors-page .alphabet-card > p {
+    font-size: 13px;
+}
+
+.hindi-colors-page .alphabet-controls {
+    gap: 8px;
+    margin: 17px 0;
+}
+
+.hindi-colors-page .control-btn {
+    padding: 10px 12px;
+    font-size: 12px;
+}
+
+.hindi-colors-page > .alphabet-list-section {
+    min-width: 0;
+    margin: 0;
+    padding: 20px;
+}
+
+.hindi-colors-page .color-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.hindi-colors-page .color-choice {
+    min-width: 0;
+    min-height: 62px;
+    padding: 5px 2px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+    .hindi-colors-page {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 18px;
+    }
+
+    .hindi-colors-page > .learning-heading {
+        grid-column: 1;
+    }
+
+    .hindi-colors-page > .alphabet-card,
+    .hindi-colors-page > .alphabet-list-section {
+        width: 100%;
+        margin: 0;
+    }
+
+    .hindi-colors-page .color-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .hindi-colors-page .color-choice {
+        min-height: 54px;
+        font-size: 10px;
+    }
+
+    .hindi-colors-page .color-display {
+        width: 105px;
+        height: 105px;
+    }
+}
+
+/* FINAL HINDI COLORS LAYOUT OVERRIDE */
+@media (min-width: 900px) {
+    .hindi-colors-page {
+        width: min(96%, 1500px) !important;
+        max-width: 1500px !important;
+        height: auto !important;
+        margin: 20px auto 35px !important;
+        display: grid !important;
+        grid-template-columns: minmax(260px, 0.65fr) minmax(600px, 1.6fr) !important;
+        grid-template-rows: auto minmax(400px, auto) !important;
+        gap: 18px 24px !important;
+        align-items: stretch !important;
+        overflow: visible !important;
+    }
+
+    .hindi-colors-page > .learning-heading {
+        grid-column: 1 / -1 !important;
+        grid-row: 1 !important;
+    }
+
+    .hindi-colors-page > .alphabet-card {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+        width: 100% !important;
+        min-height: 400px !important;
+        height: auto !important;
+        padding: 18px !important;
+        justify-content: center !important;
+    }
+
+    .hindi-colors-page > .alphabet-list-section {
+        grid-column: 2 !important;
+        grid-row: 2 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: auto !important;
+        max-height: none !important;
+        padding: 22px !important;
+        overflow: visible !important;
+    }
+
+    .hindi-colors-page .color-grid {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        grid-template-rows: auto !important;
+        gap: 12px !important;
+    }
+
+    .hindi-colors-page .color-choice {
+        min-height: 68px !important;
+        width: 100% !important;
+        font-size: 14px !important;
+    }
+}
+
+@media (max-width: 899px) {
+    .hindi-colors-page {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .hindi-colors-page > .alphabet-card,
+    .hindi-colors-page > .alphabet-list-section {
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+    }
+
+    .hindi-colors-page .color-grid {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        grid-template-rows: auto !important;
+        gap: 8px !important;
+    }
+}
+
+</style>
+
+</head>
+<body>
+
+<header class="english-topbar">
+    <a class="english-topbar-brand"
+       href="{{ url_for('student_dashboard') }}">
+        Smart Learn<span>.</span>
+    </a>
+
+    <h2 class="english-topbar-title">🎨 रंग सीखें</h2>
+
+    <a class="english-topbar-link"
+       href="{{ url_for('hindi.hindi_hub') }}">
+        Go to Hindi Learning
+    </a>
+</header>
+
+<main class="alphabet-container hindi-colors-page">
+    <div class="learning-heading">
+        <span class="tag">रंगों की सुंदर दुनिया</span>
+        <h1>रंग सीखें 🎨</h1>
+        <p>नमस्ते {{ student_name }}! आइए सुंदर रंगों को पहचानना सीखें।</p>
+    </div>
+
+    <section class="alphabet-card">
+        <div class="letter-count" id="colorCount">कोई रंग नहीं चुना</div>
+
+        <div class="color-display"
+             id="colorDisplay"
+             aria-label="रंग चुनें"></div>
+
+        <h2 id="colorName">रंग चुनें</h2>
+
+        <p id="colorDescription">
+            सीखना शुरू करने के लिए नीचे कोई भी रंग चुनें।
+        </p>
+
+        <div class="alphabet-controls">
+            <button class="control-btn" id="previousColor" type="button">
+                ← पिछला
+            </button>
+
+            <button class="control-btn next-btn" id="nextColor" type="button">
+                अगला →
+            </button>
+        </div>
+
+        <div class="progress-track" id="colorProgress"
+             role="progressbar"
+             aria-label="रंग सीखने की प्रगति"
+             aria-valuemin="1"
+             aria-valuemax="20"
+             aria-valuenow="0">
+            <div class="progress-fill" id="colorProgressFill"></div>
+        </div>
+    </section>
+
+    <section class="alphabet-list-section">
+        <h2>कोई रंग चुनें</h2>
+        <div class="color-grid" id="colorGrid"></div>
+    </section>
+</main>
+
+<script src="{{ url_for('static', filename='js/hindi_colors.js') }}"></script>
+</body>
+</html>

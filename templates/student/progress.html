@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Learning Progress | Smart Learn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/learning-pro.css') }}">
+</head>
+<body>
+<header class="navbar">
+    <div class="logo">Smart Learn<span>.</span></div>
+    <a href="{{ url_for('student_dashboard') }}">Dashboard</a>
+</header>
+
+<main class="progress-container">
+    <section class="progress-heading">
+        <h1>🌟 My Learning Progress</h1>
+        <p>Hello, {{ student_name }}! Every step forward is an achievement.</p>
+    </section>
+
+    <section class="progress-summary">
+        <article class="progress-stat">
+            <div>📝</div>
+            <h2>{{ total_quizzes }}</h2>
+            <p>Quizzes Completed</p>
+        </article>
+
+        <article class="progress-stat">
+            <div>⭐</div>
+            <h2>{{ correct_answers }}</h2>
+            <p>Correct Answers</p>
+        </article>
+
+        <article class="progress-stat">
+            <div>🎯</div>
+            <h2>{{ accuracy }}%</h2>
+            <p>Overall Accuracy</p>
+        </article>
+    </section>
+
+    <section class="progress-section">
+        <h2>📚 Progress by Subject</h2>
+        <p class="progress-note">
+            See how much you have practised in each subject.
+        </p>
+
+        <div class="subject-progress-list">
+            {% for item in category_progress %}
+            <article class="subject-progress-card">
+                <div class="subject-progress-top">
+                    <h3>{{ item.name }}</h3>
+                    <strong>{{ item.percentage }}%</strong>
+                </div>
+
+                <div class="subject-progress-track">
+                    <div class="subject-progress-fill"
+                         style="width: {{ item.percentage }}%">
+                    </div>
+                </div>
+
+                <p>
+                    {{ item.completed }} quizzes completed ·
+                    {{ item.correct }} correct answers
+                </p>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="progress-section">
+        <h2>🕒 Recent Quiz Results</h2>
+
+        {% if recent_results %}
+        <div class="recent-results">
+            {% for result in recent_results %}
+            <article class="recent-result-card">
+                <div>
+                    <h3>{{ result.title or "Practice Quiz" }}</h3>
+                    <p>
+                        {{ (result.category or "Practice").capitalize() }}
+                        · {{ result.created_at }}
+                    </p>
+                </div>
+
+                <strong>
+                    {{ result.score }} / {{ result.total_questions }}
+                </strong>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="progress-empty">
+            <div>🌱</div>
+            <h3>Your learning journey starts here!</h3>
+            <p>Complete your first quiz to see your progress.</p>
+            <a href="{{ url_for('quiz.quiz_learning') }}">Start a Quiz</a>
+        </div>
+        {% endif %}
+    </section>
+
+    <a class="progress-back" href="{{ url_for('student_dashboard') }}">
+        ← Back to Dashboard
+    </a>
+</main>
+</body>
+</html>

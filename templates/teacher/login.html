@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Teacher Login | EduCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <a class="auth-home-button" href="{{ url_for('home') }}">&#8592; Back to Home</a>
+
+    <main class="auth-container">
+        <form class="auth-card" method="POST">
+            <h1>Teacher Login 👩‍🏫</h1>
+            <p>Sign in to manage EduCare advertisements.</p>
+
+            {% for category, message in get_flashed_messages(with_categories=true) %}
+                <div class="message {{ category }}" role="alert">{{ message }}</div>
+            {% endfor %}
+
+            <label for="username">Teacher Username</label>
+            <input id="username" name="username" required autocomplete="username">
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required autocomplete="current-password">
+
+            <button class="primary-btn auth-button" type="submit">Sign In</button>
+            <p class="auth-link"><a href="{{ url_for('auth.login') }}">Student Login</a></p>
+        </form>
+    </main>
+</body>
+</html>

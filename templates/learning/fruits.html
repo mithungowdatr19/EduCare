@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fruits &amp; Vegetables | Smart Learn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/fruits.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/english-learning-header.css') }}">
+</head>
+<body>
+<header class="english-topbar">
+    <a class="english-topbar-brand"
+       href="{{ url_for('student_dashboard') }}">
+        Smart Learn<span>.</span>
+    </a>
+    <h2 class="english-topbar-title">🍎 Fruits & Vegetables</h2>
+    <a class="english-topbar-link"
+       href="{{ url_for('english_hub') }}">
+        Go to English Learning
+    </a>
+</header>
+
+<main class="animals-container">
+    <section class="fruits-heading">
+        <span class="fruits-tag">EXPLORE FRUITS AND VEGETABLES</span>
+        <h1>Fruits & Vegetables 🍎🥕</h1>
+        <p>Hello {{ student_name }}! Let's discover delicious fruits and healthy vegetables together.</p>
+    </section>
+
+    <div class="category-tabs" role="group" aria-label="Choose a learning category">
+        <button class="category-tab active" id="fruitsTab" type="button" aria-pressed="true">🍎 Fruits</button>
+        <button class="category-tab" id="vegetablesTab" type="button" aria-pressed="false">🥕 Vegetables</button>
+    </div>
+
+    <section class="animals-learning-layout">
+        <article class="animal-display-card">
+            <div class="animal-count" id="itemCount">Select an item</div>
+            <div class="animal-visual" id="itemVisual" role="img" aria-label="No item selected"></div>
+            <h2 id="itemName"></h2>
+            <p id="itemDescription"></p>
+            <div class="animal-controls">
+                <button class="animal-control" id="previousItem" type="button" disabled>← Previous</button>
+                <button class="animal-control next-control" id="nextItem" type="button" disabled>Next →</button>
+            </div>
+            <div class="animal-progress">
+                <div class="animal-progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-label" id="progressLabel">0 of 20 explored</p>
+        </article>
+
+        <section class="animal-selector">
+            <h2 id="selectorTitle">Choose a fruit</h2>
+            <div class="animal-grid" id="itemGrid"></div>
+        </section>
+    </section>
+</main>
+
+<script src="{{ url_for('static', filename='js/fruits.js') }}"></script>
+</body>
+</html>

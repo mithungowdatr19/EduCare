@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mathematics Learning | Smart Learn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/learning-pro.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/english-learning-header.css') }}">
+</head>
+<body>
+
+<header class="english-topbar">
+    <a class="english-topbar-brand"
+       href="{{ url_for('student_dashboard') }}">
+        Smart Learn<span>.</span>
+    </a>
+    <h2 class="english-topbar-title">🧮 Mathematics Learning</h2>
+    <a class="english-topbar-link"
+       href="{{ url_for('english_hub') }}">
+        Go to English Learning
+    </a>
+</header>
+
+<main class="alphabet-container math-container">
+
+    <div class="learning-heading">
+        <span class="tag">LEARN NUMBERS AND MATH</span>
+        <h1>Mathematics Learning 🧮</h1>
+        <p>Hello {{ student_name }}! Let's learn mathematics together.</p>
+    </div>
+
+    <section class="alphabet-card math-card">
+
+        <div id="operationSelection">
+            <h2>What would you like to learn?</h2>
+            <p>Choose one activity to begin.</p>
+
+            <div class="math-operation-grid">
+                <button class="math-operation addition-option"
+                        id="additionButton" type="button">
+                    <span>➕</span>
+                    <strong>Addition</strong>
+                    <small>Put numbers together</small>
+                </button>
+
+                <button class="math-operation subtraction-option"
+                        id="subtractionButton" type="button">
+                    <span>➖</span>
+                    <strong>Subtraction</strong>
+                    <small>Take numbers away</small>
+                </button>
+            </div>
+        </div>
+
+        <div id="questionArea" hidden>
+
+            <div class="math-topline">
+                <button id="changeOperation" class="math-back" type="button">
+                    ← Change activity
+                </button>
+                <span id="questionCount">Question 1</span>
+            </div>
+
+            <div class="math-progress-track">
+                <div id="mathProgressFill"></div>
+            </div>
+
+            <h2 id="mathInstruction">Solve this question</h2>
+
+            <div class="math-question" id="mathQuestion"
+                 aria-live="polite">?</div>
+
+            <p class="math-prompt" id="mathPrompt">
+                Choose the correct answer.
+            </p>
+
+            <div class="math-answer-grid" id="answerGrid"></div>
+
+            <div id="mathFeedback" class="math-feedback"
+                 role="status" aria-live="polite"></div>
+
+            <button id="nextQuestion" class="math-next" type="button" hidden>
+                Next Question →
+            </button>
+
+            <div class="math-score">
+                Correct answers: <strong id="correctScore">0</strong>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/mathematics.js') }}"></script>
+</body>
+</html>

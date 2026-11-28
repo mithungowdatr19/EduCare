@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/english-learning-header.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>हिंदी संख्याएँ | Smart Learn</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/learning-pro.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/hindi_numbers.css') }}">
+</head>
+
+<body>
+
+<header class="english-topbar">
+    <a class="english-topbar-brand"
+       href="{{ url_for('student_dashboard') }}">
+        Smart Learn<span>.</span>
+    </a>
+
+    <h2 class="english-topbar-title">🔢 हिंदी संख्याएँ</h2>
+
+    <a class="english-topbar-link"
+       href="{{ url_for('hindi.hindi_hub') }}">
+        Go to Hindi Learning
+    </a>
+</header>
+
+<main class="hi-number-container">
+
+    <section class="hi-number-intro">
+        <span>आओ गिनती सीखें!</span>
+        <h1>हिंदी में गिनती सीखें 🎉</h1>
+        <p>
+            नमस्ते {{ student_name }}!
+            देखकर, सुनकर और गिनकर १ से १०० तक सीखें।
+        </p>
+    </section>
+
+    <div class="hi-number-layout">
+
+        <section class="hi-number-card">
+
+            <div class="hi-number-count" id="numberCount">
+                संख्या चुनें
+            </div>
+
+            <div class="hi-number-display"
+                 id="numberDisplay"
+                 aria-live="polite">१</div>
+
+            <h2 id="numberWord">एक</h2>
+
+            <div class="hi-number-controls">
+                <button type="button" id="previousNumber" disabled>
+                    ← पिछली संख्या
+                </button>
+
+                <button type="button" id="nextNumber">
+                    अगली संख्या →
+                </button>
+            </div>
+
+            <div class="hi-progress-track"
+                 role="progressbar"
+                 id="numberProgress"
+                 aria-label="सीखने की प्रगति"
+                 aria-valuemin="1"
+                 aria-valuemax="100"
+                 aria-valuenow="1">
+
+                <div class="hi-progress-fill"
+                     id="numberProgressFill"></div>
+            </div>
+
+            <p class="hi-progress-label" id="progressLabel">
+                प्रगति: १ / १००
+            </p>
+
+        </section>
+
+        <section class="hi-number-selection">
+
+            <h2>अपनी संख्या चुनें</h2>
+            <p>किसी भी संख्या पर दबाकर सीखें।</p>
+
+            <div class="hi-number-grid" id="numberGrid"></div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/hindi_numbers.js') }}"></script>
+
+</body>
+</html>

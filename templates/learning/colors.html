@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Color Learning | Smart Learn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/learning-pro.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/english-learning-header.css') }}">
+</head>
+<body>
+<header class="english-topbar">
+    <a class="english-topbar-brand"
+       href="{{ url_for('student_dashboard') }}">
+        Smart Learn<span>.</span>
+    </a>
+    <h2 class="english-topbar-title">🎨 Color Learning</h2>
+    <a class="english-topbar-link"
+       href="{{ url_for('english_hub') }}">
+        Go to English Learning
+    </a>
+</header>
+
+<main class="alphabet-container">
+    <div class="learning-heading">
+        <span class="tag">EXPLORE THE WORLD OF COLORS</span>
+        <h1>Color Learning 🎨</h1>
+        <p>Hello {{ student_name }}! Let's discover beautiful colors.</p>
+    </div>
+
+    <section class="alphabet-card">
+        <div class="letter-count" id="colorCount">Color 1 of 11</div>
+        <div class="color-display" id="colorDisplay" aria-label="Red color"></div>
+        <h2 id="colorName">Red</h2>
+        <p id="colorDescription">Red is the color of an apple.</p>
+
+        <div class="alphabet-controls">
+            <button class="control-btn" id="previousColor" type="button">← Previous</button>
+            <button class="control-btn next-btn" id="nextColor" type="button">Next →</button>
+        </div>
+
+        <div class="progress-track" id="colorProgress" role="progressbar"
+             aria-label="Color learning progress" aria-valuemin="1"
+             aria-valuemax="11" aria-valuenow="1">
+            <div class="progress-fill" id="colorProgressFill"></div>
+        </div>
+    </section>
+
+    <section class="alphabet-list-section">
+        <h2>Choose a color</h2>
+        <div class="color-grid" id="colorGrid"></div>
+    </section>
+</main>
+
+<script src="{{ url_for('static', filename='js/colors.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,717 @@
+/* EduCare - Animals & Birds Learning */
+
+.animals-container {
+    width: min(94%, 1250px);
+    margin: 28px auto 45px;
+}
+
+.animals-heading {
+    margin-bottom: 20px;
+}
+
+.animals-tag {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: #eaf7ef;
+    color: #258451;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.animals-heading h1 {
+    margin: 12px 0 7px;
+    color: #293654;
+    font-size: clamp(25px, 4vw, 34px);
+}
+
+.animals-heading p {
+    color: #68748b;
+    margin: 0;
+}
+
+.category-tabs {
+    display: flex;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.category-tab {
+    min-width: 145px;
+    padding: 13px 20px;
+    border: 1px solid #dfe7f2;
+    border-radius: 13px;
+    background: #ffffff;
+    color: #42516c;
+    font-size: 15px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.category-tab.active {
+    color: #ffffff;
+    border-color: #368b64;
+    background: linear-gradient(135deg, #48ae7c, #267b57);
+    box-shadow: 0 5px 15px rgba(38, 123, 87, .2);
+}
+
+.category-tab:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.animals-learning-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+.animal-display-card,
+.animal-selector {
+    min-width: 0;
+    padding: 25px;
+    border: 1px solid #e5eaf2;
+    border-radius: 21px;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(43, 59, 91, .055);
+}
+
+.animal-display-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.animal-count {
+    align-self: flex-start;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #f0f6f2;
+    color: #36845c;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.animal-visual {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 225px;
+    margin: 18px 0;
+    border: 1px solid #e6f0e8;
+    border-radius: 19px;
+    background: radial-gradient(circle, #ffffff 0%, #f0f8f1 100%);
+    font-size: clamp(90px, 13vw, 145px);
+    line-height: 1.2;
+    animation: animalAppear .35s ease;
+}
+
+@keyframes animalAppear {
+    from { opacity: .4; transform: scale(.88); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.animal-display-card h2 {
+    margin: 5px 0 9px;
+    color: #293654;
+    font-size: 27px;
+}
+
+.animal-display-card > p:not(.progress-label) {
+    min-height: 55px;
+    max-width: 470px;
+    margin: 0 auto 18px;
+    color: #66738a;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.animal-controls {
+    display: flex;
+    width: 100%;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.animal-control {
+    flex: 1;
+    min-height: 47px;
+    border: 1px solid #dce4ef;
+    border-radius: 11px;
+    background: #f7f9fc;
+    color: #40516e;
+    font-size: 14px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.animal-control.next-control {
+    border-color: #34875f;
+    background: #34875f;
+    color: #ffffff;
+}
+
+.animal-control:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.animal-progress {
+    width: 100%;
+    height: 9px;
+    margin-top: 23px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #edf1f5;
+}
+
+.animal-progress-fill {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #62c68c, #27885c);
+    transition: width .3s ease;
+}
+
+.progress-label {
+    align-self: flex-end;
+    margin: 8px 0 0;
+    color: #7a8498;
+    font-size: 12px;
+}
+
+.animal-selector {
+    display: flex;
+    flex-direction: column;
+    max-height: 610px;
+    overflow: hidden;
+}
+
+.animal-selector h2 {
+    margin: 0 0 18px;
+    color: #293654;
+    font-size: 19px;
+}
+
+.animal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 11px;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 3px 7px 12px 3px;
+    scrollbar-width: thin;
+    scrollbar-color: #a9cdb6 #f0f5f1;
+}
+
+.animal-choice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 67px;
+    padding: 10px 7px;
+    border: 1px solid #e0e9e2;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #ffffff, #f2f8f3);
+    color: #365b46;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.animal-choice:hover:not(:disabled) {
+    transform: translateY(-3px);
+    border-color: #8bc5a0;
+    background: #eaf6ed;
+    box-shadow: 0 5px 13px rgba(48, 120, 76, .1);
+}
+
+.animal-choice[aria-pressed="true"] {
+    border-color: #34875f;
+    background: linear-gradient(135deg, #48ae7c, #267b57);
+    color: #ffffff;
+    box-shadow: 0 5px 13px rgba(38, 123, 87, .18);
+}
+
+.animal-choice:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+@media (max-width: 850px) {
+    .animals-learning-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .animal-selector {
+        max-height: 470px;
+    }
+
+    .animal-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .animals-container {
+        width: min(94%, 480px);
+        margin-top: 20px;
+    }
+
+    .category-tabs {
+        gap: 8px;
+    }
+
+    .category-tab {
+        flex: 1;
+        min-width: 0;
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+
+    .animal-display-card,
+    .animal-selector {
+        padding: 17px;
+        border-radius: 16px;
+    }
+
+    .animal-visual {
+        min-height: 185px;
+        font-size: 100px;
+    }
+
+    .animal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animal-visual {
+        animation: none;
+    }
+
+    .animal-choice,
+    .animal-progress-fill {
+        transition: none;
+    }
+}
+
+.animal-visual {
+    overflow: hidden;
+    padding: 12px;
+}
+
+.animal-visual .animal-photo {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+}
+
+/* Go to English Learning — styled navigation button */
+.navbar > a:not(.logo) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    border: 1px solid #DCD5FF;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #F3F0FF, #E9E3FF);
+    color: #5544B5;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,.95),
+        0 3px 9px rgba(85,68,181,.08);
+    transition: all .2s ease;
+}
+
+.navbar > a:not(.logo):hover {
+    background: linear-gradient(135deg, #E9E3FF, #DDD5FF);
+    border-color: #BFB2F5;
+    box-shadow: 0 5px 13px rgba(85,68,181,.15);
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   EDUCARE ANIMALS & BIRDS - COMPLETE VIEW
+   Desktop: fixed workspace, internal list scroll
+   ========================================== */
+
+@media (min-width: 851px) {
+
+    html,
+    body {
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    body {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    /* Keep navigation visible */
+    body > .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        flex-shrink: 0;
+    }
+
+    /* Main workspace fills remaining screen */
+    .animals-container {
+        width: min(94%, 1450px);
+        height: 100%;
+        min-height: 0;
+        box-sizing: border-box;
+        margin: 0 auto;
+        padding: 14px 0;
+        display: grid;
+        grid-template-rows: auto auto minmax(0, 1fr);
+        gap: 10px;
+        overflow: hidden;
+    }
+
+    .animals-heading {
+        margin-bottom: 0;
+    }
+
+    .animals-heading h1 {
+        margin-top: 8px;
+        margin-bottom: 5px;
+        font-size: clamp(24px, 2.2vw, 32px);
+    }
+
+    .category-tabs {
+        margin: 5px 0 8px;
+    }
+
+    .category-tab {
+        padding: 10px 18px;
+    }
+
+    /* Two panels fit the remaining space */
+    .animals-learning-layout {
+        min-height: 0;
+        height: 100%;
+        overflow: hidden;
+        gap: 16px;
+    }
+
+    .animal-display-card,
+    .animal-selector {
+        min-height: 0;
+        height: 100%;
+        box-sizing: border-box;
+        padding: 18px;
+        overflow: hidden;
+    }
+
+    .animal-display-card {
+        justify-content: space-between;
+    }
+
+    .animal-visual {
+        flex: 1 1 auto;
+        min-height: 100px;
+        max-height: 260px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .animal-display-card > p:not(.progress-label) {
+        min-height: 0;
+        margin-bottom: 10px;
+    }
+
+    /* Selector stays fixed; only its choices scroll */
+    .animal-selector {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .animal-selector h2 {
+        flex-shrink: 0;
+        margin-bottom: 10px;
+    }
+
+    .animal-grid {
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: none;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+}
+
+/* Mobile and tablet: preserve comfortable natural scrolling */
+@media (max-width: 850px) {
+    html,
+    body {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    body {
+        display: block;
+    }
+
+    body > .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .animals-container {
+        height: auto;
+        overflow: visible;
+    }
+
+    .animals-learning-layout {
+        height: auto;
+        overflow: visible;
+    }
+
+    .animal-selector {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .animal-grid {
+        max-height: 360px;
+        overflow-y: auto;
+    }
+}
+
+
+/* Smart Learn brand logo — Animals and Fruits pages */
+.navbar .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    color: #355DA8;
+    font-family: Inter, 'Segoe UI', Arial, sans-serif;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    text-decoration: none;
+    line-height: 1.2;
+    transition: color .2s ease, transform .2s ease;
+}
+
+.navbar .logo span {
+    color: #F2A23A;
+}
+
+.navbar .logo:hover {
+    color: #5946C4;
+    transform: translateY(-1px);
+}
+
+.navbar .logo:focus-visible {
+    outline: 3px solid #C9BEFF;
+    outline-offset: 5px;
+    border-radius: 5px;
+}
+
+@media (max-width: 520px) {
+    .navbar .logo {
+        font-size: 23px;
+    }
+}
+
+
+/* FIX: Display the complete animal or bird image without cropping */
+.animal-visual .animal-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+    margin: auto;
+}
+
+
+/* FINAL IMAGE FIX: preserve the complete animal image */
+.animal-display-card .animal-visual {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: clamp(190px, 28vh, 260px);
+    min-height: 190px;
+    max-height: 260px;
+    flex: 0 1 260px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.animal-display-card .animal-visual .animal-photo {
+    display: block;
+    width: auto !important;
+    height: auto !important;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+    margin: auto;
+}
+
+@media (max-width: 850px) {
+    .animal-display-card .animal-visual {
+        height: 220px;
+        min-height: 180px;
+        max-height: 220px;
+        flex-basis: 220px;
+    }
+}
+
+
+/* Square animal image display — final layout */
+.animal-display-card .animal-visual {
+    width: min(100%, 280px);
+    aspect-ratio: 1 / 1;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    flex: 0 0 auto;
+    margin: 16px auto;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #f0f8f1;
+    border: 1px solid #e0eee3;
+    border-radius: 18px;
+}
+
+.animal-display-card .animal-visual .animal-photo {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+    margin: auto;
+}
+
+@media (max-width: 850px) {
+    .animal-display-card .animal-visual {
+        width: min(100%, 280px);
+        aspect-ratio: 1 / 1;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        flex-basis: auto;
+    }
+}
+
+
+/* COMPACT ANIMAL LEARNING DISPLAY */
+.animal-display-card {
+    padding: 14px !important;
+    justify-content: flex-start !important;
+    gap: 5px;
+    min-height: 0;
+    box-sizing: border-box;
+}
+
+.animal-display-card .animal-count {
+    padding: 6px 10px;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+/* Smaller square image frame */
+.animal-display-card .animal-visual {
+    width: 190px !important;
+    height: 190px !important;
+    min-height: 190px !important;
+    max-height: 190px !important;
+    flex: 0 0 190px !important;
+    aspect-ratio: 1 / 1;
+    margin: 8px auto !important;
+    padding: 8px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* Complete image always visible */
+.animal-display-card .animal-visual .animal-photo {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center;
+}
+
+/* Compact title and description */
+.animal-display-card h2 {
+    margin: 3px 0 !important;
+    font-size: 22px !important;
+    line-height: 1.2;
+    flex-shrink: 0;
+}
+
+.animal-display-card > p:not(.progress-label) {
+    min-height: 0 !important;
+    margin: 0 auto 5px !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    flex-shrink: 0;
+}
+
+/* Keep navigation buttons side by side */
+.animal-controls {
+    width: 100%;
+    gap: 8px;
+    margin-top: 5px !important;
+    flex-shrink: 0;
+}
+
+.animal-control {
+    min-height: 40px !important;
+    padding: 8px;
+    font-size: 12px !important;
+}
+
+/* Progress section */
+.animal-progress {
+    height: 7px;
+    margin-top: 10px !important;
+    flex-shrink: 0;
+}
+
+.animal-display-card .progress-label {
+    margin: 2px 0 0;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 850px) {
+    .animal-display-card .animal-visual {
+        width: min(190px, 100%) !important;
+        height: auto !important;
+        aspect-ratio: 1 / 1;
+        min-height: 0 !important;
+        max-height: none !important;
+        flex-basis: auto !important;
+    }
+}
+

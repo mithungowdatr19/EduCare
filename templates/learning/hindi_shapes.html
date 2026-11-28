@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>आकार सीखें | Smart Learn</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/learning-pro.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/english-learning-header.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/hindi-shapes.css') }}">
+</head>
+
+<body class="hindi-shapes-page">
+
+<header class="english-topbar">
+    <a class="english-topbar-brand"
+       href="{{ url_for('student_dashboard') }}">
+        Smart Learn<span>.</span>
+    </a>
+
+    <h2 class="english-topbar-title">🔺 आकार सीखें</h2>
+
+    <a class="english-topbar-link"
+       href="{{ url_for('hindi.hindi_hub') }}">
+        Go to Hindi Learning
+    </a>
+</header>
+
+<main class="alphabet-container">
+
+    <div class="learning-heading">
+        <span class="tag">अलग-अलग आकारों को पहचानें</span>
+        <h1>आकार सीखें 🔺</h1>
+        <p>नमस्ते {{ student_name }}! आइए, मिलकर अलग-अलग आकार सीखें।</p>
+    </div>
+
+    <section class="alphabet-card">
+
+        <div class="letter-count" id="shapeCount">कोई आकार नहीं चुना गया</div>
+
+        <div class="shape-stage">
+            <div id="shapeDisplay"
+                 role="img"
+                 aria-label="कोई आकार नहीं चुना गया"></div>
+        </div>
+
+        <h2 id="shapeName">कोई आकार चुनें</h2>
+
+        <p id="shapeDescription">
+            सीखना शुरू करने के लिए नीचे कोई भी आकार चुनें।
+        </p>
+
+        <div class="alphabet-controls">
+            <button class="control-btn" id="previousShape" type="button" disabled>
+                ← पिछला
+            </button>
+
+            <button class="control-btn next-btn" id="nextShape" type="button" disabled>
+                अगला →
+            </button>
+        </div>
+
+        <div class="progress-track"
+             id="shapeProgress"
+             role="progressbar"
+             aria-label="आकार सीखने की प्रगति"
+             aria-valuemin="0"
+             aria-valuemax="20"
+             aria-valuenow="0">
+
+            <div class="progress-fill" id="shapeProgressFill"></div>
+        </div>
+
+    </section>
+
+    <section class="alphabet-list-section">
+        <h2>अपना पसंदीदा आकार चुनें</h2>
+        <div class="shape-grid" id="shapeGrid"></div>
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/hindi_shapes.js') }}"></script>
+
+</body>
+</html>

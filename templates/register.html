@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Registration | Smart Learn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <a class="auth-home-button" href="{{ url_for('home') }}">&#8592; Back to Home</a>
+
+    <main class="auth-container">
+        <form class="auth-card" id="register-form">
+            <h1>Create your account</h1>
+            <p>Welcome to Smart Learn. Let's start learning!</p>
+
+            <div id="auth-message" class="message" role="alert" style="display:none;"></div>
+
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" required maxlength="100" autocomplete="name">
+
+            <label for="age">Age</label>
+            <input id="age" name="age" type="number" min="1" max="120" required>
+
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" required autocomplete="email">
+
+            <label for="password">Password (at least 8 characters)</label>
+            <input id="password" name="password" type="password" minlength="8" required autocomplete="new-password">
+
+            <button class="primary-btn auth-button" id="register-button" type="submit">
+                Create Account
+            </button>
+
+            <div class="auth-divider"><span>OR</span></div>
+
+            <button class="google-auth-button" id="google-auth-button"
+                    data-mode="register" type="button">
+                <span class="google-icon">G</span>
+                Continue with Google
+            </button>
+
+            <p class="auth-link">
+                Already registered?
+                <a href="{{ url_for('auth.login') }}">Log in</a>
+            </p>
+        </form>
+    </main>
+
+    <script type="module" src="{{ url_for('static', filename='js/firebase-register.js') }}"></script>
+    <script type="module" src="{{ url_for('static', filename='js/firebase-google.js') }}"></script>
+</body>
+</html>

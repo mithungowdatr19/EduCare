@@ -1,0 +1,18 @@
+/* Hindi Interactive Quiz - Devanagari typography */
+
+body:has(#categorySelection),
+body:has(#categorySelection) button,
+body:has(#categorySelection) .english-topbar {
+    font-family: "Noto Sans Devanagari", "Nirmala UI", Mangal, sans-serif;
+}
+
+body:has(#categorySelection) .quiz-question,
+body:has(#categorySelection) .quiz-prompt,
+body:has(#categorySelection) .quiz-feedback,
+body:has(#categorySelection) .quiz-answer {
+    line-height: 1.6;
+}
+
+body:has(#categorySelection) .quiz-category span {
+    line-height: 1.5;
+}

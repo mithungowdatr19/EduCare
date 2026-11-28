@@ -1,0 +1,57 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+instance/
+credentials/
+*service-account*.json
+*firebase-admin*.json
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.backup
+*.bak
+backups/
+*.before-*
+*.brand-backup
+*.fruits-backup
+*.math-backup
+*.progress-backup
+*.quiz-backup
+*.writeknow-backup
+.vscode/
+.idea/
+.DS_Store
+*.log
+
+# Additional local Python environment
+tools/lyric_env/
+
+# Local backups and generated archives
+*.backup*
+*.bak
+backups/
+write_to-know-audit.zip
+
+# Additional backup naming patterns
+*.before-*
+*.before_*
+*-backup
+*-backup.*
+
+# Original image backups
+static/images_original_backup/
+
+# Template recovery backups
+template_recovery_backups/
+
+# Large downloaded TTS model and local Hugging Face cache
+tools/lyric-lite-tts-kn/model.safetensors
+tools/lyric-lite-tts-kn/.cache/
