@@ -2,6 +2,7 @@ import os
 from datetime import timedelta
 from flask import Flask, render_template, jsonify, session, redirect, url_for
 from database.db import initialize_database
+from models.teacher import create_teacher
 from routes.auth_routes import auth_bp
 from routes.hindi_routes import hindi_bp
 from routes.alphabet_routes import alphabet_bp
@@ -35,6 +36,26 @@ if os.environ.get("RENDER") and not os.environ.get("SECRET_KEY"):
     raise RuntimeError("SECRET_KEY must be configured in the Render environment.")
 
 initialize_database()
+
+def initialize_default_teacher():
+    name = os.environ.get("TEACHER_NAME", "").strip()
+    username = os.environ.get("TEACHER_USERNAME", "").strip()
+    password = os.environ.get("TEACHER_PASSWORD", "")
+
+    if not any((name, username, password)):
+        return
+
+    if not all((name, username, password)):
+        raise RuntimeError("All three teacher environment variables are required.")
+
+    if len(password) < 10:
+        raise RuntimeError("TEACHER_PASSWORD must contain at least 10 characters.")
+
+    create_teacher(name, username, password)
+
+
+initialize_default_teacher()
+
 
 
 app.register_blueprint(auth_bp)
