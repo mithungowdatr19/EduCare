@@ -4,6 +4,8 @@ CREATE TABLE IF NOT EXISTS students (
     age INTEGER,
     username TEXT UNIQUE NOT NULL,
     password_hash TEXT NOT NULL,
+    firebase_uid TEXT,
+    email TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -80,3 +82,7 @@ CREATE TABLE IF NOT EXISTS advertisements (
     display_order INTEGER NOT NULL DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_students_email ON students(email COLLATE NOCASE);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_students_firebase_uid ON students(firebase_uid);

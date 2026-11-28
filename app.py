@@ -1,6 +1,7 @@
 import os
 from datetime import timedelta
 from flask import Flask, render_template, jsonify, session, redirect, url_for
+from database.db import initialize_database
 from routes.auth_routes import auth_bp
 from routes.hindi_routes import hindi_bp
 from routes.alphabet_routes import alphabet_bp
@@ -29,6 +30,11 @@ app.config["SECRET_KEY"] = os.environ.get(
 # Keep authenticated student sessions active for up to 30 days.
 app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=30)
 app.config["SESSION_REFRESH_EACH_REQUEST"] = True
+
+if os.environ.get("RENDER") and not os.environ.get("SECRET_KEY"):
+    raise RuntimeError("SECRET_KEY must be configured in the Render environment.")
+
+initialize_database()
 
 
 app.register_blueprint(auth_bp)
