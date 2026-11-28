@@ -4,3 +4,5 @@ pytest
 firebase-admin
 
 gunicorn==27.0.1
+
+Pillow
