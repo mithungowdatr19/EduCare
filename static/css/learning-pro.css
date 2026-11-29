@@ -3516,3 +3516,51 @@ body:has(.progress-summary) .progress-back {
         padding: 13px;
     }
 }
+
+/* ==========================================
+   EDUCARE ENGLISH ALPHABET - SCROLL FIX
+   ========================================== */
+
+@media (min-width: 900px) {
+
+    body:has(#alphabetList) .alphabet-container {
+        grid-template-columns: minmax(0, 1fr) 480px !important;
+        align-items: stretch !important;
+    }
+
+    body:has(#alphabetList) .alphabet-container > .alphabet-list-section {
+        box-sizing: border-box !important;
+        height: min(440px, calc(100vh - 150px)) !important;
+        min-height: 0 !important;
+        max-height: calc(100vh - 150px) !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        padding: 24px !important;
+        scrollbar-width: thin;
+        scrollbar-color: #9aafe6 #edf2fc;
+    }
+
+    body:has(#alphabetList) .alphabet-list {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        grid-template-rows: none !important;
+        grid-auto-rows: 56px !important;
+        gap: 10px !important;
+        min-height: 0 !important;
+    }
+
+    body:has(#alphabetList) .alphabet-list .letter-choice {
+        width: 100% !important;
+        height: 56px !important;
+        min-height: 56px !important;
+    }
+
+    body:has(#alphabetList) .alphabet-list-section::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    body:has(#alphabetList) .alphabet-list-section::-webkit-scrollbar-thumb {
+        background: #9aafe6;
+        border-radius: 10px;
+    }
+}
