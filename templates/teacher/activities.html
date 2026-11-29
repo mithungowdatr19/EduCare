@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Activity Manager | EduCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body { background:#f5f7fc; }
+        .admin { max-width:1100px; margin:auto; padding:30px 20px; }
+        .header { display:flex; justify-content:space-between; align-items:center; gap:15px; flex-wrap:wrap; }
+        .header h1 { color:#26365c; }
+        .header a { color:#3159a5; font-weight:bold; margin-left:12px; }
+        .panel { background:white; padding:24px; border-radius:14px; margin-top:22px; border:1px solid #e5eaf2; }
+        .activity-form label { display:block; margin:13px 0 6px; font-weight:bold; }
+        .activity-form input, .activity-form textarea, .activity-form select { width:100%; padding:11px; border:1px solid #dce3f0; border-radius:8px; box-sizing:border-box; }
+        .activity-form button, .action-button { padding:10px 15px; border:0; border-radius:8px; cursor:pointer; font-weight:bold; background:#3159a5; color:white; margin-top:14px; }
+        .activity-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+        .activity-card { border:1px solid #e5eaf2; padding:16px; border-radius:12px; }
+        .activity-card h3 { color:#26365c; margin-top:0; }
+        .activity-card form { margin-top:12px; }
+        .activity-card input, .activity-card textarea, .activity-card select { width:100%; padding:9px; margin:5px 0; border:1px solid #dce3f0; border-radius:7px; box-sizing:border-box; }
+        .delete { background:#a32626; }
+        .message { margin-top:15px; }
+        .empty { color:#65718a; }
+    </style>
+</head>
+<body>
+<main class="admin">
+    <header class="header">
+        <div>
+            <h1>Teacher Activity Manager</h1>
+            <p>Welcome, {{ teacher_name }}. Manage learning activities.</p>
+        </div>
+        <nav>
+            <a href="{{ url_for('teacher.dashboard') }}">Advertisements</a>
+            <a href="{{ url_for('teacher.logout') }}">Log out</a>
+        </nav>
+    </header>
+
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="message {{ category }}" role="alert">{{ message }}</div>
+    {% endfor %}
+
+    <section class="panel">
+        <h2>Create Activity</h2>
+        <form class="activity-form" method="POST"
+              action="{{ url_for('teacher.activity_create') }}">
+            <label for="title">Activity title</label>
+            <input id="title" name="title" maxlength="120" required>
+
+            <label for="category">Category</label>
+            <input id="category" name="category" maxlength="80"
+                   placeholder="Example: English, Mathematics, Kannada" required>
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="3"></textarea>
+
+            <label for="difficulty">Difficulty (1–5)</label>
+            <select id="difficulty" name="difficulty">
+                <option value="1">1 - Beginner</option>
+                <option value="2">2 - Easy</option>
+                <option value="3">3 - Medium</option>
+                <option value="4">4 - Advanced</option>
+                <option value="5">5 - Challenging</option>
+            </select>
+
+            <button type="submit">Create Activity</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Activities ({{ activities|length }})</h2>
+
+        {% if activities %}
+            <div class="activity-grid">
+                {% for activity in activities %}
+                    <article class="activity-card">
+                        <h3>{{ activity.title }}</h3>
+                        <p><strong>Category:</strong> {{ activity.category }}</p>
+
+                        <form method="POST"
+                              action="{{ url_for('teacher.activity_update', activity_id=activity.id) }}">
+                            <label>Title</label>
+                            <input name="title" value="{{ activity.title }}" maxlength="120" required>
+
+                            <label>Category</label>
+                            <input name="category" value="{{ activity.category }}" maxlength="80" required>
+
+                            <label>Description</label>
+                            <textarea name="description" rows="3">{{ activity.description or '' }}</textarea>
+
+                            <label>Difficulty</label>
+                            <select name="difficulty">
+                                {% for level in range(1, 6) %}
+                                    <option value="{{ level }}"
+                                        {% if activity.difficulty == level %}selected{% endif %}>
+                                        {{ level }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+
+                            <button class="action-button" type="submit">Save Changes</button>
+                        </form>
+
+                        <form method="POST"
+                              action="{{ url_for('teacher.activity_delete', activity_id=activity.id) }}"
+                              onsubmit="return confirm('Delete this activity?');">
+                            <button class="action-button delete" type="submit">Delete Activity</button>
+                        </form>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty">No activities created yet.</p>
+        {% endif %}
+    </section>
+</main>
+</body>
+</html>

@@ -1,5 +1,6 @@
 import os
 import uuid
+import tempfile
 from functools import wraps
 
 from flask import (
@@ -14,8 +15,14 @@ from models.advertisement import (
     create_advertisement,
     get_active_advertisements,
     get_all_advertisements,
+    get_advertisement,
     set_advertisement_status,
     delete_advertisement
+)
+
+from cloudinary_service import (
+    upload_advertisement,
+    delete_cloudinary_asset
 )
 
 teacher_bp = Blueprint("teacher", __name__)
@@ -121,6 +128,7 @@ def upload():
         return redirect(url_for("teacher.dashboard"))
 
     original_name = secure_filename(media.filename)
+
     if "." not in original_name:
         flash("Invalid file name.", "error")
         return redirect(url_for("teacher.dashboard"))
@@ -143,77 +151,125 @@ def upload():
         flash("File must be smaller than 25 MB and cannot be empty.", "error")
         return redirect(url_for("teacher.dashboard"))
 
-    os.makedirs(UPLOAD_FOLDER, exist_ok=True)
-
-    filename = (
-        f"{uuid.uuid4().hex}.jpg"
-        if media_type == "image"
-        else f"{uuid.uuid4().hex}.{extension}"
-    )
-    destination = os.path.join(UPLOAD_FOLDER, filename)
     temporary_source = None
+    prepared_file = None
+    cloudinary_asset = None
 
     try:
-        if media_type == "image":
-            temporary_source = os.path.join(
-                UPLOAD_FOLDER,
-                f".{uuid.uuid4().hex}.upload"
-            )
-            media.save(temporary_source)
-            prepare_advertisement_image(temporary_source, destination)
-            os.remove(temporary_source)
-            temporary_source = None
-        else:
-            media.save(destination)
+        suffix = ".jpg" if media_type == "image" else ".mp4"
 
-        create_advertisement(title, filename, media_type)
+        with tempfile.NamedTemporaryFile(
+            suffix=suffix,
+            delete=False
+        ) as temporary:
+            temporary_source = temporary.name
+            media.save(temporary_source)
+
+        upload_path = temporary_source
+
+        if media_type == "image":
+            with tempfile.NamedTemporaryFile(
+                suffix=".jpg",
+                delete=False
+            ) as prepared:
+                prepared_file = prepared.name
+
+            prepare_advertisement_image(
+                temporary_source,
+                prepared_file
+            )
+            upload_path = prepared_file
+
+        cloudinary_asset = upload_advertisement(
+            upload_path,
+            media_type
+        )
+
+        create_advertisement(
+            title=title,
+            url=cloudinary_asset["url"],
+            media_type=media_type,
+            public_id=cloudinary_asset["public_id"],
+            resource_type=cloudinary_asset["resource_type"]
+        )
 
     except Exception:
-        for file_path in (destination, temporary_source):
-            if file_path and os.path.exists(file_path):
-                os.remove(file_path)
-
         current_app.logger.exception("Advertisement upload failed")
+
+        if cloudinary_asset:
+            try:
+                delete_cloudinary_asset(
+                    cloudinary_asset["public_id"],
+                    cloudinary_asset["resource_type"]
+                )
+            except Exception:
+                current_app.logger.exception(
+                    "Cloudinary cleanup failed after advertisement upload error"
+                )
+
         flash("Upload failed. Please check the file and try again.", "error")
         return redirect(url_for("teacher.dashboard"))
+
+    finally:
+        for file_path in (temporary_source, prepared_file):
+            if file_path and os.path.exists(file_path):
+                os.remove(file_path)
 
     flash("Advertisement uploaded successfully.", "success")
     return redirect(url_for("teacher.dashboard"))
 
 
-@teacher_bp.route("/teacher/advertisements/toggle/<int:ad_id>", methods=["POST"])
+@teacher_bp.route("/teacher/advertisements/toggle/<ad_id>", methods=["POST"])
 @teacher_required
 def toggle(ad_id):
-    advertisements = get_all_advertisements()
-    advertisement = next(
-        (item for item in advertisements if item["id"] == ad_id),
-        None
+    advertisement = get_advertisement(ad_id)
+
+    if not advertisement:
+        flash("Advertisement not found.", "error")
+        return redirect(url_for("teacher.dashboard"))
+
+    updated = set_advertisement_status(
+        ad_id,
+        not advertisement.get("is_active", True)
     )
 
-    if advertisement:
-        set_advertisement_status(ad_id, not advertisement["is_active"])
+    if updated:
         flash("Advertisement status updated.", "success")
     else:
-        flash("Advertisement not found.", "error")
+        flash("Advertisement status could not be updated.", "error")
 
     return redirect(url_for("teacher.dashboard"))
 
 
-@teacher_bp.route("/teacher/advertisements/delete/<int:ad_id>", methods=["POST"])
+@teacher_bp.route("/teacher/advertisements/delete/<ad_id>", methods=["POST"])
 @teacher_required
 def delete(ad_id):
-    filename = delete_advertisement(ad_id)
+    advertisement = get_advertisement(ad_id)
 
-    if filename:
-        safe_name = os.path.basename(filename)
-        file_path = os.path.join(UPLOAD_FOLDER, safe_name)
-
-        if os.path.isfile(file_path):
-            os.remove(file_path)
-
-        flash("Advertisement deleted.", "success")
-    else:
+    if not advertisement:
         flash("Advertisement not found.", "error")
+        return redirect(url_for("teacher.dashboard"))
+
+    public_id = advertisement.get("public_id")
+    resource_type = advertisement.get("resource_type")
+
+    try:
+        if public_id and resource_type:
+            result = delete_cloudinary_asset(public_id, resource_type)
+
+            if result.get("result") not in ("ok", "not found"):
+                raise RuntimeError("Cloudinary did not confirm asset deletion.")
+
+        deleted = delete_advertisement(ad_id)
+
+        if deleted:
+            flash("Advertisement deleted.", "success")
+        else:
+            flash("Advertisement record could not be deleted.", "error")
+
+    except Exception:
+        current_app.logger.exception("Advertisement deletion failed")
+        flash("Unable to delete advertisement. Please try again.", "error")
 
     return redirect(url_for("teacher.dashboard"))
 
@@ -227,10 +283,97 @@ def advertisement_feed():
             "id": ad["id"],
             "title": ad["title"],
             "media_type": ad["media_type"],
-            "url": url_for(
-                "static",
-                filename="advertisements/" + ad["filename"]
-            )
+            "url": ad["url"]
         }
         for ad in advertisements
     ])
+
+
+# ---------- FIRESTORE TEACHER ACTIVITY MANAGEMENT ----------
+
+from models.activity import (
+    create_activity,
+    get_all_activities,
+    update_activity,
+    delete_activity
+)
+
+
+@teacher_bp.route("/teacher/activities", methods=["GET"])
+@teacher_required
+def activity_manager():
+    return render_template(
+        "teacher/activities.html",
+        teacher_name=session.get("teacher_name", "Teacher"),
+        activities=get_all_activities()
+    )
+
+
+@teacher_bp.route("/teacher/activities/create", methods=["POST"])
+@teacher_required
+def activity_create():
+    try:
+        create_activity(
+            title=request.form.get("title", ""),
+            category=request.form.get("category", ""),
+            description=request.form.get("description", ""),
+            difficulty=request.form.get("difficulty", 1)
+        )
+        flash("Activity created successfully.", "success")
+    except (ValueError, TypeError) as error:
+        flash(str(error), "error")
+    except Exception:
+        current_app.logger.exception("Activity creation failed")
+        flash("Unable to create activity. Please try again.", "error")
+
+    return redirect(url_for("teacher.activity_manager"))
+
+
+@teacher_bp.route(
+    "/teacher/activities/update/<activity_id>",
+    methods=["POST"]
+)
+@teacher_required
+def activity_update(activity_id):
+    try:
+        updated = update_activity(
+            activity_id=activity_id,
+            title=request.form.get("title", ""),
+            category=request.form.get("category", ""),
+            description=request.form.get("description", ""),
+            difficulty=request.form.get("difficulty", 1)
+        )
+
+        if updated:
+            flash("Activity updated successfully.", "success")
+        else:
+            flash("Activity not found.", "error")
+
+    except (ValueError, TypeError) as error:
+        flash(str(error), "error")
+    except Exception:
+        current_app.logger.exception("Activity update failed")
+        flash("Unable to update activity. Please try again.", "error")
+
+    return redirect(url_for("teacher.activity_manager"))
+
+
+@teacher_bp.route(
+    "/teacher/activities/delete/<activity_id>",
+    methods=["POST"]
+)
+@teacher_required
+def activity_delete(activity_id):
+    try:
+        deleted = delete_activity(activity_id)
+
+        if deleted:
+            flash("Activity deleted successfully.", "success")
+        else:
+            flash("Activity not found.", "error")
+
+    except Exception:
+        current_app.logger.exception("Activity deletion failed")
+        flash("Unable to delete activity. Please try again.", "error")
+
+    return redirect(url_for("teacher.activity_manager"))

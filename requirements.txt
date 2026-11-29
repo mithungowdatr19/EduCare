@@ -6,3 +6,4 @@ firebase-admin
 gunicorn==27.0.1
 
 Pillow
+cloudinary==1.47.0

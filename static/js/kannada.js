@@ -58,6 +58,13 @@ const categoryNames = {
     combined: "ಸಂಯುಕ್ತಾಕ್ಷರಗಳು — ಎರಡು ಅಥವಾ ಹೆಚ್ಚು ಅಕ್ಷರಗಳ ಸಂಯೋಜನೆ"
 };
 
+// Global indexes for the 51 Kannada Varnamala items.
+const kannadaCategoryOffsets = {
+    vowels: 0,
+    consonants: 15,
+    combined: 49
+};
+
 let currentCategory = "vowels";
 let currentIndex = null;
 let currentData = kannadaData[currentCategory];
@@ -71,6 +78,35 @@ const previousButton = document.getElementById("previousButton");
 const nextButton = document.getElementById("nextButton");
 const kannadaList = document.getElementById("kannadaList");
 const categoryDescription = document.getElementById("categoryDescription");
+
+async function recordKannadaProgress(index) {
+    const globalIndex = kannadaCategoryOffsets[currentCategory] + index;
+
+    try {
+        const response = await fetch("/api/lesson-progress/item", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "same-origin",
+            body: JSON.stringify({
+                language: "kannada",
+                category: "varnamala",
+                item_key: String(globalIndex)
+            })
+        });
+
+        if (!response.ok) {
+            console.error(
+                "Could not save Kannada progress:",
+                response.status
+            );
+        }
+    } catch (error) {
+        console.error("Kannada progress network error:", error);
+    }
+}
+
 
 function updateKannadaNavigation() {
     previousButton.disabled =
@@ -110,6 +146,10 @@ function displayKannadaLetter(index, shouldSpeak = false) {
     }
 
     currentIndex = index;
+
+    // Record the selected letter in Firestore.
+    recordKannadaProgress(index);
+
     updateKannadaNavigation();
     const [letter] = currentData[index];
 

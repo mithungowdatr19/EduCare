@@ -1,8 +1,8 @@
-from flask import Blueprint, render_template, session, redirect, url_for, request, jsonify
-from database.db import get_connection
+from flask import Blueprint, render_template, session, request, jsonify
+
+from models.quiz import save_quiz_result
 
 hindi_bp = Blueprint("hindi", __name__)
-
 
 
 @hindi_bp.route("/student/hindi")
@@ -12,12 +12,15 @@ def hindi_hub():
         student_name=session.get("student_name", "Guest")
     )
 
+
 @hindi_bp.route("/hindi/varnamala")
 def hindi_varnamala():
     return render_template(
         "learning/hindi_varnamala.html",
         student_name=session.get("student_name", "Guest")
     )
+
+
 @hindi_bp.route("/hindi/numbers")
 def hindi_numbers():
     return render_template(
@@ -32,6 +35,7 @@ def hindi_colors():
         "learning/hindi_colors.html",
         student_name=session.get("student_name", "Guest")
     )
+
 
 @hindi_bp.route("/hindi/shapes")
 def hindi_shapes():
@@ -92,6 +96,7 @@ def hindi_quiz():
 
 @hindi_bp.route("/hindi/quiz/submit", methods=["POST"])
 def submit_hindi_quiz():
+
     if "student_id" not in session:
         return jsonify({
             "success": False,
@@ -110,6 +115,7 @@ def submit_hindi_quiz():
     try:
         score = int(data.get("score"))
         total = int(data.get("total"))
+
     except (TypeError, ValueError):
         return jsonify({
             "success": False,
@@ -123,73 +129,18 @@ def submit_hindi_quiz():
         }), 400
 
     category_key, category_name = HINDI_QUIZ_CATEGORIES[category]
+
     student_id = session["student_id"]
     activity_title = f"{category_name} क्विज़"
 
-    connection = get_connection()
-
     try:
-        activity = connection.execute(
-            "SELECT id FROM activities WHERE title = ? AND category = ? LIMIT 1",
-            (activity_title, category_key)
-        ).fetchone()
-
-        if activity:
-            activity_id = activity["id"]
-        else:
-            cursor = connection.execute(
-                """
-                INSERT INTO activities (title, category, description)
-                VALUES (?, ?, ?)
-                """,
-                (
-                    activity_title,
-                    category_key,
-                    f"हिंदी में दस प्रश्नों का {category_name} अभ्यास क्विज़"
-                )
-            )
-            activity_id = cursor.lastrowid
-
-        connection.execute(
-            """
-            INSERT INTO quiz_results
-            (student_id, activity_id, score, total_questions)
-            VALUES (?, ?, ?, ?)
-            """,
-            (student_id, activity_id, score, total)
+        save_quiz_result(
+            uid=student_id,
+            category=category_key,
+            title=activity_title,
+            score=score,
+            total=total
         )
-
-        existing = connection.execute(
-            """
-            SELECT id FROM progress
-            WHERE student_id = ? AND category = ?
-            ORDER BY id DESC LIMIT 1
-            """,
-            (student_id, category_key)
-        ).fetchone()
-
-        if existing:
-            connection.execute(
-                """
-                UPDATE progress
-                SET completed_count = completed_count + 1,
-                    correct_count = correct_count + ?,
-                    updated_at = CURRENT_TIMESTAMP
-                WHERE id = ?
-                """,
-                (score, existing["id"])
-            )
-        else:
-            connection.execute(
-                """
-                INSERT INTO progress
-                (student_id, category, completed_count, correct_count)
-                VALUES (?, ?, 1, ?)
-                """,
-                (student_id, category_key, score)
-            )
-
-        connection.commit()
 
         return jsonify({
             "success": True,
@@ -197,11 +148,7 @@ def submit_hindi_quiz():
         })
 
     except Exception:
-        connection.rollback()
         return jsonify({
             "success": False,
             "message": "परिणाम सहेजने में समस्या हुई। कृपया फिर से प्रयास करें।"
         }), 500
-
-    finally:
-        connection.close()

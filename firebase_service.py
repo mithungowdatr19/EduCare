@@ -50,3 +50,10 @@ def verify_student_token(id_token):
         raise ValueError("Anonymous authentication is not allowed.")
 
     return decoded_token
+
+def get_firestore_db():
+    """Return the Cloud Firestore client using the existing Firebase app."""
+    from firebase_admin import firestore
+
+    app = get_firebase_app()
+    return firestore.client(app=app)

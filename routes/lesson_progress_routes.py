@@ -1,7 +1,10 @@
 from flask import Blueprint, jsonify, request, session
-from database.db import get_connection
+from firebase_admin import firestore
+
+from firebase_service import get_firestore_db
 
 lesson_progress_bp = Blueprint("lesson_progress", __name__)
+
 
 # Server-controlled learning catalogue.
 # Numeric item keys are zero-based indexes.
@@ -38,6 +41,7 @@ LESSON_CATALOGUE = {
 
 def get_valid_item(language, category, item_key):
     """Validate an item against the server-controlled catalogue."""
+
     if language not in LESSON_CATALOGUE:
         return None
 
@@ -65,8 +69,62 @@ def get_valid_item(language, category, item_key):
     return allowed_items
 
 
-@lesson_progress_bp.route("/api/lesson-progress/item", methods=["POST"])
+@firestore.transactional
+def record_item_transaction(
+    transaction,
+    student_ref,
+    item_ref,
+    progress_ref,
+    total_items,
+    language,
+    category,
+    item_key
+):
+    """Atomically record a new lesson item and update its progress."""
+
+    student_doc = student_ref.get(transaction=transaction)
+    item_doc = item_ref.get(transaction=transaction)
+    progress_doc = progress_ref.get(transaction=transaction)
+
+    if not student_doc.exists:
+        raise ValueError("Student profile was not found.")
+
+    if progress_doc.exists:
+        progress_data = progress_doc.to_dict()
+        completed_items = int(
+            progress_data.get("completed_items", 0)
+        )
+    else:
+        completed_items = 0
+
+    # Increment only when this item has not already been completed.
+    if not item_doc.exists:
+
+        completed_items += 1
+
+        transaction.create(item_ref, {
+            "language": language,
+            "category": category,
+            "item_key": item_key,
+            "completed_at": firestore.SERVER_TIMESTAMP
+        })
+
+        transaction.set(progress_ref, {
+            "completed_items": completed_items,
+            "total_items": total_items,
+            "is_completed": completed_items == total_items,
+            "updated_at": firestore.SERVER_TIMESTAMP
+        }, merge=True)
+
+    return completed_items
+
+
+@lesson_progress_bp.route(
+    "/api/lesson-progress/item",
+    methods=["POST"]
+)
 def record_lesson_item():
+
     if "student_id" not in session:
         return jsonify({"error": "Login required"}), 401
 
@@ -89,98 +147,133 @@ def record_lesson_item():
     if total_items is None:
         return jsonify({"error": "Invalid lesson or item"}), 400
 
-    student_id = session["student_id"]
+    student_id = str(session["student_id"])
 
-    with get_connection() as connection:
-        connection.execute(
-            """
-            INSERT OR IGNORE INTO lesson_item_progress
-                (student_id, language, category, item_key)
-            VALUES (?, ?, ?, ?)
-            """,
-            (student_id, language, category, item_key)
+    try:
+        db = get_firestore_db()
+
+        student_ref = (
+            db.collection("students").document(student_id)
         )
 
-        completed_items = connection.execute(
-            """
-            SELECT COUNT(*) AS total
-            FROM lesson_item_progress
-            WHERE student_id = ?
-              AND language = ?
-              AND category = ?
-            """,
-            (student_id, language, category)
-        ).fetchone()["total"]
+        # All identifiers come from the validated catalogue.
+        progress_id = f"{language}__{category}"
+        item_id = f"{language}__{category}__{item_key}"
 
-        is_completed = int(completed_items == total_items)
-
-        connection.execute(
-            """
-            INSERT INTO lesson_progress
-                (student_id, language, category,
-                 completed_items, total_items, is_completed, updated_at)
-            VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
-            ON CONFLICT(student_id, language, category)
-            DO UPDATE SET
-                completed_items = excluded.completed_items,
-                total_items = excluded.total_items,
-                is_completed = excluded.is_completed,
-                updated_at = CURRENT_TIMESTAMP
-            """,
-            (
-                student_id,
-                language,
-                category,
-                completed_items,
-                total_items,
-                is_completed
-            )
+        progress_ref = (
+            student_ref.collection("lesson_progress")
+            .document(progress_id)
         )
 
-    return jsonify({
-        "success": True,
-        "language": language,
-        "category": category,
-        "completed_items": completed_items,
-        "total_items": total_items,
-        "percentage": round(completed_items / total_items * 100),
-        "is_completed": bool(is_completed)
-    }), 200
+        item_ref = (
+            student_ref.collection("lesson_items")
+            .document(item_id)
+        )
+
+        transaction = db.transaction()
+
+        completed_items = record_item_transaction(
+            transaction,
+            student_ref,
+            item_ref,
+            progress_ref,
+            total_items,
+            language,
+            category,
+            item_key
+        )
+
+        is_completed = completed_items == total_items
+
+        return jsonify({
+            "success": True,
+            "language": language,
+            "category": category,
+            "completed_items": completed_items,
+            "total_items": total_items,
+            "percentage": round(
+                completed_items / total_items * 100
+            ),
+            "is_completed": is_completed
+        }), 200
+
+    except Exception:
+        return jsonify({
+            "error": "Unable to save lesson progress. Please try again."
+        }), 500
 
 
-@lesson_progress_bp.route("/api/lesson-progress", methods=["GET"])
+@lesson_progress_bp.route(
+    "/api/lesson-progress",
+    methods=["GET"]
+)
 def get_lesson_progress():
+
     if "student_id" not in session:
         return jsonify({"error": "Login required"}), 401
 
-    student_id = session["student_id"]
+    student_id = str(session["student_id"])
 
-    with get_connection() as connection:
-        rows = connection.execute(
-            """
-            SELECT language, category, completed_items,
-                   total_items, is_completed, updated_at
-            FROM lesson_progress
-            WHERE student_id = ?
-            ORDER BY language, category
-            """,
-            (student_id,)
-        ).fetchall()
+    try:
+        db = get_firestore_db()
 
-    progress = {}
+        student_ref = (
+            db.collection("students").document(student_id)
+        )
 
-    for row in rows:
-        progress.setdefault(row["language"], {})[row["category"]] = {
-            "completed_items": row["completed_items"],
-            "total_items": row["total_items"],
-            "percentage": round(
-                row["completed_items"] / row["total_items"] * 100
-            ),
-            "is_completed": bool(row["is_completed"]),
-            "updated_at": row["updated_at"]
-        }
+        student_doc = student_ref.get()
 
-    return jsonify({
-        "success": True,
-        "progress": progress
-    }), 200
+        if not student_doc.exists:
+            return jsonify({
+                "error": "Student profile was not found."
+            }), 404
+
+        rows = (
+            student_ref.collection("lesson_progress").stream()
+        )
+
+        progress = {}
+
+        for document in rows:
+            row = document.to_dict()
+
+            # Recover language and category from the document ID.
+            language, category = document.id.split("__", 1)
+
+            updated_at = row.get("updated_at")
+
+            if updated_at and hasattr(updated_at, "isoformat"):
+                updated_at = updated_at.isoformat()
+
+            completed_items = int(
+                row.get("completed_items", 0)
+            )
+
+            total_items = int(
+                row.get("total_items", 0)
+            )
+
+            percentage = (
+                round(completed_items / total_items * 100)
+                if total_items else 0
+            )
+
+            progress.setdefault(language, {})[category] = {
+                "completed_items": completed_items,
+                "total_items": total_items,
+                "percentage": percentage,
+                "is_completed": bool(
+                    row.get("is_completed", False)
+                ),
+                "updated_at": updated_at
+            }
+
+        return jsonify({
+            "success": True,
+            "progress": progress
+        }), 200
+
+    except Exception:
+        return jsonify({
+            "error": "Unable to retrieve lesson progress."
+        }), 500

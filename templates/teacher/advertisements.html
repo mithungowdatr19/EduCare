@@ -72,11 +72,11 @@
                 {% for ad in advertisements %}
                     <article class="ad-card">
                         {% if ad.media_type == 'image' %}
-                            <img src="{{ url_for('static', filename='advertisements/' + ad.filename) }}"
+                            <img src="{{ ad.url }}"
                                  alt="{{ ad.title }}">
                         {% else %}
                             <video controls preload="metadata">
-                                <source src="{{ url_for('static', filename='advertisements/' + ad.filename) }}"
+                                <source src="{{ ad.url }}"
                                         type="video/mp4">
                             </video>
                         {% endif %}

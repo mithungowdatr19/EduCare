@@ -24,6 +24,7 @@ from routes.kannada_writing_routes import kannada_writing_bp
 from routes.teacher_routes import teacher_bp
 
 app = Flask(__name__)
+app.config['MAX_CONTENT_LENGTH'] = 26 * 1024 * 1024
 app.config["SECRET_KEY"] = os.environ.get(
     "SECRET_KEY", "educare-development-only-change-before-deployment"
 )
