@@ -1,7 +1,32 @@
-{% extends "base.html" %}
-{% block title %}About EduCare | Smart Learn{% endblock %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about EduCare, an accessible learning platform supporting children through interactive, visual and audio-assisted education.">
+    <title>About EduCare | Smart Learn</title>
 
-{% block content %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+
+<body class="home-page">
+
+<header class="home-nav">
+    <a href="/" class="home-brand">Smart Learn<span>.</span></a>
+
+    <nav class="home-nav-links">
+        <a href="/">Home</a>
+        <a href="/about" aria-current="page">About</a>
+        <a href="/student/dashboard">Dashboard</a>
+    </nav>
+
+    <div class="home-auth">
+        <a href="/login" class="nav-login">Login</a>
+        <a href="/register" class="nav-signup">Sign Up</a>
+    </div>
+</header>
+
 <style>
   :root {
     --about-primary: #5268c8;
@@ -242,7 +267,7 @@
         </p>
         <div class="about-actions">
           <a class="about-btn about-btn-primary" href="/">Explore Smart Learn <span aria-hidden="true">&nbsp; →</span></a>
-          <a class="about-btn about-btn-outline" href="/student/login">Student Login</a>
+          <a class="about-btn about-btn-outline" href="/login">Student Login</a>
         </div>
       </div>
       <div class="about-hero-art" aria-label="Illustration representing learning and growth">
@@ -430,11 +455,18 @@
         <p class="about-lead">Explore a friendly learning experience built around visual activities, audio assistance and practice.</p>
         <div class="about-actions" style="justify-content:center">
           <a class="about-btn about-btn-primary" href="/">Get Started</a>
-          <a class="about-btn about-btn-outline" href="/student/login">Student Login</a>
+          <a class="about-btn about-btn-outline" href="/login">Student Login</a>
           <a class="about-btn about-btn-outline" href="/teacher/login">Teacher Login</a>
         </div>
       </div>
     </div>
   </section>
 </main>
-{% endblock %}
+
+<footer style="padding: 28px 20px; text-align: center; color: #68748d; background: #f8f9ff;">
+    <p>&copy; 2026 Smart Learn | EduCare. All rights reserved.</p>
+    <p>Accessible learning for everyone.</p>
+</footer>
+
+</body>
+</html>
