@@ -1,0 +1,440 @@
+{% extends "base.html" %}
+{% block title %}About EduCare | Smart Learn{% endblock %}
+
+{% block content %}
+<style>
+  :root {
+    --about-primary: #5268c8;
+    --about-primary-dark: #34458f;
+    --about-ink: #202943;
+    --about-muted: #68748d;
+    --about-soft: #f4f6ff;
+    --about-border: #e5e9f5;
+    --about-green: #269b75;
+  }
+
+  .about-page {
+    color: var(--about-ink);
+    overflow: hidden;
+    background: #fff;
+    font-family: inherit;
+  }
+  .about-page * { box-sizing: border-box; }
+  .about-container { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+  .about-section { padding: 76px 0; }
+  .about-eyebrow {
+    color: var(--about-primary);
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    margin: 0 0 13px;
+  }
+  .about-heading {
+    color: var(--about-ink);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.15;
+    letter-spacing: -.04em;
+    margin: 0 0 16px;
+  }
+  .about-lead {
+    max-width: 760px;
+    color: var(--about-muted);
+    font-size: 1.08rem;
+    line-height: 1.8;
+    margin: 0;
+  }
+  .about-center { text-align: center; }
+  .about-center .about-lead { margin: 0 auto; }
+  .about-hero {
+    position: relative;
+    padding: 86px 0 78px;
+    background: linear-gradient(120deg, #f4f6ff 0%, #fbfcff 58%, #eef2ff 100%);
+  }
+  .about-hero-grid {
+    display: grid;
+    grid-template-columns: 1.12fr .88fr;
+    align-items: center;
+    gap: 50px;
+  }
+  .about-hero h1 {
+    max-width: 720px;
+    font-size: clamp(2.6rem, 5.5vw, 4.45rem);
+    line-height: 1.08;
+    letter-spacing: -.055em;
+    margin: 0 0 22px;
+    color: #202943;
+  }
+  .about-hero h1 span { color: var(--about-primary); }
+  .about-hero-copy {
+    max-width: 650px;
+    color: #68748d;
+    font-size: 1.12rem;
+    line-height: 1.85;
+    margin: 0 0 28px;
+  }
+  .about-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .about-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 750;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .about-btn:hover { transform: translateY(-2px); }
+  .about-btn-primary { color: #fff; background: var(--about-primary); box-shadow: 0 8px 20px #5268c82b; }
+  .about-btn-primary:hover { background: var(--about-primary-dark); }
+  .about-btn-outline { color: var(--about-primary-dark); background: #fff; border: 1px solid #d9e0fb; }
+  .about-hero-art {
+    min-height: 340px;
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+  .about-art-orbit {
+    width: min(310px, 78vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #e3e8ff;
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+  .about-art-card {
+    width: 78%;
+    min-height: 220px;
+    padding: 28px 20px;
+    border: 1px solid #edf0fa;
+    border-radius: 26px;
+    background: rgba(255,255,255,.96);
+    box-shadow: 0 22px 55px #29365b18;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .about-art-icon { font-size: 4.6rem; line-height: 1.2; margin-bottom: 12px; }
+  .about-art-card strong { font-size: 1.3rem; color: #34416e; }
+  .about-art-card span { color: #8791a8; margin-top: 8px; }
+  .about-float {
+    position: absolute;
+    background: #fff;
+    border: 1px solid #edf0fa;
+    border-radius: 19px;
+    box-shadow: 0 12px 30px #29365b12;
+    padding: 15px 19px;
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--about-primary);
+  }
+  .about-float-one { top: 22px; left: 2%; }
+  .about-float-two { right: 0; top: 78px; color: var(--about-green); font-size: 1.15rem; }
+  .about-float-three { right: 6%; bottom: 12px; color: #e9b51e; }
+  .about-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 46px; align-items: center; }
+  .about-story-panel {
+    padding: 34px;
+    border-radius: 24px;
+    background: var(--about-soft);
+    border: 1px solid #e9edff;
+  }
+  .about-story-panel .big-symbol { font-size: 3.2rem; margin-bottom: 12px; }
+  .about-story-panel p { color: var(--about-muted); line-height: 1.8; margin: 0; }
+  .about-check-list { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 13px; }
+  .about-check-list li { display: flex; gap: 11px; color: #4f5c75; line-height: 1.6; }
+  .about-check-list li::before { content: "✓"; color: var(--about-green); font-weight: 900; }
+  .about-tint { background: #f8f9ff; }
+  .about-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 38px; }
+  .about-card {
+    height: 100%;
+    padding: 25px;
+    border: 1px solid var(--about-border);
+    border-radius: 19px;
+    background: #fff;
+    box-shadow: 0 8px 24px #26345b08;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .about-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px #26345b12; }
+  .about-card-icon {
+    width: 54px; height: 54px; border-radius: 16px;
+    display: grid; place-items: center; font-size: 1.7rem;
+    background: #eef1ff; margin-bottom: 17px;
+  }
+  .about-card h3 { margin: 0 0 9px; color: #293653; font-size: 1.08rem; }
+  .about-card p { margin: 0; color: var(--about-muted); line-height: 1.7; font-size: .96rem; }
+  .about-statement-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 35px; }
+  .about-statement {
+    padding: 34px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #5268c8, #384b9d);
+    color: #fff;
+  }
+  .about-statement:nth-child(2) { background: linear-gradient(135deg, #238e83, #267565); }
+  .about-statement .statement-icon { font-size: 2rem; }
+  .about-statement h3 { font-size: 1.45rem; margin: 14px 0 10px; }
+  .about-statement p { line-height: 1.8; margin: 0; color: #ffffffed; }
+  .about-note {
+    max-width: 900px; margin: 30px auto 0; padding: 17px 20px;
+    background: #fff9e9; border: 1px solid #f4e7bd; border-radius: 13px;
+    color: #6c5a2e; line-height: 1.7; font-size: .9rem;
+  }
+  .about-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 38px; }
+  .about-step { text-align: center; padding: 24px 18px; }
+  .about-step-number {
+    width: 54px; height: 54px; border-radius: 50%; margin: 0 auto 16px;
+    display: grid; place-items: center; background: #e9edff; color: var(--about-primary);
+    font-size: 1.25rem; font-weight: 850;
+  }
+  .about-step h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  .about-step p { color: var(--about-muted); line-height: 1.65; margin: 0; font-size: .94rem; }
+  .about-cta {
+    padding: 56px 25px; border-radius: 26px; text-align: center;
+    background: linear-gradient(120deg, #f0f3ff, #f8faff);
+    border: 1px solid #e7ebfc;
+  }
+  .about-cta .about-lead { margin: 0 auto 25px; }
+  .about-page a:focus-visible { outline: 3px solid #e5a900; outline-offset: 3px; }
+  @media (max-width: 850px) {
+    .about-hero-grid, .about-two-col { grid-template-columns: 1fr; }
+    .about-hero-grid { gap: 24px; }
+    .about-hero-art { min-height: 300px; }
+    .about-card-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-steps { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .about-container { width: min(100% - 30px, 1160px); }
+    .about-section { padding: 55px 0; }
+    .about-hero { padding: 58px 0 45px; }
+    .about-hero h1 { font-size: 2.55rem; }
+    .about-hero-copy { font-size: 1rem; }
+    .about-hero-art { min-height: 265px; }
+    .about-art-orbit { width: 245px; }
+    .about-art-card { min-height: 185px; }
+    .about-float { padding: 10px 13px; font-size: 1.2rem; }
+    .about-card-grid, .about-statement-grid, .about-steps { grid-template-columns: 1fr; }
+    .about-card, .about-story-panel, .about-statement { padding: 22px; }
+    .about-actions { flex-direction: column; align-items: stretch; }
+    .about-btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .about-page *, .about-page *::before, .about-page *::after {
+      scroll-behavior: auto !important; animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important; transition-duration: .01ms !important;
+    }
+  }
+</style>
+
+<main class="about-page">
+  <!-- Hero -->
+  <section class="about-hero">
+    <div class="about-container about-hero-grid">
+      <div>
+        <p class="about-eyebrow">Accessible learning for everyone</p>
+        <h1>Learning should be accessible to <span>every learner.</span></h1>
+        <p class="about-hero-copy">
+          EduCare is an interactive learning platform designed to support children
+          with different learning abilities through visual activities, audio guidance
+          and practice at an individual pace.
+        </p>
+        <div class="about-actions">
+          <a class="about-btn about-btn-primary" href="/">Explore Smart Learn <span aria-hidden="true">&nbsp; →</span></a>
+          <a class="about-btn about-btn-outline" href="/student/login">Student Login</a>
+        </div>
+      </div>
+      <div class="about-hero-art" aria-label="Illustration representing learning and growth">
+        <div class="about-art-orbit">
+          <div class="about-art-card">
+            <div class="about-art-icon" aria-hidden="true">📚</div>
+            <strong>Every learner can grow</strong>
+            <span>Small steps. Meaningful progress.</span>
+          </div>
+        </div>
+        <div class="about-float about-float-one" aria-hidden="true">A</div>
+        <div class="about-float about-float-two" aria-hidden="true">123</div>
+        <div class="about-float about-float-three" aria-hidden="true">★</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About and story -->
+  <section class="about-section">
+    <div class="about-container about-two-col">
+      <div>
+        <p class="about-eyebrow">About the platform</p>
+        <h2 class="about-heading">A friendly space to learn, explore and practise.</h2>
+        <p class="about-lead">
+          EduCare brings foundational learning activities together in one simple
+          digital environment. Learners can explore letters, numbers, colours,
+          shapes, basic mathematics and familiar pictures using clear visual
+          content and audio-assisted activities.
+        </p>
+        <ul class="about-check-list">
+          <li>Interactive activities for foundational concepts.</li>
+          <li>Visual examples and picture-based learning.</li>
+          <li>Audio guidance in selected learning activities.</li>
+          <li>Quizzes that provide opportunities to practise.</li>
+        </ul>
+      </div>
+      <div class="about-story-panel">
+        <div class="big-symbol" aria-hidden="true">🌱</div>
+        <h3 class="about-heading" style="font-size:1.55rem">Why we are building EduCare</h3>
+        <p>
+          Learners do not all learn in the same way or at the same pace. Some
+          benefit from seeing an example, hearing a word, repeating an activity
+          or practising with immediate feedback. EduCare aims to bring these
+          learning supports into an approachable digital experience for students,
+          families and educators.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission and vision -->
+  <section class="about-section about-tint">
+    <div class="about-container about-center">
+      <p class="about-eyebrow">Our purpose</p>
+      <h2 class="about-heading">Learning opportunities for every child</h2>
+      <p class="about-lead">We believe technology can help make foundational learning more welcoming, engaging and adaptable.</p>
+      <div class="about-statement-grid">
+        <article class="about-statement">
+          <div class="statement-icon" aria-hidden="true">🎯</div>
+          <h3>Our Mission</h3>
+          <p>To make foundational education more accessible, engaging and understandable through interactive technology, visual activities and audio-assisted learning.</p>
+        </article>
+        <article class="about-statement">
+          <div class="statement-icon" aria-hidden="true">🌍</div>
+          <h3>Our Vision</h3>
+          <p>To build an inclusive multilingual learning environment where every child has an opportunity to learn, explore and progress at an appropriate pace.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who we support -->
+  <section class="about-section">
+    <div class="about-container about-center">
+      <p class="about-eyebrow">Inclusive by intention</p>
+      <h2 class="about-heading">Who is EduCare designed to support?</h2>
+      <p class="about-lead">
+        EduCare is being developed as an educational support tool for children
+        with intellectual and developmental disabilities and other learners who
+        may benefit from additional learning support.
+      </p>
+      <div class="about-card-grid">
+        <article class="about-card"><div class="about-card-icon" aria-hidden="true">🧩</div><h3>Intellectual Disability</h3><p>Foundational activities that can be adapted to a learner's understanding and pace.</p></article>
+        <article class="about-card"><div class="about-card-icon" aria-hidden="true">🌈</div><h3>Autism Spectrum Disorder</h3><p>Structured visual activities and predictable practice opportunities, adapted to individual needs.</p></article>
+        <article class="about-card"><div class="about-card-icon" aria-hidden="true">🌱</div><h3>Global Developmental Delay</h3><p>Simple early-learning concepts presented through supported activities.</p></article>
+        <article class="about-card"><div class="about-card-icon" aria-hidden="true">🤝</div><h3>Down Syndrome</h3><p>Opportunities to practise letters, numbers, recognition and other foundational skills.</p></article>
+        <article class="about-card"><div class="about-card-icon" aria-hidden="true">📖</div><h3>Specific Learning Disabilities</h3><p>Additional visual and repeated practice that may complement other teaching methods.</p></article>
+        <article class="about-card"><div class="about-card-icon" aria-hidden="true">⭐</div><h3>Other Learning Support Needs</h3><p>Activities may also be useful for learners who benefit from additional attention, language or communication support.</p></article>
+      </div>
+      <p class="about-note">
+        <strong>Important:</strong> EduCare is an educational support platform, not a
+        medical diagnosis or treatment system. A diagnosis does not determine a
+        learner's abilities. Activities should be selected and adapted to each
+        student's needs with guidance from parents, special educators and relevant
+        professionals.
+      </p>
+    </div>
+  </section>
+
+  <!-- Modules -->
+  <section class="about-section about-tint">
+    <div class="about-container about-center">
+      <p class="about-eyebrow">Explore and practise</p>
+      <h2 class="about-heading">Learning modules</h2>
+      <p class="about-lead">A collection of foundational learning areas presented through approachable digital activities.</p>
+      <div class="about-card-grid">
+        <article class="about-card"><div class="about-card-icon" aria-hidden="true">🔤</div><h3>Alphabet Learning</h3><p>Explore letters, words and picture associations.</p></article>
+        <article class="about-card"><div class="about-card-icon" aria-hidden="true">🔢</div><h3>Number Learning</h3><p>Practise number recognition and early number concepts.</p></article>
+        <article class="about-card"><div class="about-card-icon" aria-hidden="true">🎨</div><h3>Colours Learning</h3><p>Recognise and explore colours through visual examples.</p></article>
+        <article class="about-card"><div class="about-card-icon" aria-hidden="true">🔺</div><h3>Shapes Learning</h3><p>Discover common shapes and their characteristics.</p></article>
+        <article class="about-card"><div class="about-card-icon" aria-hidden="true">➕</div><h3>Basic Mathematics</h3><p>Practise introductory mathematical concepts.</p></article>
+        <article class="about-card"><div class="about-card-icon" aria-hidden="true">🐶</div><h3>Picture Recognition</h3><p>Connect pictures with familiar objects and concepts.</p></article>
+        <article class="about-card"><div class="about-card-icon" aria-hidden="true">📝</div><h3>Interactive Quizzes</h3><p>Answer questions and practise topics through simple activities.</p></article>
+        <article class="about-card"><div class="about-card-icon" aria-hidden="true">🧠</div><h3>Adaptive Learning</h3><p>A development goal focused on supporting practice suited to individual progress.</p></article>
+        <article class="about-card"><div class="about-card-icon" aria-hidden="true">📈</div><h3>Student Progress</h3><p>Support the review of learning activity and progress where tracking is enabled.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="about-section">
+    <div class="about-container about-center">
+      <p class="about-eyebrow">A supportive learning experience</p>
+      <h2 class="about-heading">Features that support learning</h2>
+      <p class="about-lead">EduCare combines different ways of presenting and practising foundational concepts.</p>
+      <div class="about-card-grid">
+        <article class="about-card"><div class="about-card-icon" aria-hidden="true">🖱️</div><h3>Interactive Activities</h3><p>Students can select learning items and engage directly with the content.</p></article>
+        <article class="about-card"><div class="about-card-icon" aria-hidden="true">🔊</div><h3>Audio Assistance</h3><p>Selected activities use spoken guidance to support listening and recognition.</p></article>
+        <article class="about-card"><div class="about-card-icon" aria-hidden="true">🖼️</div><h3>Visual Learning</h3><p>Pictures, symbols and clear visual examples help present concepts.</p></article>
+        <article class="about-card"><div class="about-card-icon" aria-hidden="true">🌐</div><h3>Multilingual Content</h3><p>English learning content, with Kannada and Hindi sections developed for selected topics.</p></article>
+        <article class="about-card"><div class="about-card-icon" aria-hidden="true">🔁</div><h3>Practice and Repetition</h3><p>Learners can revisit concepts and practise them again.</p></article>
+        <article class="about-card"><div class="about-card-icon" aria-hidden="true">👩‍🏫</div><h3>Teacher Support</h3><p>Teacher-side tools support learning activity management.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="about-section about-tint">
+    <div class="about-container about-center">
+      <p class="about-eyebrow">Getting started</p>
+      <h2 class="about-heading">How learning works</h2>
+      <p class="about-lead">A simple flow helps learners get started with an activity.</p>
+      <div class="about-steps">
+        <article class="about-step"><div class="about-step-number">1</div><h3>Open the platform</h3><p>Access the learning area using the available student sign-in process.</p></article>
+        <article class="about-step"><div class="about-step-number">2</div><h3>Choose a topic</h3><p>Select a learning category such as letters, numbers, colours or shapes.</p></article>
+        <article class="about-step"><div class="about-step-number">3</div><h3>Explore the content</h3><p>Look at pictures, select items and use audio guidance where available.</p></article>
+        <article class="about-step"><div class="about-step-number">4</div><h3>Practise</h3><p>Revisit the activity and try related questions or quizzes.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Accessibility and future -->
+  <section class="about-section">
+    <div class="about-container about-two-col">
+      <div>
+        <p class="about-eyebrow">Thoughtful design</p>
+        <h2 class="about-heading">Accessibility matters</h2>
+        <p class="about-lead">
+          A learning interface should be clear, calm and easy to understand.
+          EduCare aims to use simple navigation, readable content, meaningful
+          visuals and audio support in selected activities.
+        </p>
+      </div>
+      <div>
+        <p class="about-eyebrow">Looking ahead</p>
+        <h2 class="about-heading">Where we hope to grow</h2>
+        <ul class="about-check-list">
+          <li>More learning activities and practice levels.</li>
+          <li>Further improvements to Kannada and Hindi audio.</li>
+          <li>More useful student progress views for educators.</li>
+          <li>Learning plans adapted with educator guidance.</li>
+          <li>Usability feedback from families and special educators.</li>
+          <li>Continued improvements to accessible interaction.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="about-section">
+    <div class="about-container">
+      <div class="about-cta">
+        <p class="about-eyebrow">Take the next step</p>
+        <h2 class="about-heading">Every learner deserves the chance to grow.</h2>
+        <p class="about-lead">Explore a friendly learning experience built around visual activities, audio assistance and practice.</p>
+        <div class="about-actions" style="justify-content:center">
+          <a class="about-btn about-btn-primary" href="/">Get Started</a>
+          <a class="about-btn about-btn-outline" href="/student/login">Student Login</a>
+          <a class="about-btn about-btn-outline" href="/teacher/login">Teacher Login</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

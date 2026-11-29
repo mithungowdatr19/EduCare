@@ -95,20 +95,7 @@ def health():
 
 @app.route("/about")
 def about():
-    return jsonify({
-        "project": "Smart Learn",
-        "purpose": "Accessible interactive learning",
-        "modules": [
-            "Alphabet Learning",
-            "Number Learning",
-            "Colors and Shapes",
-            "Basic Mathematics",
-            "Picture Recognition",
-            "Interactive Quizzes",
-            "Adaptive Learning",
-            "Student Progress"
-        ]
-    })
+    return render_template("about.html")
 
 @app.route("/student/dashboard")
 def student_dashboard():
